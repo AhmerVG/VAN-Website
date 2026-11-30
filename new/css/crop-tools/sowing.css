@@ -1,0 +1,49 @@
+/* The sowing tools of the crop plan pages (js/crop-tools/sowing.js), 29 Nov 2026: the sowing date question,
+   "Where your crop is now" and the season ring. Site tokens from css/site.css; classes sw-*. */
+.sw-sec .sw-panel { background: #fff; border: 1px solid var(--hair); border-radius: var(--radius, 22px); padding: clamp(16px, 2.4vw, 24px); min-width: 0; }
+.sw-sec .sw-panel + .sw-now-wrap { margin-top: 16px; }
+.sw-sec .sw-now { border-color: var(--emerald); }
+.sw-cap { font-size: 13.5px; line-height: 1.5; color: var(--ink-soft, #4B5148); }
+.sw-small { font-size: 15px; line-height: 1.55; max-width: 140ch; }
+.sw-muted { color: var(--ink-soft, #4B5148); line-height: 1.55; max-width: 140ch; }
+.sw-lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; }
+.sw-block { display: block; }
+.sw-mt { margin-top: 12px; }
+.sw-mt-s { margin-top: 8px; }
+.sw-green { color: var(--emerald); }
+.sw-intro { max-width: 140ch; }
+.sw-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; min-width: 0; }
+.sw-date { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.sw-input { font: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid var(--hair); border-radius: 12px; background: #fff; color: var(--ink); min-width: 0; width: 170px; max-width: 100%; }
+.sw-chip { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.sw-chip.is-on, .sw-chip:hover { background: var(--deep); color: var(--on-deep); }
+.sw-chip:focus-visible, .sw-input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.sw-result { margin-top: 12px; }
+.sw-result[hidden], .sw-now-wrap[hidden] { display: none; }
+.sw-now-grid { display: grid; gap: 24px; }
+@media (min-width: 768px) { .sw-now-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.sw-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.sw-h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; margin: 8px 0 0; }
+.sw-upper { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft, #4B5148); margin-bottom: 8px; }
+.sw-due { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sw-due li { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; background: var(--canvas); }
+.sw-due img { height: 42px; width: auto; flex: none; }
+.sw-due__t { flex: 1; min-width: 0; }
+.sw-commodity { color: var(--ink-soft, #4B5148); }
+.sw-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sw-stages li { display: flex; gap: 8px; align-items: baseline; }
+/* the season ring */
+.sw-ring { margin: 0 auto; --gold-2: var(--amber-lit, #E7B866); }
+.sw-ring svg { overflow: visible; }
+.sw-ring .sw-sun { transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+.sw-ring .ring-arc { cursor: pointer; transition: stroke-width .15s, opacity .15s; }
+.sw-ring .ring-arc.on, .sw-ring .sw-crop:hover .ring-arc { stroke-width: 9; }
+.sw-ring .ring-dim .ring-arc:not(.on) { opacity: .35; }
+.sw-ring .ring-dim .sw-crop:hover .ring-arc { opacity: 1; }
+.sw-ring .sw-month:focus-visible .sw-sector, .sw-ring .sw-crop:focus-visible .ring-arc { stroke: var(--amber-deep); }
+.sw-ring__cap { text-align: center; margin-top: 8px; }
+.sw-ring__cap > * + * { margin-top: 2px; }
+.sw-ring__cap .btn { margin-top: 8px; }
+.sw-ring__name { font-weight: 700; font-size: 16px; line-height: 1.2; color: var(--ink); }
+.sw-ring__month { font-weight: 700; letter-spacing: .1em; color: var(--emerald); }
+@media (prefers-reduced-motion: reduce) { .sw-ring .sw-sun, .sw-ring .ring-arc { transition: none; } }

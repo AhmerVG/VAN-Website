@@ -1,0 +1,25 @@
+/* The dealer enquiry form, 30 Nov 2026 (js/pages/become-a-dealer.js). */
+.df { padding: clamp(20px, 3vw, 28px); }
+.df-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.df-field--full { grid-column: 1 / -1; }
+@media (max-width: 639px) { .df-grid { grid-template-columns: 1fr; } }
+.df-label { display: block; font-weight: 600; font-size: 14.5px; }
+.df-opt { font-weight: 400; color: var(--ink-soft); font-size: 13px; }
+.df-input { display: block; width: 100%; margin-top: 6px; padding: 11px 14px; border: 1px solid var(--hair); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; color: var(--ink); }
+.df-input:focus { outline: 2px solid var(--amber); outline-offset: 1px; border-color: var(--amber); }
+.df-input[aria-invalid="true"] { border-color: #A4532B; }
+textarea.df-input { resize: vertical; min-height: 92px; }
+.df-help, .df-ok, .df-err { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+.df-ok { color: var(--emerald); }
+.df-err { color: #A4532B; font-weight: 700; }
+[hidden] { display: none !important; }
+.df-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.df-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.df-note { margin-top: 10px; }
+.df-status { margin-top: 14px; padding: 16px; border-radius: 14px; background: var(--lime); border-left: 4px solid var(--emerald); }
+.df-status .df-actions { margin-top: 12px; }
+.btn--wa { background: #1F7A4D; color: #fff; }
+.df-sent { border: 2px solid var(--emerald); padding: 22px; }
+.df-sent__head { display: flex; align-items: center; gap: 12px; }
+.df-mark { width: 34px; height: 34px; border-radius: 999px; background: var(--emerald); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.df-sent__h { font-family: var(--serif); font-size: 22px; }

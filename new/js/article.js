@@ -74,6 +74,6 @@
   mark();
   if ('MutationObserver' in window) new MutationObserver(function () {
     var a = bar.querySelector('a[aria-current]'), ol = bar.querySelector('ol');
-    if (a && ol) ol.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+    if (a && ol) ol.scrollTo({ left: ol.scrollLeft + a.getBoundingClientRect().left - ol.getBoundingClientRect().left - 16, behavior: 'smooth' });
   }).observe(bar, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
 })();

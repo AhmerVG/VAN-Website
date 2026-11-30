@@ -235,7 +235,7 @@
       prod.href = 'brands/' + d.slug + '.html';
       $('#soilPack').src = 'img/packs/' + d.slug + '.webp';
       $('#soilProductName').textContent = d.vanName;
-      $('#soilProductLink').textContent = 'Open the live page for ' + d.vanName;
+      $('#soilProductLink').textContent = 'Open the page for ' + d.vanName;
       $$('.sc', svg).forEach(function (g) { g.classList.toggle('is-on', g.getAttribute('data-scene') === state.problem + '-' + state.mode); });
       buildDots();
       run();
@@ -484,10 +484,8 @@
     }
 
     var act = el('div', 'd__actions');
-    if (b.live !== false) {
-      var a1 = el('a', 'btn'); a1.href = b.url; a1.target = '_blank'; a1.rel = 'noopener';
-      a1.appendChild(el('span', '', 'Open the live page for ' + b.name)); act.appendChild(a1);
-    }
+    var a1 = el('a', 'btn'); a1.href = b.url;
+    a1.appendChild(el('span', '', 'Open the page for ' + b.name)); act.appendChild(a1);
     var a2 = el('button', 'btn btn--ghost'); a2.type = 'button';
     a2.appendChild(el('span', '', 'Order ' + b.name));
     a2.addEventListener('click', function () {

@@ -1,0 +1,120 @@
+/* The company profile, 30 Nov 2026. Loaded after css/article.css. The published page's own parts (ns-*, sc-*, pf-*)
+   in the site palette, and a print layout for the PDF made from this page. */
+.cp-hero-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.cp-hero-act .btn svg { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; }
+.k-hero .cp-hero-act .btn--ghost { color: var(--on-deep); border-color: var(--hair-light); }
+.k-hero .k-hero__body .k-cap { margin-top: 10px; font-size: 13px; }
+
+/* the figures under the opening */
+.cp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cp-stats > p { grid-column: 1 / -1; }
+.cp-stats .k-card, .cp-qstats .k-card { padding: 18px 20px; }
+.cp-stats .k-fig, .cp-qstats .k-fig, .pf-n { font-family: var(--serif); font-size: clamp(30px, 3vw, 42px); line-height: 1; letter-spacing: -0.02em; color: var(--emerald); font-weight: 400; }
+.cp-stats .k-cap, .cp-qstats .k-small, .cp-qstats .k-cap { margin-top: 8px; display: block; }
+@media (max-width: 760px) { .cp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* National figures */
+.ns-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 30px; align-items: start; }
+.ns-fig { border-top: 3px solid var(--hair); padding-top: 14px; }
+.ns-n { font-family: var(--serif); font-size: clamp(42px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.ns-row .ns-fig:nth-child(2) .ns-n, .ns-row .ns-fig:nth-child(3) .ns-n { color: #A4532B; }
+.ns-row .ns-fig:nth-child(4) .ns-n { color: var(--soil); }
+.ns-u { font-size: .36em; color: var(--ink-soft); margin-left: 5px; letter-spacing: 0; font-family: var(--sans); }
+.ns-c { margin-top: 10px; font-size: 15px; line-height: 1.45; max-width: 34ch; }
+.ns-soil { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 22px 24px; }
+.ns-soil-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ns-sn { display: block; font-family: var(--serif); font-size: clamp(24px, 2.6vw, 34px); line-height: 1; color: var(--soil); }
+.ns-sl { display: block; font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); margin-top: 5px; }
+.ns-soil-say p { font-size: 15px; line-height: 1.5; margin: 0; }
+.ns-soil-say .k-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1000px) { .ns-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .ns-soil { grid-template-columns: 1fr; } .ns-soil-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ns-row { grid-template-columns: 1fr; } .ns-c { max-width: none; } }
+
+/* What VAN is: the drawing and the year rail */
+.sc-wrap { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; background: #fff; border: 1px solid var(--hair); border-radius: 18px; }
+.sc-wrap::-webkit-scrollbar { display: none; }
+.sc-svg { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) { .sc-svg { width: 900px; } .sc-svg .sc-lbl, .sc-svg .sc-cap { font-size: 20px; } }
+@keyframes sc-crop { 0%,100% { transform: scaleY(1) } 50% { transform: scaleY(1.16) } }
+@keyframes sc-drum { to { transform: rotate(360deg) } }
+@keyframes sc-grain { 0% { transform: translate(0,0); opacity: 0 } 8% { opacity: 1 } 92% { opacity: 1 } 100% { transform: translate(96px, -60px); opacity: 0 } }
+@keyframes sc-liq { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-16px) } }
+@keyframes sc-beam { 0%,100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) } }
+.sc-crop { transform-box: fill-box; transform-origin: bottom; animation: sc-crop 4.2s ease-in-out infinite; }
+.sc-drum { animation: sc-drum 9s linear infinite; }
+.sc-grain { animation: sc-grain 4.4s linear infinite; }
+.sc-liquid { animation: sc-liq 6s ease-in-out infinite; }
+.sc-beam { animation: sc-beam 7s ease-in-out infinite; }
+.calm .sc-crop, .calm .sc-drum, .calm .sc-grain, .calm .sc-liquid, .calm .sc-beam { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .sc-crop, .sc-drum, .sc-grain, .sc-liquid, .sc-beam { animation: none !important; } }
+.sc-rail { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; scrollbar-width: thin; }
+.sc-year { flex: 0 0 150px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--hair); border-top: 3px solid var(--sc-accent, var(--amber)); background: #fff; color: var(--ink); font: inherit; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.sc-year > span:first-child { font-family: var(--serif); font-size: 19px; line-height: 1.1; }
+.sc-year > span + span { font-size: 12.5px; line-height: 1.25; color: var(--ink-soft); }
+.sc-year:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(23, 26, 22, .10); }
+.sc-year.on { background: var(--deep); border-color: var(--deep); color: var(--on-deep); }
+.sc-year.on > span + span { color: var(--on-deep-soft); }
+.sc-year:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+@media (min-width: 1100px) { .sc-rail { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); overflow: visible; } .sc-year { flex: none; padding: 10px 8px; } }
+.sc-rail + div { min-height: 96px; }
+.cp-yr { font-family: var(--serif); color: var(--emerald); margin-right: 8px; font-size: 18px; }
+
+/* What VAN makes: the 7 product groups */
+.cp-families { columns: 4 240px; column-gap: 12px; }
+.cp-families > .k-card { break-inside: avoid; margin: 0 0 12px; display: block; }
+.cp-families ul { margin-top: 8px; }
+.cp-families li + li { margin-top: 8px; }
+
+/* the 4 doors, the 4 tools and the portfolio figures */
+.cp-doors > div, .cp-tools > a { display: flex; flex-direction: column; gap: 10px; background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 20px; }
+.cp-doors > div > :last-child, .cp-tools > a > :last-child { margin-top: auto; }
+.cp-tools > a { text-decoration: none; color: inherit; }
+.cp-tools > a:hover { border-color: var(--amber); }
+.pf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pf-card { background: #fff; border: 1px solid var(--hair); border-top: 3px solid var(--emerald); border-radius: 14px; padding: 18px 20px; }
+.pf-l { margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+@media (max-width: 900px) { .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pf-grid { grid-template-columns: 1fr; } }
+.cp-rnd svg { max-width: 420px; width: 100%; height: auto; }
+
+/* ---------- the PDF (Page.printToPDF, A4, backgrounds on) ---------- */
+@page { size: A4; margin: 14mm 12mm 16mm; }
+@media print {
+  html, body { background: #fff !important; }
+  .nav, .k-secbar, .skip, .grain, .footer, .cp-hero-act, .sc-rail, .sc-rail + div, .k-sec .btn { display: none !important; }
+  .k-hero { padding: 0 0 18px !important; background: #fff !important; color: var(--ink) !important; }
+  .k-hero::before { display: none !important; }
+  .k-hero .eyebrow { color: var(--amber-deep) !important; }
+  .k-hero__title { color: var(--ink) !important; font-size: 30px !important; max-width: none !important; margin: 8px 0 12px !important; }
+  .k-hero__body p, .k-hero__body .k-lead { color: var(--ink) !important; font-size: 13.5px !important; }
+  .k-layout { padding: 0 !important; max-width: none !important; display: block !important; }
+  .k-article { padding-bottom: 0 !important; }
+  .k-sec { padding: 18px 0 !important; break-before: auto; }
+  .k-h2 { font-size: 22px !important; max-width: none !important; break-after: avoid; }
+  .k-sec__head { margin-bottom: 12px !important; break-inside: avoid; }
+  .k-sec > * + *, .k-sec__head > * + * { margin-top: 10px !important; }
+  .k-card, .pf-card, .ns-fig, .ns-soil, .cp-doors > div, .cp-tools > a, .cp-families > .k-card, li, tr, .sc-wrap, p { break-inside: avoid; }
+  .k-card, .pf-card, .cp-doors > div, .cp-tools > a { box-shadow: none !important; }
+  .ns-n { font-size: 36px; }
+  .ns-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; }
+  .ns-soil-figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cp-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cp-families { columns: 3; }
+  .sc-svg { width: 100% !important; }
+  .sc-wrap { overflow: visible !important; }
+  .k-grid--4, .cp-qstats, .cp-doors, .cp-tools, .cp-four { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  a { color: inherit; }
+  .sc-crop, .sc-drum, .sc-grain, .sc-liquid, .sc-beam { animation: none !important; }
+  .sc-grain { opacity: 1; }
+}
+
+/* fixes after the first look, 30 Nov 2026 */
+.k-hero .cp-hero-act .btn:not(.btn--ghost) { background: var(--amber); color: var(--deep); border-color: var(--amber); }
+.cp-tools > a { text-align: left; align-items: flex-start; }
+.cp-rnd .k-step { display: block; }
+.cp-rnd .k-step .k-stack { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.cp-rnd .k-step .k-fig { font-family: var(--serif); font-size: 20px; color: var(--emerald); min-width: 2ch; }
+@media (min-width: 1000px) { .cp-rnd { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; } }
+@media print { .cp-rnd { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; } }

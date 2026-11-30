@@ -1,0 +1,80 @@
+/* Balance group of crop tools (js/crop-tools/balance.js): nutrient balance, water use, farmer form,
+   wheat stage walk and flip cards, simple-view folds. 30 Nov 2026. Classes cb-*. */
+.cb-rust { color: #9C3F2C; }
+.cb-green { color: var(--emerald); }
+.cb-navy { color: var(--deep); }
+.cb-block { display: block; margin-top: 4px; }
+.cb-muted { color: #4B5148; }
+[hidden].cb-rust, .cb-err[hidden], .cb-block[hidden] { display: none; }
+
+/* nutrient balance */
+.cb-figs { flex-wrap: wrap; gap: 8px 24px; }
+.cb-bal__top { flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.cb-yieldrow { align-items: center; gap: 8px; flex-wrap: nowrap; }
+.cb-yield { width: 110px; }
+.cb-check { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; cursor: pointer; padding-bottom: 6px; }
+.cb-check input { width: 20px; height: 20px; accent-color: var(--emerald); flex: none; }
+.cb-baltbl td.k-b.k-r { font-weight: 700; }
+.cb-bal > * + *, .cb-water > * + *, .cb-water__out > * + * { margin-top: 14px; }
+.cb-uptake { margin-top: 16px; }
+.cb-uptake > p { margin-top: 6px; }
+#balance > .k-cap { margin-top: 14px; }
+
+/* water */
+.cb-water__top { flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.cb-water__top label { min-width: 0; }
+.cb-district { min-width: 220px; }
+.cb-when { max-width: 40ch; margin: 0; }
+.cb-figs3 { gap: 14px; }
+.cb-fig .k-pull { font-size: clamp(26px, 2.6vw, 32px); }
+.cb-fig .cb-navy { color: var(--deep); }
+.cb-fig .k-cap { margin-top: 4px; }
+
+/* farmer form */
+.cb-formwrap { margin-top: 12px; }
+.cb-form__grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .cb-form__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cb-full { grid-column: 1 / -1; } }
+.cb-label { display: block; font-weight: 700; font-size: 15px; }
+.cb-opt { font-weight: 400; }
+.cb-form .cp-input { display: block; width: 100%; margin-top: 4px; }
+.cb-form textarea.cp-input { resize: vertical; min-height: 88px; }
+.cb-form .cp-input[aria-invalid="true"] { border-color: #9C3F2C; }
+.cb-err { font-weight: 700; }
+.cb-pot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cb-form { position: relative; }
+.cb-form__bar { flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cb-form > .k-cap { margin-top: 8px; }
+.cb-ready { margin-top: 12px; border-left: 4px solid var(--emerald); }
+.cb-ready .k-row { flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cb-sent { border: 2px solid var(--emerald); }
+.cb-sent .k-row { align-items: center; gap: 12px; }
+.cb-tick { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--emerald); color: #fff; font-weight: 700; flex: none; }
+.cb-sent > p { margin-top: 10px; }
+
+/* wheat stage walk */
+.cb-walkpanel { margin-top: 16px; }
+.cb-grey { background: #F1F2F2; }
+.cp-bag.cb-grey .cp-pic svg { width: 62px; height: auto; }
+
+/* wheat flip cards: turn as on the old site once the script runs */
+.cb-flip-live .cp-flip { cursor: pointer; perspective: 1400px; }
+.cb-flip-live .cp-flip-in { display: grid; gap: 0; position: relative; transition: transform 0.6s var(--ease, ease); transform-style: preserve-3d; }
+.cb-flip-live .cp-flip-in > .cp-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; margin: 0; }
+.cb-flip-live .cp-flip-in > .cp-back { transform: rotateY(180deg); }
+.cb-flip-live .cp-flip.is-on .cp-flip-in { transform: rotateY(180deg); }
+.cb-flip-live .cp-back .k-cap:last-child { display: block; }
+html.calm .cb-flip-live .cp-flip-in { transition: none; }
+@media (prefers-reduced-motion: reduce) { .cb-flip-live .cp-flip-in { transition: none; } }
+.cb-flip-live .cp-flip:focus-visible { outline: 3px solid var(--amber-deep); outline-offset: 2px; border-radius: 16px; }
+
+/* simple view folds */
+.cb-fold { margin-top: 16px; }
+.cb-fold__sum { cursor: pointer; font-weight: 700; padding: 14px 18px; list-style: revert; }
+.cb-fold__body { margin-top: 16px; }
+.cb-fold__body > section { padding-top: 0; }
+
+@media (max-width: 640px) {
+  .cb-district { min-width: 0; width: 100%; }
+  .cb-water__top label { width: 100%; }
+  .cb-formwrap .btn, .cb-form__bar .btn { width: 100%; }
+}
