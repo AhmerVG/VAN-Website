@@ -26,9 +26,9 @@
 
   # ── The three formulation codes merge into the pipeline library ───────────
   # Nobody searches "N-26L". Their full specs are on the pipeline page.
-  RewriteRule ^partner/formulations/n-26l\.html$  /partner/pipeline.html#codes [R=301,L,NE]
-  RewriteRule ^partner/formulations/p-44l\.html$  /partner/pipeline.html#codes [R=301,L,NE]
-  RewriteRule ^partner/formulations/pk-82\.html$  /partner/pipeline.html#codes [R=301,L,NE]
+  RewriteRule ^partner/formulations/n-26l\.html$  /partner/index.html#library [R=301,L,NE]
+  RewriteRule ^partner/formulations/p-44l\.html$  /partner/index.html#library [R=301,L,NE]
+  RewriteRule ^partner/formulations/pk-82\.html$  /partner/index.html#library [R=301,L,NE]
 
   # ── Pages folded into a hub ───────────────────────────────────────────────
   # /partner/dossier.html described what happens after interest is expressed and
@@ -36,7 +36,7 @@
   RewriteRule ^partner/dossier\.html$   /partner/index.html         [R=301,L]
   # /crop-specific-nutrition.html was three grades "in development" with no specs,
   # duplicating the pipeline page's framing with less detail.
-  RewriteRule ^crop-specific-nutrition\.html$ /partner/pipeline.html [R=301,L]
+  RewriteRule ^crop-specific-nutrition\.html$ /partner/index.html#library [R=301,L,NE]
 
   # ── One page moved, and keeps its value ───────────────────────────────────
   # Application systems now sits under /knowledge with the other two articles.
@@ -58,7 +58,7 @@
   # ── A page that never existed ─────────────────────────────────────────────
   # /foliark-precise.html is in the submitted sitemap but 404s and is not on disk.
   # Remove it from sitemap.xml as well as adding this line.
-  RewriteRule ^foliark-precise\.html$   /brands/index.html        [R=301,L]
+  RewriteRule ^foliark-precise\.html$   /products.html        [R=301,L]
 
   # ── The Soil Atlas without ".html" (19 Oct 2026, D-267) ─────────────────
   # /soil and /soil/ gave a 404; the page is /soil.html. A typed or shared short
@@ -66,6 +66,11 @@
   # /soil?district=SHEIKHUPURA&from=mitti arrives at /soil.html with its district.
   # NE: the query is passed on as sent, never escaped a second time.
   RewriteRule ^soil/?$                  /soil.html                [R=301,L,QSA,NE]
+  # 1 Dec 2026: pages merged in the new design answer with a 301, not with a page that refreshes.
+  RewriteRule ^tools\.html$               /vitalytics.html              [R=301,L]
+  RewriteRule ^brands/(index\.html)?$     /products.html                [R=301,L]
+  RewriteRule ^crops/(index\.html)?$      /crops.html                   [R=301,L]
+  RewriteRule ^partner/pipeline\.html$    /partner/index.html#library   [R=301,L,NE]
 </IfModule>
 
 # ─────────────────────────────────────────────────────────────────────────────

@@ -150,7 +150,7 @@ window.VAN_BRANDS = [
   {
     slug: 'vl-potash-liquid', name: 'VL-Potash Liquid', cat: 'K',
     analysis: 'K₂O 30%. VL-Potash Liquid is applied as a foliar spray or by fertigation.',
-    unit: '%', nutrients: [['Potash (K₂O)', '30']],
+    unit: '% w/v', nutrients: [['Potash (K₂O)', '30']],
     form: 'Liquid',
     packs: ['1 L'],
     methods: ['Foliar', 'Fertigation'], filters: ['foliar', 'fertigation'],
@@ -196,8 +196,8 @@ window.VAN_BRANDS = [
   },
   {
     slug: 'vl-npk', name: 'VL-NPK', cat: 'NPK',
-    analysis: 'Liquid NPK 8:8:6 (% w/w, weight per weight). N 8 · P₂O₅ 8 · K₂O 6',
-    unit: '% w/w', nutrients: [['Nitrogen (N)', '8'], ['Phosphate (P₂O₅)', '8'], ['Potash (K₂O)', '6']],
+    analysis: 'Liquid NPK 8:8:6 (% w/v, weight per volume). N 8 · P₂O₅ 8 · K₂O 6',
+    unit: '% w/v', nutrients: [['Nitrogen (N)', '8'], ['Phosphate (P₂O₅)', '8'], ['Potash (K₂O)', '6']],
     form: 'Liquid',
     packs: ['1 L'],
     methods: ['Foliar'], filters: ['foliar'],
@@ -267,7 +267,7 @@ window.VAN_BRANDS = [
   {
     slug: 'cala-mag-v', name: 'Cala-Mag V', cat: 'SEC',
     analysis: 'N 10% · Ca 6% · Mg 4% · B 1%',
-    unit: '%', nutrients: [['Nitrogen (N)', '10'], ['Calcium (Ca)', '6'], ['Magnesium (Mg)', '4'], ['Boron (B)', '1']],
+    unit: '% w/v', nutrients: [['Nitrogen (N)', '10'], ['Calcium (Ca)', '6'], ['Magnesium (Mg)', '4'], ['Boron (B)', '1']],
     form: '',
     packs: ['1 L'],
     methods: ['Fertigation', 'Foliar'], filters: ['fertigation', 'foliar'],
@@ -337,7 +337,7 @@ window.VAN_BRANDS = [
   {
     slug: 'humi-grow-plus', name: 'Humi Grow Plus', cat: 'BIO', picNote: "The pack picture is drawn from the product's label artwork.",
     analysis: 'Liquid. Humic acid 10% · K₂O 3.5%',
-    unit: '%', nutrients: [['Humic acid', '10'], ['Potash (K₂O)', '3.5']],
+    unit: '% w/v', nutrients: [['Humic acid', '10'], ['Potash (K₂O)', '3.5']],
     form: 'Liquid',
     packs: ['4 L'],
     methods: ['Fertigation'], filters: ['fertigation'],

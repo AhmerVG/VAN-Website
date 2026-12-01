@@ -285,3 +285,28 @@
 .chiplink::before { box-shadow: 0 0 0 2px rgba(247, 244, 238, 0.55); }
 .pbreak--quiet { height: clamp(260px, 44vh, 480px); }
 .pbreak--quiet::after { background: linear-gradient(180deg, transparent 60%, rgba(17, 20, 16, 0.55) 100%); }
+
+/* ---- 1 Dec 2026: design audit fixes ---- */
+@media (max-width: 1000px) {
+  /* Finding 4: on phones the headline comes first and the drawing follows it, at a smaller size. */
+  .hero__scene { order: 0; margin: 28px 0 8px; }
+  .hero__scene canvas, .hero__scene .hero__fallback { height: 32vh; min-height: 220px; max-height: 300px; }
+  .hero { padding-top: 96px; }
+}
+@media (max-width: 560px) {
+  /* The 4 doors as a 2 by 2 grid of short tiles. */
+  .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doors > li + li { border-top: 0; border-left: 0; }
+  .doors > li:nth-child(even) { border-left: 1px solid var(--hair); }
+  .doors > li:nth-child(n+3) { border-top: 1px solid var(--hair); }
+  .door { padding: 18px 12px 16px; gap: 6px; }
+  .door__who { font-size: 21px; }
+  .door__text { font-size: 14px; }
+}
+/* Finding 7: the method steps sit in a plain 3-column grid on wide screens instead of a pinned sideways track. */
+@media (min-width: 1001px) {
+  .method:not(.is-pinned) .method__track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: auto; overflow: visible; scroll-snap-type: none; padding-bottom: 0; }
+  .method:not(.is-pinned) .step { width: auto; scroll-snap-align: none; }
+  .method:not(.is-pinned) .step:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .method:not(.is-pinned) .step:nth-child(n+4) { border-top: 1px solid var(--hair); }
+}

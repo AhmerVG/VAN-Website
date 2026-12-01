@@ -111,7 +111,8 @@
       }
     } else if (hasGsap) {
       var mm = gsap.matchMedia();
-      mm.add(wide, function () {
+      // 1 Dec 2026 (design audit 7): the pinned sideways chronology is switched off; the milestones stack.
+      mm.add('not all', function () {
         chrono.classList.add('is-horizontal');
         var tl = gsap.timeline({
           defaults: { ease: 'none' },

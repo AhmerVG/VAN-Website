@@ -183,3 +183,46 @@ section, .footer { position: relative; z-index: 2; }
 .nav__brand .nav__name { padding-left: 12px; border-left: 1px solid var(--hair); }
 .footer__logo { display: block; width: clamp(200px, 22vw, 300px); height: auto; margin-bottom: 28px; }
 @media (max-width: 1000px) { .nav__logo { height: 32px; } .nav__brand .nav__name { display: none; } }
+
+/* ---- 1 Dec 2026: design audit fixes (Audits 1 Dec 2026\Design audit 1 Dec 2026.md) ---- */
+/* Findings 1, 2 and 9: no preloader and no floating motion bar, whatever the scripts do. */
+.preloader, .calm-note { display: none !important; }
+/* Finding 5: a compact footer. Same content, smaller type and spacing. */
+.footer { padding: 56px var(--gutter) 28px; }
+.footer__curve { height: 56px; }
+.footer__logo { width: 168px; margin-bottom: 18px; }
+.footer__title { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 10px 0 12px; max-width: 26ch; }
+.footer__lead { font-size: 16px; margin-bottom: 20px; }
+.footer .rule { margin-top: 36px; }
+.footer__grid { gap: 24px; padding-top: 24px; }
+.footer__grid p { font-size: 15px; margin-bottom: 4px; }
+.footer__legal { margin-top: 24px; }
+/* Finding 3: on screens up to 1000 px the links sit behind a Menu button (added by site.js and article.js). */
+.nav__toggle { display: none; }
+@media (max-width: 1000px) {
+  main { padding-top: 0; } /* finding 10: no light strip above dark heroes */
+  .nav.has-toggle .nav__pill { gap: 8px; row-gap: 0; padding: 6px 6px 6px 14px; border-radius: 28px; }
+  .nav.has-toggle .nav__brand { margin-right: auto; }
+  .nav.has-toggle .btn { order: 1; }
+  .nav.has-toggle .nav__toggle { order: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(23, 26, 22, 0.18); border-radius: 999px; background: transparent; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .nav__bars { position: relative; width: 16px; height: 12px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; }
+  .nav__bars::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid currentColor; }
+  .nav.is-open .nav__bars { border-color: transparent; }
+  .nav.is-open .nav__bars::before, .nav.is-open .nav__bars::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid currentColor; transform: rotate(45deg); }
+  .nav.is-open .nav__bars::before { transform: rotate(-45deg); }
+  .nav.has-toggle .nav__links { display: none; }
+  .nav.has-toggle.is-open .nav__links { display: flex; order: 3; flex: 0 0 100%; flex-direction: column; gap: 0; padding: 6px 6px 8px; margin-top: 6px; overflow: visible; border-top: 1px solid rgba(23, 26, 22, 0.1); }
+  .nav.has-toggle.is-open .nav__links a { font-size: 17px; padding: 12px 4px; min-height: 44px; border-bottom: 1px solid rgba(23, 26, 22, 0.08); }
+  .nav.has-toggle.is-open .nav__links a:last-child { border-bottom: 0; }
+  .nav.has-toggle.is-open .nav__pill { background: rgba(247, 244, 238, 0.97); }
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .footer { padding-top: 44px; }
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .footer__grid p { font-size: 14px; overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .nav.has-toggle .nav__toggle { padding: 0 12px; }
+  .nav.has-toggle .nav__toggle .nav__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}

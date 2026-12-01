@@ -50,9 +50,12 @@
     try { window.localStorage.setItem('van-motion', calm ? 'full' : 'calm'); } catch (e) {}
     window.location.href = window.location.pathname;
   };
-  if (note && osReduce && calm) {
-    note.hidden = false;
-    $('button', note).addEventListener('click', flip);
+  // 1 Dec 2026 (design audit 9): no floating bar. The motion choice is a small link in the footer.
+  if (note && osReduce && calm && $('.footer__legal')) {
+    var play = document.createElement('button');
+    play.type = 'button'; play.className = 'motion-link'; play.textContent = $('button', note).textContent;
+    play.addEventListener('click', flip);
+    $('.footer__legal').appendChild(play);
   } else if (osReduce && $('.footer__legal')) {
     var back = document.createElement('button');
     back.type = 'button'; back.className = 'motion-link'; back.textContent = 'Reduce motion';
@@ -121,7 +124,9 @@
   function navUpdate() {
     var y = window.scrollY;
     var overFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight * 0.55 : false;
-    if (nav) nav.classList.toggle('is-hidden', overFooter || (y > 500 && y > lastY + 2));
+    // 1 Dec 2026 (design audit 3): on screens up to 1000 px the menu never hides.
+    var narrow = window.innerWidth <= 1000;
+    if (nav) nav.classList.toggle('is-hidden', !narrow && !nav.classList.contains('is-open') && (overFooter || (y > 500 && y > lastY + 2)));
     lastY = y; navTick = false;
   }
   window.addEventListener('scroll', function () {
@@ -136,7 +141,7 @@
       gsap.fromTo('.footer__curve', { scaleY: 1 }, { scaleY: 0.12, ease: 'none',
         scrollTrigger: { trigger: footer, start: 'top bottom', end: 'top 25%', scrub: true, refreshPriority: -10 } });
     }
-    var ft = $('.footer__title');
+    var ft = null; // 1 Dec 2026 (design audit 6): the footer title is shown as it is, with no word-by-word reveal.
     if (ft) {
       gsap.from(splitWords(ft), { yPercent: 115, ease: 'none', stagger: 0.12,
         scrollTrigger: { trigger: footer, start: 'top 85%', end: 'top 30%', scrub: calm ? true : 0.5, refreshPriority: -10 } });
@@ -187,4 +192,25 @@
   }
 
   window.VANSite = { calm: calm, animate: animate, hasGsap: hasGsap, finePointer: finePointer, lenis: lenis, $: $, $$: $$, splitWords: splitWords, observe: observe, runCount: runCount };
+})();
+
+/* 1 Dec 2026 (design audit 3): on screens up to 1000 px the menu links sit behind a Menu button.
+   Without this script the links stay visible as a row, as before. */
+(function () {
+  var nav = document.getElementById('nav'); if (!nav) return;
+  var pill = nav.querySelector('.nav__pill'), links = nav.querySelector('.nav__links');
+  if (!pill || !links || pill.querySelector('.nav__toggle')) return;
+  if (!links.id) links.id = 'navLinks';
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'nav__toggle';
+  b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', links.id);
+  b.innerHTML = '<span class="nav__bars" aria-hidden="true"></span><span class="nav__word">Menu</span>';
+  pill.insertBefore(b, links);
+  nav.classList.add('has-toggle');
+  function set(open) { nav.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) nav.classList.remove('is-hidden'); }
+  b.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+  links.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); b.focus(); } });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !pill.contains(e.target)) set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1000) set(false); });
 })();

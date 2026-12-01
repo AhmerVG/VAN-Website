@@ -455,7 +455,8 @@
     }
     if (!hasGsap) return;
     var mm = gsap.matchMedia();
-    mm.add('(min-width: 900px) and (min-height: 640px)', function () {
+    // 1 Dec 2026 (design audit 7): the pinned timeline is switched off; the stacked list is used everywhere.
+    mm.add('not all', function () {
       pin.classList.add('tl--live');
       var proxy = { p: 0 };
       setProgress(0);
@@ -835,13 +836,14 @@
       live = tween.scrollTrigger;
     };
     /* wide and tall enough: the scene is pinned and the scroll moves it through its 3 stages */
-    mm.add('(min-width: 900px) and (min-height: 800px)', function () {
+    // 1 Dec 2026 (design audit 7): no pin; the scroll past the drawing moves it through its stages on every screen.
+    mm.add('not all', function () {
       pinEl.classList.add('chem--live');
       drive({ trigger: pinEl, start: 'top top', end: '+=170%', pin: true, scrub: calm ? true : 0.6, refreshPriority: 49, invalidateOnRefresh: true, anticipatePin: 1 });
       return function () { live = null; pinEl.classList.remove('chem--live'); };
     });
     /* smaller screens: nothing is pinned; the scroll past the drawing moves it through the same stages */
-    mm.add('(max-width: 899px), (max-height: 799px)', function () {
+    mm.add('all', function () {
       drive({ trigger: frame, start: 'top 62%', end: 'bottom 38%', scrub: calm ? true : 0.6, refreshPriority: 49, invalidateOnRefresh: true });
       return function () { live = null; };
     });

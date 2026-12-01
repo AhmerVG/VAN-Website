@@ -26,10 +26,10 @@
     if (!S.animate) return;
     gsap.from(words, { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: 0.05, delay: 0.1 });
     gsap.from('.hero .eyebrow, .hero__origin, .hero__urdu, .hero__three > div', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.07, delay: 0.5 });
-    gsap.from('.nav__pill', { y: -40, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.35 });
     gsap.from('#soilScene', { opacity: 0, scale: 0.94, duration: 1.6, ease: 'expo.out', delay: 0.15 });
   }
-  if (!pre || S.calm || param('nopre')) { if (pre) pre.remove(); intro(); }
+  // 1 Dec 2026 (design audit 1 and 2): no preloader. The hero and the menu show at once.
+  if (true) { if (pre) pre.remove(); intro(); }
   else {
     document.body.classList.add('is-loading');
     if (S.lenis) S.lenis.stop();
@@ -83,7 +83,8 @@
   // Test hook: ?nopin=1 leaves the method track unpinned, for a full-page screenshot.
   if (S.hasGsap && method && !param('nopin')) {
     var mm = gsap.matchMedia();
-    mm.add('(min-width: 1001px) and (hover: hover)', function () {
+    // 1 Dec 2026 (design audit 7): the sideways pin is switched off; the steps sit in a plain grid.
+    mm.add('not all', function () {
       method.classList.add('is-pinned');
       var distance = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
       var tween = gsap.to(track, { x: function () { return -distance(); }, ease: 'none',

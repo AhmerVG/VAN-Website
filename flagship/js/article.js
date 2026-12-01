@@ -77,3 +77,24 @@
     if (a && ol) ol.scrollTo({ left: ol.scrollLeft + a.getBoundingClientRect().left - ol.getBoundingClientRect().left - 16, behavior: 'smooth' });
   }).observe(bar, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
 })();
+
+/* 1 Dec 2026 (design audit 3): on screens up to 1000 px the menu links sit behind a Menu button.
+   Without this script the links stay visible as a row, as before. */
+(function () {
+  var nav = document.getElementById('nav'); if (!nav) return;
+  var pill = nav.querySelector('.nav__pill'), links = nav.querySelector('.nav__links');
+  if (!pill || !links || pill.querySelector('.nav__toggle')) return;
+  if (!links.id) links.id = 'navLinks';
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'nav__toggle';
+  b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', links.id);
+  b.innerHTML = '<span class="nav__bars" aria-hidden="true"></span><span class="nav__word">Menu</span>';
+  pill.insertBefore(b, links);
+  nav.classList.add('has-toggle');
+  function set(open) { nav.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) nav.classList.remove('is-hidden'); }
+  b.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+  links.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); b.focus(); } });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !pill.contains(e.target)) set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1000) set(false); });
+})();

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vitalytics: soil and crop tools · Vital Agri Nutrients</title>
-<meta name="description" content="Vitalytics is the set of free grower tools of Vital Agri Nutrients. It has 4 tools: a map of the Punjab soil testing programme’s results in 36 districts, a crop nutrition creator for 8 crops, a sowing calendar for 28 crop plans and a farm discipline simulator.">
+<meta name="description" content="Vitalytics is the set of free grower tools of Vital Agri Nutrients. It has 5 tools: a map of the Punjab soil testing programme’s results in 36 districts, a crop nutrition creator for 8 crops, a sowing calendar for 28 crop plans, a farm discipline simulator and a unit and bag converter.">
+<link rel="canonical" href="https://www.van.com.pk/vitalytics.html">
 <script>(function(){var q=location.search,c=null;try{c=localStorage.getItem('van-motion')}catch(e){}
 if(/[?&]motion=1/.test(q))c='full';if(/[?&]motion=0/.test(q))c='calm';
 var os=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,12 +13,13 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="flagship/css/site.css?v=14">
-<link rel="stylesheet" href="flagship/css/tools.css?v=5">
+<link rel="stylesheet" href="flagship/css/site.css?v=eb6106d4">
+<link rel="stylesheet" href="flagship/css/tools.css?v=2c341dd8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vital Agri Nutrients">
 <meta property="og:title" content="Vitalytics: soil and crop tools · Vital Agri Nutrients">
-<meta property="og:description" content="Vitalytics is the set of free grower tools of Vital Agri Nutrients. It has 4 tools: a map of the Punjab soil testing programme’s results in 36 districts, a crop nutrition creator for 8 crops, a sowing calendar for 28 crop plans and a farm discipline simulator.">
+<meta property="og:description" content="Vitalytics is the set of free grower tools of Vital Agri Nutrients. It has 5 tools: a map of the Punjab soil testing programme’s results in 36 districts, a crop nutrition creator for 8 crops, a sowing calendar for 28 crop plans, a farm discipline simulator and a unit and bag converter.">
+<meta property="og:url" content="https://www.van.com.pk/vitalytics.html">
 <meta property="og:image" content="https://www.van.com.pk/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -49,6 +51,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
           <a href="#creator" data-cursor="Go"><span class="fig">02</span><span>Crop nutrition creator</span></a>
           <a href="#calendar" data-cursor="Go"><span class="fig">03</span><span>Sowing calendar</span></a>
           <a href="#simulator" data-cursor="Go"><span class="fig">04</span><span>Farm discipline simulator</span></a>
+          <a href="#converter" data-cursor="Go"><span class="fig">05</span><span>Unit and bag converter</span></a>
         </nav>
       </div>
     </div>
@@ -265,6 +268,52 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
     </div>
   </section>
 
+  <!-- Tool 5: Unit and bag converter (1 Dec 2026). Text from the old Tools page (Tools.tsx, Converter.tsx); js/converter.js. -->
+  <section class="band band--clay t-converter" id="converter" aria-labelledby="converterTitle">
+    <div class="t-wrap">
+      <div class="band__head">
+        <div>
+          <span class="eyebrow" data-reveal>Tool 5 · Unit and bag converter</span>
+          <h2 class="h-lg" id="converterTitle" data-reveal>Convert land, weight and the nutrients in a bag</h2>
+        </div>
+        <div class="lead" data-reveal><p>This converter does 3 calculations that farmers and dealers otherwise do on paper. The “What’s in the bag” tab uses the declared analysis of each VAN brand. The declared analysis is the percentage of each nutrient that VAN states on the label. The tab works out the kilograms of each nutrient from these percentages and the packs you choose.</p></div>
+      </div>
+      <div class="cv" id="converterTool">
+        <div class="cv-tabs" role="tablist" aria-label="Converter">
+          <button type="button" role="tab" id="cvTab1" aria-controls="cvLand" aria-selected="true">Land</button>
+          <button type="button" role="tab" id="cvTab2" aria-controls="cvWeight" aria-selected="false" tabindex="-1">Weight and yield</button>
+          <button type="button" role="tab" id="cvTab3" aria-controls="cvBag" aria-selected="false" tabindex="-1">What’s in the bag</button>
+        </div>
+        <div role="tabpanel" id="cvLand" aria-labelledby="cvTab1">
+          <div class="cv-row">
+            <div class="field"><label for="cvAreaVal">You have</label><input class="tinput fig" id="cvAreaVal" value="1" inputmode="decimal" autocomplete="off"></div>
+            <div class="field"><label for="cvAreaUnit">Unit</label><select id="cvAreaUnit"></select></div>
+          </div>
+          <div class="cv-out" id="cvAreaOut" aria-live="polite"></div>
+          <p class="cv-note">1 acre = 8 kanal = 160 marla = 0.404686 hectare.</p>
+        </div>
+        <div role="tabpanel" id="cvWeight" aria-labelledby="cvTab2" hidden>
+          <div class="cv-row">
+            <div class="field"><label for="cvWVal">You have</label><input class="tinput fig" id="cvWVal" value="1" inputmode="decimal" autocomplete="off"></div>
+            <div class="field"><label for="cvWUnit">Unit</label><select id="cvWUnit"></select></div>
+          </div>
+          <div class="cv-out" id="cvWOut" aria-live="polite"></div>
+          <div class="cv-yield"><span class="eyebrow">As a yield</span><p id="cvYield"></p></div>
+        </div>
+        <div role="tabpanel" id="cvBag" aria-labelledby="cvTab3" hidden>
+          <div class="cv-row cv-row--bag">
+            <div class="field"><label for="cvProduct">Product</label><select id="cvProduct"></select></div>
+            <div class="field"><label for="cvPacks">How many packs</label><input class="tinput fig" id="cvPacks" value="1" inputmode="decimal" autocomplete="off"></div>
+          </div>
+          <p class="cv-note" id="cvPackCap"></p>
+          <div class="cv-out" id="cvBagOut" aria-live="polite"></div>
+          <p class="cv-note">Each figure is the declared percentage of that nutrient multiplied by the total amount in the packs you chose. Phosphate and potash are given as oxides (P₂O₅, K₂O), the way a fertiliser label states them.</p>
+        </div>
+        <noscript><p class="cv-note">The converter needs JavaScript switched on.</p></noscript>
+      </div>
+    </div>
+  </section>
+
   <!-- About the figures -->
   <section class="band t-method" aria-labelledby="methodTitle">
     <div class="t-wrap">
@@ -313,13 +362,15 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="flagship/js/site.js?v=10"></script>
-<script src="flagship/data/soil-districts.js?v=2"></script>
-<script src="flagship/data/punjab-map.js?v=1"></script>
-<script src="flagship/data/crop-plans.js?v=2"></script>
-<script src="flagship/data/crop-calendar.js?v=1"></script>
-<script src="flagship/js/crops.js?v=5"></script>
-<script src="flagship/data/simulator-text.js?v=3"></script>
-<script src="flagship/js/tools.js?v=8"></script>
+<script src="flagship/js/site.js?v=c735a2d2"></script>
+<script src="flagship/data/soil-districts.js?v=68ad3edf"></script>
+<script src="flagship/data/punjab-map.js?v=1a354f95"></script>
+<script src="flagship/data/crop-plans.js?v=fdb58efd"></script>
+<script src="flagship/data/crop-calendar.js?v=dff70b55"></script>
+<script src="flagship/js/crops.js?v=a06dfb8e"></script>
+<script src="flagship/data/simulator-text.js?v=4bbb9577"></script>
+<script src="flagship/js/tools.js?v=a2f10be2"></script>
+<script src="flagship/data/brands.js?v=e5fceb8c"></script>
+<script src="flagship/js/converter.js?v=6582acef"></script>
 </body>
 </html>
