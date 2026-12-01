@@ -1,0 +1,44 @@
+/* The potash loop of the circular economy page, 30 Nov 2026. The published styles (source/src/index.css, gs-* and pl-*), in the site palette. */
+.ce-story { padding-top: clamp(40px, 6vh, 64px); }
+.ce-story .wrap { max-width: none; padding: 0; }
+.ce-story .eyebrow { display: inline-flex; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-deep); font-weight: 600; }
+.ce-story-h { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.12; letter-spacing: -0.015em; color: var(--ink); max-width: 30ch; margin: 10px 0 0; }
+.ce-story .mt-6 { margin-top: 26px; }
+.gs-stage { position: relative; background: #fff; border: 1px solid var(--hair); border-radius: 18px; overflow: hidden; }
+.sc-wrap { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.sc-wrap::-webkit-scrollbar { display: none; }
+.sc-svg { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) { .gs .sc-svg { width: 900px; } }
+.gs-card { display: grid; grid-template-columns: 1fr; padding: 16px 20px 18px; border-top: 1px solid var(--hair); }
+.gs-cell { grid-area: 1 / 1; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: start; visibility: hidden; }
+.gs-cell.on { visibility: visible; }
+.gs-year { font-family: var(--serif); font-size: clamp(34px, 4.4vw, 54px); line-height: 1; color: var(--ink); letter-spacing: -0.02em; min-width: 2ch; font-variant-numeric: tabular-nums; }
+.pl-of { font-size: .45em; color: var(--ink-soft); margin-left: 2px; }
+.gs-title { font-family: var(--sans); font-weight: 700; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.25; margin: 2px 0 0; }
+.gs-text { margin: 6px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); max-width: 70ch; }
+@media (max-width: 640px) { .gs-cell { grid-template-columns: 1fr; } }
+.gs-controls { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.gs-play { flex: none; width: 42px; height: 42px; border-radius: 999px; border: 0; background: var(--deep); color: var(--on-deep); display: grid; place-items: center; cursor: pointer; }
+.gs-years { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.gs-years::-webkit-scrollbar { display: none; }
+.gs-y { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--hair); background: #fff; color: var(--ink-soft); font: 600 13px/1.2 var(--sans); cursor: pointer; }
+.gs-y .gs-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(23, 26, 22, 0.3); }
+.gs-y.past { color: var(--ink); }
+.gs-y.past .gs-dot { background: var(--emerald); }
+.gs-y.on { color: var(--on-deep); background: var(--deep); border-color: var(--deep); }
+.gs-y.on .gs-dot { background: var(--amber-lit); }
+.gs-play:focus-visible, .gs-y:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+/* the drawing */
+.pl-st { opacity: .4; transition: opacity .7s ease; }
+.pl-st.on, .pl-st.past { opacity: 1; }
+.pl-corn .pl-stub { display: none; }
+.pl-corn.cut .pl-stub { display: inline; }
+.pl-corn.cut .pl-plant { display: none; }
+@keyframes pl-crop { 0%,100% { transform: scaleY(1) } 50% { transform: scaleY(1.16) } }
+.gs-crop { transform-box: fill-box; transform-origin: 50% 100%; animation: pl-crop 4.5s ease-in-out infinite; }
+.pl-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: pl-flame 1.2s ease-in-out infinite; }
+.pl-smoke { animation: pl-smoke 4s ease-in-out infinite; }
+@keyframes pl-flame { 0%,100% { transform: scaleY(1) } 50% { transform: scaleY(1.18) } }
+@keyframes pl-smoke { 0%,100% { transform: translateY(0); opacity: .9 } 50% { transform: translateY(-8px); opacity: .5 } }
+.calm .gs-crop, .calm .pl-flame, .calm .pl-smoke { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .gs-crop, .pl-flame, .pl-smoke { animation: none !important; } }

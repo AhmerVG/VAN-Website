@@ -142,7 +142,7 @@ let LENSES = [
      const bn=v=>v<50?'1 of 5: Critical':v<100?'2 of 5: Weak':v<150?'3 of 5: Average':v<=200?'4 of 5: Moderate':'5 of 5: Healthy';
      const fb=v=>[50,100,150,200].some(c=>Math.abs(v-c)<0.5)?fmt(v,1):fmt(v,0); // 1 decimal next to a band cut-off, so the shown number never contradicts its band
      // Tahir 7 Nov 2026 (KN-7 with RP-PO-12, RP-PO-11): was 'If present trends continue, the model projects Punjab’s average available soil potassium ...'
-     return `If potash fertiliser use in Punjab does not rise, the model projects Punjab’s area-weighted average available soil potassium in ${y} at <b>${fb(a)} ppm in the average case (VAN band ${bn(a)})</b>, ${fb(b)} ppm in the best case (VAN band ${bn(b)}) and ${fb(w)} ppm in the worst case (VAN band ${bn(w)}). In the average case it falls below 100 ppm, from the Average band into the Weak band, around 2036. In the best case this happens around 2044, and in the worst case around 2027.`; },
+     return `If potash fertiliser use in Punjab does not rise, the model projects Punjab’s area-weighted average available soil potassium in ${y} at <b>${fb(a)} ppm in the median case (VAN band ${bn(a)})</b>, ${fb(b)} ppm in the best case (VAN band ${bn(b)}) and ${fb(w)} ppm in the worst case (VAN band ${bn(w)}). In the median case it falls below 100 ppm, from the Average band into the Weak band, around 2036. In the best case this happens around 2044, and in the worst case around 2027.`; },
    // L1 editor 7 Nov 2026 (m24): was '... projected by a model from the soil tests of about 2016 to 2018 of 770,160 samples.'
    // L2 fact check 9 Nov 2026 (W1): D-270 puts K 200 in Moderate. Was 'Moderate 150 to under 200, Healthy 200 and above'.
    read:'Average available soil potassium in Punjab (ppm), projected by a model that starts from the 770,160 soil samples tested in about 2016 to 2018. The coloured bands are VAN’s own soil-test scale, the one used on a VAN soil report: Critical under 50 ppm, Weak 50 to under 100, Average 100 to under 150, Moderate 150 to 200, Healthy above 200. A value below 100 ppm falls in the Weak band. The values at the right-hand end of the lines are for 2050.',
@@ -362,10 +362,10 @@ function drawOutlook(L){
   [[2027,css('--poor')],[2036,css('--pak')],[2044,css('--c2')]].forEach(([yr,c])=>{ svg.append('circle').attr('cx',x(yr)).attr('cy',y(100)).attr('r',5.5).attr('fill',css('--panel')).attr('stroke',c).attr('stroke-width',2.2);
     svg.append('text').attr('x',x(yr)).attr('y',y(100)-10).attr('text-anchor','middle').attr('font-size',12).attr('font-weight',700).attr('fill',c).text(yr); });
   const l=F[F.length-1];
-  labelEnds([{y:y(l[5]),text:`Best case ${fmt(l[5],0)} ppm`,color:css('--c2')},{y:y(l[3]),text:`Average case ${fmt(l[3],0)} ppm`,color:css('--pak'),bold:true},{y:y(l[1]),text:`Worst case ${fmt(l[1],0)} ppm`,color:css('--poor')}]);
+  labelEnds([{y:y(l[5]),text:`Best case ${fmt(l[5],0)} ppm`,color:css('--c2')},{y:y(l[3]),text:`Median case ${fmt(l[3],0)} ppm`,color:css('--pak'),bold:true},{y:y(l[1]),text:`Worst case ${fmt(l[1],0)} ppm`,color:css('--poor')}]);
   chart.marker=svg.append('line').attr('y1',m.t).attr('y2',h-m.b).attr('stroke',css('--ink2')).attr('stroke-dasharray','2 3');
   chart.update=()=>{ const yr=state.year[L.id]; chart.marker.attr('x1',x(yr)).attr('x2',x(yr)); };
-  hover(x, yr=>{ const r=F.find(d=>d[0]===yr); return r? [['Best case',r[5],css('--c2')],['Average case',r[3],css('--pak')],['Worst case',r[1],css('--poor')]]:[]; }, L, 2018, 2050, true);
+  hover(x, yr=>{ const r=F.find(d=>d[0]===yr); return r? [['Best case',r[5],css('--c2')],['Median case',r[3],css('--pak')],['Worst case',r[1],css('--poor')]]:[]; }, L, 2018, 2050, true);
 }
 
 function place(e){ const tip=$('tip'), box=$('chartbox').getBoundingClientRect(); let lx=e.clientX-box.left+14, ly=e.clientY-box.top+14;
@@ -408,7 +408,7 @@ function buildTable(L){
   } else if(L.kind==='punjab'){
     html='<table><thead><tr><th>Year</th><th>Removed by crops</th><th>Fertiliser</th><th>Manure and irrigation water</th><th>Shortfall</th></tr></thead><tbody>'+D.punjab.filter(d=>d[0]%5===0||d[0]===2024).map(d=>`<tr><td>${d[0]-1}-${String(d[0]).slice(2)}</td><td>${fmt(d[1],0)}</td><td>${fmt(d[2],1)}</td><td>${fmt(d[3]+d[4],0)}</td><td>${fmt(d[5],0)}</td></tr>`).join('')+'</tbody></table>';
   } else {
-    html='<table><thead><tr><th>Year</th><th>Worst case</th><th>Average case</th><th>Best case</th></tr></thead><tbody>'+D.fan.filter(d=>d[0]%2===0||d[0]===2027||d[0]===2036||d[0]===2044).map(d=>`<tr><td>${d[0]}</td><td>${fmt(d[1],0)}</td><td>${fmt(d[3],0)}</td><td>${fmt(d[5],0)}</td></tr>`).join('')+'</tbody></table>';
+    html='<table><thead><tr><th>Year</th><th>Worst case</th><th>Median case</th><th>Best case</th></tr></thead><tbody>'+D.fan.filter(d=>d[0]%2===0||d[0]===2027||d[0]===2036||d[0]===2044).map(d=>`<tr><td>${d[0]}</td><td>${fmt(d[1],0)}</td><td>${fmt(d[3],0)}</td><td>${fmt(d[5],0)}</td></tr>`).join('')+'</tbody></table>';
   }
   tb.innerHTML=html;
 }

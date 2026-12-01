@@ -80,7 +80,7 @@
     { fam: 'P', name: 'NP 11:44:0 with iron', analysis: 'N 11% · P₂O₅ 44% + Fe', form: 'Fertigation · 10 kg', use: '', tech: '' },
     { fam: 'P', name: 'Humic-coated NP 6:32:0', analysis: 'N 6% · P₂O₅ 32%', form: 'Acidic, humic-coated granules · 50 kg and 35 kg', use: '', tech: 'The granules are acidic and coated with humic material.' },
     { fam: 'P', name: 'Triple superphosphate (TSP)', analysis: 'P₂O₅ 46%', form: 'Soil applied · 50 kg', use: '', tech: '' },
-    { fam: 'P', name: 'Liquid phosphate, P₂O₅ 27%', analysis: 'P₂O₅ 27% · N 4.5% · K₂O 2%, with Mg, S and Fe', form: 'Liquid · fertigation · 8 L', use: '', tech: '' },
+    { fam: 'P', name: 'Liquid phosphate, P₂O₅ 27%', analysis: 'Liquid Nutrient Supplement. P₂O₅ 27% · N 4.5% · K₂O 2% (minimum, % w/v).', form: 'Liquid · fertigation · 5 L', use: '', tech: '' },
     { fam: 'K', name: 'Boron-coated potash 11:0:44', analysis: 'N 11% · K₂O 44%', form: 'Fully water-soluble granules · fertigation · 20 kg', use: '', tech: 'The granules are coated with boron in 2 forms.' },
     { fam: 'K', name: 'Potash 2:0:50 with sulfur, boron and magnesium', analysis: 'N 2% · K₂O 50% + S 1.5% · B 1% · Mg 1%', form: 'Granules for broadcasting, soluble powder for fertigation · 25 kg', use: '', tech: '' },
     { fam: 'K', name: 'Sulfate of potash (SOP)', analysis: 'K₂O 50% · S 17.5%', form: 'Soil application and fertigation · 25 kg', use: '', tech: '', traded: true },

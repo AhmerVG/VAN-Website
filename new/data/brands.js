@@ -39,9 +39,9 @@ window.VAN_BRANDS = [
     form: 'Multinutrient fertiliser',
     packs: ['25 kg'],
     methods: ['Broadcast', 'Fertigation'], filters: ['broadcast', 'fertigation'],
-    stages: ['Sowing'],
+    stages: ['Sowing for most crops. The bag label gives other stages for rice, sugarcane and banana.'],
     about: ['Nitro Sulfur supplies nitrogen and sulfur.', 'The bag declares a minimum of 22% nitrogen and a minimum of 18% sulfur.'],
-    guidance: ['The bag label gives 1 bag (25 kg) per acre at sowing for wheat, maize, cotton and vegetables.', 'For rice, the label gives 1 bag per acre at transplanting.', 'For sugarcane, the label gives 2 bags per acre. Apply 1 bag at sowing and 1 bag at the first irrigation.', 'For banana, the label gives 2 bags per acre. Apply 1 bag at flowering and 1 bag before the fruit sets.', 'At sowing, mix Nitro Sulfur with the other fertilisers applied at sowing and broadcast it evenly over the field.', 'The label also gives application with irrigation water as a method for rice, sugarcane and banana. Put the fertiliser slowly into the water at the field inlet while you irrigate.'],
+    guidance: ['The bag label gives 1 bag (25 kg) per acre at sowing for wheat, maize, cotton and vegetables.', 'For rice, the label gives 1 bag per acre at transplanting.', 'For sugarcane, the label gives 2 bags per acre. The label gives 1 bag at sowing and 1 bag at the first irrigation.', 'For banana, the label gives 2 bags per acre. The label gives 1 bag at flowering and 1 bag before the fruit sets.', 'At sowing, the label says to mix Nitro Sulfur with the other fertilisers applied at sowing and to broadcast it evenly over the field.', 'The label also gives fertigation (application with irrigation water) as a method for rice, sugarcane and banana. The label says to put the fertiliser slowly into the water at the field inlet during irrigation.'],
     wheat: [],
     registration: ['The Pakistan Standards and Quality Control Authority (PSQCA) has approved a licence for Nitro Sulfur.'],
     img: 'nitro-sulfur', imgAlt: 'The front of the 25 kg bag of Nitro Sulfur.'
@@ -90,19 +90,20 @@ window.VAN_BRANDS = [
   },
   {
     slug: 'v-germinator-pro', name: 'V-Germinator Pro', cat: 'P', picNote: "The pack picture is drawn from the product's label artwork.",
-    analysis: 'Liquid. P₂O₅ 27% · N 4.5% · K₂O 2%, with Mg, S and Fe',
-    unit: '%', nutrients: [['Phosphate (P₂O₅)', '27'], ['Nitrogen (N)', '4.5'], ['Potash (K₂O)', '2'], ['Sulfur (S)', '2'], ['Magnesium (Mg)', '0.5'], ['Iron (Fe)', '0.5']],
+    analysis: 'Liquid Nutrient Supplement. P₂O₅ 27% · N 4.5% · K₂O 2% (minimum, % w/v).',
+    unit: '% w/v', nutrients: [['Phosphate (P₂O₅)', '27 (minimum)'], ['Nitrogen (N)', '4.5 (minimum)'], ['Potash (K₂O)', '2 (minimum)']],
     form: 'Liquid',
-    packs: ['8 L'],
+    packs: ['5 L'],
     methods: ['Fertigation'], filters: ['fertigation'],
-    stages: ['Germination', 'Early growth', 'Grand growth'],
-    stageList: ['Fruiting vegetables: 1 week after planting, then before and after flowering', 'Potato: at tuber initiation', 'Maize: at 2 to 3 leaves', 'Orchards: about 40 days after the first phosphate application'],
-    stageSource: 'These stages by crop group are our guidance of 23 July 2026.',
+    stages: ['The label gives the stage for each crop. See the list under Stage guidance.'],
+    // L1 editor 1 Dec 2026 (item 1): the lead-in comes before the list, and each row is a full sentence.
+    stageLead: 'The 5 L bottle label gives these doses and stages.',
+    stageList: ['For wheat, apply 5 L per acre with the 2nd irrigation.', 'For maize, apply 5 L per acre before cob formation.', 'For sugarcane planted in February, apply 5 L per acre in June and 5 L per acre in July.', 'For potato, apply 5 L per acre at tuber initiation, when tubers start to form.', 'For tomato, chilli and other vegetables, apply 2.5 L per acre at flowering and 2.5 L per acre at fruit set.', 'For banana, apply 5 L per acre when flowering starts and 5 L per acre at fruit set.'],
     about: ['V-Germinator Pro supplies phosphorus.'],
-    guidance: ['Dealers sell V-Germinator Pro for fertigation.', 'Drone spraying of V-Germinator Pro is done only through us.'],
+    guidance: ['If growth is slow after sowing, apply an extra 5 L per acre with the 1st irrigation.', 'Shake the bottle well before use. Mix 1 acre’s dose in a drum holding 200 L of water. While irrigating, pour this solution slowly into the flowing water at the field inlet.', 'Dealers sell V-Germinator Pro for fertigation.'],
     wheat: [],
-    registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for V-Germinator Pro.'],
-    img: 'v-germinator-pro', imgAlt: 'The front label of the 8 litre pack of V-Germinator Pro.'
+    registration: ['We hold Pakistan Standards and Quality Control Authority (PSQCA) licence CM/L-4300/2026 for V-Germinator Pro.', 'V-Germinator Pro is made to the standard PS 5469-2020.'],
+    img: 'v-germinator-pro', imgV: 3, imgAlt: 'The front of the 5 L bottle of V-Germinator Pro.'
   },
   {
     slug: 'vital-potash', name: 'Vital Potash', cat: 'K',
@@ -120,7 +121,7 @@ window.VAN_BRANDS = [
   },
   {
     slug: 'fusion-potash', name: 'Fusion Potash', cat: 'K',
-    analysis: 'N 2% · P₂O₅ 0% · K₂O 50% (2:0:50) + S 1.5% · B 1% · Mg 1%. Made in 2 forms: granules for broadcasting and soluble powder for fertigation.',
+    analysis: 'N 2% · P₂O₅ 0% · K₂O 50% (2:0:50) + S 1.5% · B 1% · Mg 1%. Fusion Potash is made in 2 forms: granules for broadcasting and a soluble powder for fertigation.',
     unit: '%', nutrients: [['Nitrogen (N)', '2'], ['Potash (K₂O)', '50'], ['Sulfur (S)', '1.5'], ['Boron (B)', '1'], ['Magnesium (Mg)', '1']],
     form: 'Granules for broadcasting, soluble powder for fertigation',
     packs: ['25 kg'],
@@ -148,7 +149,7 @@ window.VAN_BRANDS = [
   },
   {
     slug: 'vl-potash-liquid', name: 'VL-Potash Liquid', cat: 'K',
-    analysis: 'K₂O 30%. For foliar spray or fertigation',
+    analysis: 'K₂O 30%. VL-Potash Liquid is applied as a foliar spray or by fertigation.',
     unit: '%', nutrients: [['Potash (K₂O)', '30']],
     form: 'Liquid',
     packs: ['1 L'],
@@ -156,7 +157,7 @@ window.VAN_BRANDS = [
     stages: ['Maturity'],
     about: ['VL-Potash Liquid supplies potassium.', 'It is applied as a foliar spray or by fertigation.'],
     guidance: [],
-    wheat: [['Early growth', '1 pack', 'Spray', '1 L'], ['Grand growth', '1 pack', 'Spray', '1 L']],
+    wheat: [['Early growth', '1 pack', 'Foliar', '1 L'], ['Grand growth', '1 pack', 'Foliar', '1 L']],
     registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for VL-Potash Liquid.'],
     img: 'vl-potash-liquid', imgAlt: 'The 1 L bottle of VL-Potash Liquid.'
   },
@@ -217,7 +218,7 @@ window.VAN_BRANDS = [
     stages: ['Grand growth'],
     about: ['VL-Micromix supplies zinc, iron, manganese and copper.'],
     guidance: [],
-    wheat: [['Early growth', '1 pack', 'Spray', '1 L']],
+    wheat: [['Early growth', '1 pack', 'Foliar', '1 L']],
     registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for VL-Micromix.'],
     img: 'vl-micro-mix', imgAlt: 'The 1 L bottle of VL-Micromix.'
   },
@@ -288,7 +289,7 @@ window.VAN_BRANDS = [
     about: ['V-Mag Essential supplies magnesium and boron.'],
     guidance: [],
     wheat: [['Early growth', '½ bag', 'Fertigation', '5 kg'], ['Grand growth', '½ bag', 'Fertigation', '5 kg']],
-    registration: ['V-Mag Essential does not hold a PSQCA licence.', 'Instead, it carries a conformance report.'],
+    registration: ['V-Mag Essential does not hold a Pakistan Standards and Quality Control Authority (PSQCA) licence.', 'Instead, it carries a conformance report.'],
     img: 'v-mag-essential', imgAlt: 'The 5 kg bag of V-Mag Essential.'
   },
   {
@@ -357,7 +358,7 @@ window.VAN_BRANDS = [
     stages: ['Early growth', 'Grand growth'],
     about: ['Tornado is 1 of our soil health and biological products.'],
     guidance: [],
-    wheat: [['Grand growth', '2 packs', 'Spray', '0.5 L']],
+    wheat: [['Grand growth', '2 packs', 'Foliar', '0.5 L']],
     registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for Tornado.'],
     img: 'tornado', imgAlt: 'The 0.5 L bottle of Tornado.'
   }

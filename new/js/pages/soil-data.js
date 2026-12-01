@@ -1,4 +1,4 @@
-/* Soil Atlas, the old site's own data and helpers (source/src/data and source/src/lib, TypeScript), bundled on 2026-11-30 by soilbundle.mjs.
+/* Soil Atlas, the old site's own data and helpers (source/src/data and source/src/lib, TypeScript), bundled on 2026-12-01 by soilbundle.mjs.
    Types removed only; the code is unchanged except where data/gps/ is found. Do not edit by hand. */
 (function () {
 'use strict';
@@ -684,7 +684,7 @@ const SOIL_COPY = {
   // data, so we can see, act, and respond to soil." The old line described how the map was built.
   // This one says why anybody built it.
   mapH2: 'VAN built these maps from the Punjab soil testing data, so that the condition of the soil can be seen and acted on.',
-  mapLead: 'The map is divided into squares, each 0.05 degrees across (about 5.5 by 4.8 km). Each square is coloured by the median of the samples taken inside it. Choosing another soil test re-colours the same squares.',
+  mapLead: 'The map is divided into squares, each 0.05 degrees across (about 5.5 by 4.8 km). Each square is coloured by the median of the samples taken inside it. The median is the middle reading: about half the samples read lower and about half read higher. Choosing another soil test re-colours the same squares.',
   distH2: 'All 36 districts, compared on each soil test',
   relH2: 'How the soil test results relate to each other, and where an expected relationship does not appear',
   relLead: 'These are observational survey data, not a controlled experiment. Zinc is highest where calcium carbonate is lowest. This pattern does not hold across the whole range of calcium carbonate. Zinc is also lower where organic matter is higher. The survey cannot show why.',
@@ -1322,7 +1322,7 @@ const MASTER_PRODUCTS                  = [
   { product: "VL-NPK (8:8:6)", slug: "vl-npk", analysisPct: { N: 8, P: 8, K: 6 }, packKg: 1, packUnit: 'L' },
   { product: "V-Mag Essential", slug: "v-mag-essential", analysisPct: { Mg: 8.5, B: 1 }, packKg: 5 },
   { product: "Cala-Mag V", slug: "cala-mag-v", analysisPct: { N: 10, Ca: 6, Mg: 4, B: 1 }, packKg: 1, packUnit: 'L' },
-  { product: "V-Germinator Pro", slug: "v-germinator-pro", analysisPct: { N: 4.5, P: 27, K: 2, Mg: 0.5, S: 2, Fe: 0.5 }, packKg: 8 /* D-215: Fe, not Zn (Tahir 27 Sep 2026) */, packUnit: 'L' },
+  { product: "V-Germinator Pro", slug: "v-germinator-pro", analysisPct: { N: 4.5, P: 27, K: 2 }, packKg: 5 /* the 5 L label, N, P and K only (Tahir 1 Dec 2026) */, packUnit: 'L' },
   // D-215, Tahir 27 Sep 2026: V-Compost is 1 grade, 20 kg, organic matter 25% + N 5% (the 8 Sep 2-record reading is withdrawn).
   { product: "V-Compost", slug: "v-compost", analysisPct: { N: 5, OM: 25 }, packKg: 20 },
   { product: "Tornado", slug: "tornado", analysisPct: { AA: 10 }, packKg: 0.5, packUnit: 'L' },
@@ -2118,16 +2118,14 @@ const PRODUCTS            = [
   "name": "V-Germinator Pro",
   "cat": "P",
   "catLabel": "Phosphorus",
-  "analysis": "Liquid. P₂O₅ 27% · N 4.5% · K₂O 2%, with Mg, S and Fe",
+  "analysis": "Liquid Nutrient Supplement. P₂O₅ 27% · N 4.5% · K₂O 2% (minimum, % w/v).",
   "methods": [
    "Fertigation"
   ],
-  // Tahir 10 Nov 2026 (R3-8): VAN's guidance of 23 July 2026 (stages by crop group); the tags follow the deck's season bar
-  // (Tahir 9 Nov 2026, LM-N27): germination to grand growth. The product page prints the guidance itself. Was ["Grand growth"].
+  // Tahir 1 Dec 2026: the 5 L label (27 Nov 2026) gives the stage for each crop in its dose table; N, P and K only. Was the
+  // crop-group guidance of 23 July 2026 (tags Germination, Early growth, Grand growth).
   "stages": [
-   "Germination",
-   "Early growth",
-   "Grand growth"
+   "The label gives the stage for each crop. See the list under Stage guidance."
   ],
   "exclusive": false,
   "badge": "Own-brand manufacturing",

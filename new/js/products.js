@@ -356,7 +356,7 @@
       st.appendChild(el('span', 'card__catk', catLabel(b.cat)));
       if (b.img) {
         var im = el('img', 'card__img');
-        im.src = 'img/packs/' + b.img + '.webp?v=2'; im.alt = ''; im.loading = 'lazy';
+        im.src = 'img/packs/' + b.img + '.webp?v=' + (b.imgV || 2); im.alt = ''; im.loading = 'lazy';
         st.appendChild(im);
       } else {
         st.appendChild(markSvg(b.cat, 'card__mark'));
@@ -422,7 +422,7 @@
     $('#drawerCat').textContent = catLabel(b.cat);
     panel.style.setProperty('--fam', FAM[b.cat] || '#2D5A3C');
     var top = el('div', 'd__top');
-    if (b.img) { var im = el('img', 'd__img'); im.src = 'img/packs/' + b.img + '.webp?v=2'; im.alt = b.imgAlt; top.appendChild(im); }
+    if (b.img) { var im = el('img', 'd__img'); im.src = 'img/packs/' + b.img + '.webp?v=' + (b.imgV || 2); im.alt = b.imgAlt; top.appendChild(im); }
     else top.appendChild(markSvg(b.cat, 'd__mark'));
     var tt = el('div');
     var h = el('h2', 'd__name', b.name); h.id = 'drawerTitle'; tt.appendChild(h);
@@ -452,10 +452,11 @@
     if (b.stageList || b.guidance.length || b.wheat.length) {
       var s3 = section('Stage guidance');
       if (b.stageList) {
+        if (b.stageLead) s3.appendChild(el('p', '', b.stageLead));   // a lead-in before the list (V-Germinator Pro, L1 editor 1 Dec 2026)
         var ul = el('ul', 'd__list');
         b.stageList.forEach(function (x) { ul.appendChild(el('li', '', x)); });
         s3.appendChild(ul);
-        s3.appendChild(el('p', 'note', b.stageSource));
+        if (b.stageSource) s3.appendChild(el('p', 'note', b.stageSource));
       }
       if (b.guidance.length) {
         var gp = el('div', 'd__p');

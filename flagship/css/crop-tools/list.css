@@ -1,0 +1,67 @@
+/* The shopping list (#list) and the application methods picker on the crop plan pages (js/crop-tools/list.js),
+   30 Nov 2026. The tool draws the same k-* and cp-* markup as the published page, so crop.css styles most of it;
+   these rules add only what the working tool needs. lt-* = list tool. */
+
+/* stages: a ticked stage is outlined, an unticked one is plain */
+.lt-tool label.lt-stage { border: 1px solid var(--hair); transition: border-color 0.2s, background-color 0.2s; }
+.lt-tool label.lt-stage.is-on { border-color: var(--ink); }
+.lt-tool label.lt-stage:not(.is-on) { background: #fff; }
+.lt-tool label.lt-stage .k-b { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.lt-tool label.lt-stage .cp-r { flex: none; max-width: 45%; }
+
+/* the list */
+.lt-tool .lt-wrap { overflow-wrap: anywhere; }
+.lt-tool .lt-alt { border-top: 1px dashed var(--hair); padding-top: 8px; margin-top: 4px; }
+.lt-tool .lt-alt .k-row { gap: 6px; flex-wrap: wrap; align-items: center; }
+.lt-tool .lt-rust, .lt-tool .cp-rust { color: #A4532B; }
+.lt-tool .lt-empty { padding: 14px 16px; margin-top: 10px; }
+.lt-tool .lt-dashed { border-style: dashed; }
+.lt-tool .lt-dashed .k-fig { font-size: 15px; }
+.lt-tool .lt-warn { border: 2px solid #A4532B; }
+.lt-tool .lt-warn h4 { margin: 4px 0 0; }
+.lt-tool .k-row:has(> .cp-btnlg) { flex-wrap: wrap; gap: 10px; }
+
+/* "What will this cost me?" */
+.lt-tool .lt-cost { border: 2px solid var(--ink); }
+.lt-tool .lt-cost > .k-row--between { flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.lt-tool .lt-total { font-family: var(--serif); font-size: 32px; line-height: 1.1; color: var(--ink); }
+.lt-tool .lt-lines { display: grid; gap: 4px; margin-top: 12px; }
+.lt-tool .lt-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.lt-tool .lt-line .k-fig { font-size: inherit; font-variant-numeric: tabular-nums; }
+.lt-tool .lt-unpriced { border-top: 1px dashed var(--hair); padding-top: 10px; margin-top: 12px; }
+
+/* the soil layer (banana year 2, date palm, mango, guava) */
+.lt-tool .lt-soil .lt-param { gap: 6px; }
+.lt-tool .lt-soil .lt-n { font-weight: 400; }
+.lt-tool .lt-soil label.k-row { align-items: center; gap: 8px; }
+.lt-tool .lt-bands { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.lt-tool .lt-sb { min-width: 0; min-height: 40px; line-height: 1.1; padding: 4px 2px; }
+.lt-tool select.cp-input { flex: 1 1 200px; min-width: 0; }
+
+/* phones: nothing wider than the screen */
+.lt-tool, .lt-tool * { min-width: 0; }
+.lt-tool input.k-fig.cp-input { width: 84px; min-width: 84px; }
+@media (max-width: 520px) {
+  .lt-tool .k-row:has(> .cp-btnlg) > * { flex: 1 1 100%; justify-content: center; }
+}
+
+/* the application methods: the drawings move once the strip is on screen (MethodsStrip.tsx, index.css) */
+@keyframes lt-pulse { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+@keyframes lt-scatter { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; } }
+@keyframes lt-drip { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+@keyframes lt-flow { to { stroke-dashoffset: -40; } }
+@keyframes lt-mist { 0% { transform: translate(0, 0) scale(.5); opacity: .9; } 100% { transform: translate(var(--tx), var(--ty)) scale(1.6); opacity: 0; } }
+@keyframes lt-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes lt-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.lt-methods.lt-on .a-pulse { animation: lt-pulse 1.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.lt-methods.lt-on .a-scatter { animation: lt-scatter 2s ease-out infinite; }
+.lt-methods.lt-on .a-drip { animation: lt-drip 1.6s ease-in infinite; }
+.lt-methods.lt-on .a-flow { animation: lt-flow 1.2s linear infinite; }
+.lt-methods.lt-on .a-mist { animation: lt-mist 1.8s ease-out infinite; }
+.lt-methods.lt-on .a-grow { animation: lt-grow 1.2s cubic-bezier(.2, .8, .2, 1) both; transform-origin: bottom; transform-box: fill-box; }
+.lt-methods.lt-on .a-fade { animation: lt-fade .6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .lt-methods.lt-on .a-pulse, .lt-methods.lt-on .a-scatter, .lt-methods.lt-on .a-drip, .lt-methods.lt-on .a-flow,
+  .lt-methods.lt-on .a-mist, .lt-methods.lt-on .a-grow, .lt-methods.lt-on .a-fade { animation: none !important; }
+  .lt-methods.lt-on .a-grow { transform: none !important; }
+}
