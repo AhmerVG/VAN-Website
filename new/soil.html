@@ -15,7 +15,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=eb6106d4">
 <link rel="stylesheet" href="css/article.css?v=c6dfc4cd">
-<link rel="stylesheet" href="css/pages/soil.css?v=472a78d5">
+<link rel="stylesheet" href="css/pages/soil.css?v=fa3c0b91">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vital Agri Nutrients">
 <meta property="og:title" content="Soil Atlas · 770,160 Punjab soil samples, read row by row · VAN · Vital Agri Nutrients">
@@ -124,13 +124,25 @@ try{document.getElementById('sd-go').focus({preventScroll:true})}catch(e){}
 <header class="nav" id="nav"><div class="nav__pill">
   <a class="nav__brand" href="index.html" aria-label="Vital Agri Nutrients, home"><img class="nav__logo" src="img/brand/van-mark.svg" alt="" width="136" height="50"><span class="nav__name">Vital Agri Nutrients</span></a>
   <nav class="nav__links" aria-label="Main menu">
-    <a href="products.html">Products</a><a href="tools.html">Vitalytics</a><a href="research.html">Research</a><a href="partner/index.html">Your brand</a><a href="about.html">About</a>
+    <a href="products.html">Products</a><a href="soil.html" aria-current="page">Soil Atlas</a><a href="tools.html">Vitalytics</a><a href="research.html">Research</a><a href="partner/index.html">Your brand</a><a href="about.html">About</a>
   </nav>
   <a class="btn btn--small magnetic" href="crops.html"><span>Find my crop plan</span></a>
 </div></header>
 
 <main id="main">
-<section class="k-hero k-hero--rust k-hero--compact"><div class="k-hero__in"><span class="eyebrow eyebrow--light">Soil Atlas · Punjab</span><h1 class="k-hero__title">770,160 soil samples from Punjab’s 36 districts, tested in about 2016 to 2018</h1><div class="k-hero__body"><p class="k-lead">VAN built these maps from the data of the Punjab soil testing programme, so that the condition of the soil can be seen and acted on.</p></div></div></section>
+<section class="k-hero k-hero--rust sa-hero" aria-labelledby="saHeroTitle">
+  <div class="sa-hero__grid">
+    <div class="sa-hero__copy">
+      <span class="eyebrow eyebrow--light">Soil Atlas · Punjab</span>
+      <h1 class="k-hero__title sa-hero__title" id="saHeroTitle">770,160 soil samples from 36 districts of Punjab, tested in about 2016 to 2018</h1>
+      <p class="k-lead sa-hero__lead">VAN built these maps from the data of the Punjab soil testing programme, so that the condition of the soil can be seen and acted on.</p>
+      <div class="sa-hero__khata"><span class="tk-name urdu">تیسرا کھاتہ</span><span class="k-cap">Teesra Khata · your area’s soil account, in Urdu</span></div>
+      <p class="sa-hero__actions"><a class="btn btn--amber sa-hero__open" id="saHeroOpen" href="#sa-tk"><span class="urdu">اپنے علاقے کا تیسرا کھاتہ (مٹی) کھولیں</span></a><a class="btn btn--ghost sa-hero__more" href="#soil-districts"><span>All 36 districts compared</span></a></p>
+    </div>
+    <figure class="sa-hero__map"><div class="sa-hero__canvas"><canvas id="saHeroMap" role="img" aria-label="Map of Punjab in 4,911 squares, coloured by available phosphorus"></canvas></div>
+      <figcaption>The map shows available phosphorus in the soil, in parts per million (ppm). Rust shows 3 ppm or less, gold shows 7.5 ppm and green shows 12 ppm or more. The colours show differences between squares and are not Punjab’s working thresholds. Under Punjab’s working thresholds, less than 7 ppm is low and 15 ppm or more is adequate, so a green square can still be below the adequate level.</figcaption></figure>
+  </div>
+</section>
 <div id="sa-tk" class="sa-tk"><section class="tk-fold" id="teesra-khata"><div class="tk-fold-in"><span class="tk-name urdu">تیسرا کھاتہ</span><span class="k-cap">Teesra Khata · your area’s soil account, in Urdu</span><button type="button" class="btn btn--small btn--amber sa-push" data-t="unfold"><span class="urdu">اپنے علاقے کا تیسرا کھاتہ (مٹی) کھولیں</span></button></div></section></div>
 <nav class="k-toc k-secbar" aria-label="Sections of this page"><ol><li><a href="#soil-districts"><span class="k-n">01</span>All 36 districts compared</a></li><li><a href="#soil-relations"><span class="k-n">02</span>How the soil test results relate</a></li><li><a href="#soil-outlook"><span class="k-n">03</span>Projected soil potassium to 2050</a></li><li><a href="#soil-analytes"><span class="k-n">04</span>Soil tests in the survey</a></li><li><a href="#soil-built"><span class="k-n">05</span>VAN products for these conditions</a></li><li><a href="#caveats"><span class="k-n">06</span>Method and limitations</a></li></ol></nav>
 <div class="k-layout k-layout--solo k-layout--wide sa-layout">
@@ -172,7 +184,7 @@ try{document.getElementById('sd-go').focus({preventScroll:true})}catch(e){}
     <div>
       <h3 class="footer__h">Pages</h3>
       <p><a href="index.html">Home</a></p>
-      <p><a href="products.html">Products</a></p>
+      <p><a href="products.html">Products</a></p><p><a href="soil.html">Soil Atlas</a></p>
       <p><a href="tools.html">Vitalytics</a></p>
       <p><a href="research.html">Research</a></p>
       <p><a href="partner/index.html">Your brand</a></p>
@@ -186,6 +198,7 @@ try{document.getElementById('sd-go').focus({preventScroll:true})}catch(e){}
 <script src="js/lens-engine.js?v=41a82362"></script>
 <script src="js/pages/soil-data.js?v=7f7cea41"></script>
 <script src="js/pages/soil.js?v=c8ff3e01"></script>
+<script src="js/pages/soil-hero.js?v=97011507"></script>
 <script src="js/article.js?v=88d94d66"></script>
 </body>
 </html>

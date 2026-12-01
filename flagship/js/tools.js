@@ -832,6 +832,8 @@
   })();
 
   if (VS.hasGsap && root.ScrollTrigger) window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  // 1 Dec 2026: the soil map moved to soil.html. An old shared link with a district or a soil layer opens the Soil Atlas.
+  if ((qs.district || qs.layer) && !$('#atlasApp')) { window.location.replace('soil.html' + (qs.district ? '?district=' + encodeURIComponent(qs.district) : '')); return; }
   var jump = qs.nojump ? null : qs.district || qs.layer ? '#atlas' : qs.month ? '#calendar' : qs.sim ? '#simulator' : null;
   if (jump) window.addEventListener('load', function () { var el = $(jump); if (el) el.scrollIntoView(); });
 })(typeof window !== 'undefined' ? window : globalThis);

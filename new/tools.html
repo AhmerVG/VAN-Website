@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalytics: soil and crop tools · Vital Agri Nutrients</title>
-<meta name="description" content="Vitalytics is the set of free grower tools of Vital Agri Nutrients. It has 5 tools: a map of the Punjab soil testing programme’s results in 36 districts, a crop nutrition creator for 8 crops, a sowing calendar for 28 crop plans, a farm discipline simulator and a unit and bag converter.">
+<title>Vitalytics: crop and farm tools · Vital Agri Nutrients</title>
+<meta name="description" content="Vitalytics is the set of free grower tools of Vital Agri Nutrients. It has 4 tools: a crop nutrition creator for 8 crops, a sowing calendar for 28 crop plans, a farm discipline simulator and a unit and bag converter.">
 <link rel="canonical" href="https://www.van.com.pk/vitalytics.html">
 <script>(function(){var q=location.search,c=null;try{c=localStorage.getItem('van-motion')}catch(e){}
 if(/[?&]motion=1/.test(q))c='full';if(/[?&]motion=0/.test(q))c='calm';
@@ -14,11 +14,11 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=eb6106d4">
-<link rel="stylesheet" href="css/tools.css?v=2c341dd8">
+<link rel="stylesheet" href="css/tools.css?v=e47ed37d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vital Agri Nutrients">
-<meta property="og:title" content="Vitalytics: soil and crop tools · Vital Agri Nutrients">
-<meta property="og:description" content="Vitalytics is the set of free grower tools of Vital Agri Nutrients. It has 5 tools: a map of the Punjab soil testing programme’s results in 36 districts, a crop nutrition creator for 8 crops, a sowing calendar for 28 crop plans, a farm discipline simulator and a unit and bag converter.">
+<meta property="og:title" content="Vitalytics: crop and farm tools · Vital Agri Nutrients">
+<meta property="og:description" content="Vitalytics is the set of free grower tools of Vital Agri Nutrients. It has 4 tools: a crop nutrition creator for 8 crops, a sowing calendar for 28 crop plans, a farm discipline simulator and a unit and bag converter.">
 <meta property="og:url" content="https://www.van.com.pk/vitalytics.html">
 <meta property="og:image" content="https://www.van.com.pk/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <header class="nav" id="nav"><div class="nav__pill">
   <a class="nav__brand" href="index.html" aria-label="Vital Agri Nutrients, home"><img class="nav__logo" src="img/brand/van-mark.svg" alt="" width="136" height="50"><span class="nav__name">Vital Agri Nutrients</span></a>
   <nav class="nav__links" aria-label="Main menu">
-    <a href="products.html">Products</a><a href="tools.html" aria-current="page">Vitalytics</a><a href="research.html">Research</a><a href="partner/index.html">Your brand</a><a href="about.html">About</a>
+    <a href="products.html">Products</a><a href="soil.html">Soil Atlas</a><a href="tools.html" aria-current="page">Vitalytics</a><a href="research.html">Research</a><a href="partner/index.html">Your brand</a><a href="about.html">About</a>
   </nav>
   <a class="btn btn--small magnetic" href="crops.html" data-cursor="Open"><span>Find my crop plan</span></a>
 </div></header>
@@ -42,99 +42,29 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
   <section class="band t-hero" aria-labelledby="heroTitle">
     <figure class="t-hero__photo" aria-hidden="true"><img src="img/photos/field-furrows.webp" alt="" width="2400" height="1440" fetchpriority="high"></figure>
     <div class="t-wrap">
-      <p class="eyebrow eyebrow--light t-hero__eyebrow" data-reveal>Vitalytics · free tools for your field · <span class="fig">770,160</span> soil samples from <span class="fig">36</span> districts</p>
-      <h1 class="h-xl t-hero__title" id="heroTitle">Soil figures for your district and a crop plan for your acres</h1>
+      <p class="eyebrow eyebrow--light t-hero__eyebrow" data-reveal>Vitalytics · free tools for your field</p>
+      <h1 class="h-xl t-hero__title" id="heroTitle">Crop and farm tools for your field</h1>
       <div class="t-hero__row">
-        <p class="lead" data-reveal>Most samples in the Punjab soil testing programme were alkaline. Of the 770,160 samples tested in about 2016 to 2018, 69.1% had a pH above 8. Each of our crop plans is written for alkaline, calcareous soil.</p>
+        <p class="lead" data-reveal>Vitalytics has 4 free tools for growers. They work out a crop plan for your acres, the months in which each crop plan can start and the yield that your farm practices could give. They also convert land units and pack weights and show the nutrients in your packs. The soil figures for your district are on their own page, the <a href="soil.html">Soil Atlas</a>.</p>
         <nav class="t-tabs" aria-label="Tools on this page" data-reveal>
-          <a href="#atlas" data-cursor="Go"><span class="fig">01</span><span>Soil Atlas</span></a>
-          <a href="#creator" data-cursor="Go"><span class="fig">02</span><span>Crop nutrition creator</span></a>
-          <a href="#calendar" data-cursor="Go"><span class="fig">03</span><span>Sowing calendar</span></a>
-          <a href="#simulator" data-cursor="Go"><span class="fig">04</span><span>Farm discipline simulator</span></a>
-          <a href="#converter" data-cursor="Go"><span class="fig">05</span><span>Unit and bag converter</span></a>
+          <a href="#creator" data-cursor="Go"><span class="fig">01</span><span>Crop nutrition creator</span></a>
+          <a href="#calendar" data-cursor="Go"><span class="fig">02</span><span>Sowing calendar</span></a>
+          <a href="#simulator" data-cursor="Go"><span class="fig">03</span><span>Farm discipline simulator</span></a>
+          <a href="#converter" data-cursor="Go"><span class="fig">04</span><span>Unit and bag converter</span></a>
         </nav>
       </div>
     </div>
     <p class="t-hero__credit">The photograph shows ridged soil with water in the furrows, in Rahimyar Khan, Rahimyar Khan, Pakistan. The photograph is by Ayesha Ch, from Unsplash.</p>
   </section>
 
-  <!-- Tool 1: Soil Atlas -->
-  <section class="band band--clay t-atlas" id="atlas" aria-labelledby="atlasTitle">
-    <div class="t-wrap">
-      <div class="band__head">
-        <div>
-          <span class="eyebrow" data-reveal>Tool 1 · Soil Atlas</span>
-          <h2 class="h-lg" id="atlasTitle" data-reveal>Punjab Soil Atlas</h2>
-        </div>
-        <p class="lead" data-reveal>The map shows soil test results for the 36 districts of Punjab. The results come from 770,160 soil samples tested in about 2016 to 2018 by the Punjab soil testing programme. The samples come from the province’s own 36 district workbooks. We drew the map from these results.</p>
+  <!-- 1 Dec 2026 (Tahir): the Soil Atlas has its own page and its own place in the menu. The map that was Tool 1 here is on soil.html. -->
+  <section class="band band--clay t-soilcard" id="atlas" aria-labelledby="soilCardTitle">
+    <div class="t-wrap t-soilcard__in">
+      <div>
+        <span class="eyebrow" data-reveal>Soil Atlas</span>
+        <h2 class="h-md" id="soilCardTitle" data-reveal>The soil figures for 36 districts of Punjab are on the Soil Atlas page.</h2>
       </div>
-      <span class="rule" data-reveal></span>
-
-      <div class="atlas" id="atlasApp">
-        <div class="atlas__ask">
-          <p class="t-step"><span class="fig">1</span> Pick a question.</p>
-          <div class="atlas__questions" id="atlasQuestions" role="radiogroup" aria-label="Soil question"></div>
-        </div>
-
-        <div class="atlas__view" id="atlasView">
-          <h3 class="h-md atlas__question" id="atlasQuestion" aria-live="polite">How many soil samples in my district had a pH above 8?</h3>
-          <p class="t-step atlas__tap"><span class="fig">2</span> Tap your district on the map, or choose it from the list.</p>
-          <div class="atlas__mapbox">
-            <svg class="atlas__map" id="atlasMap" role="img" aria-labelledby="atlasMapTitle atlasMapDesc" preserveAspectRatio="xMidYMid meet">
-              <title id="atlasMapTitle">Map of the 36 districts of Punjab</title>
-              <desc id="atlasMapDesc">The fill of each district shows the share of its soil samples that met the test in the question. The table below the map gives the same figures.</desc>
-            </svg>
-          </div>
-          <div class="atlas__legend" id="atlasLegend" aria-live="polite"></div>
-          <p class="note atlas__source">Source: Punjab soil testing programme, 770,160 samples, tested in about 2016 to 2018.</p>
-        </div>
-
-        <aside class="atlas__side" aria-label="District results">
-          <div class="field">
-            <label for="atlasDistrict">Your district</label>
-            <select id="atlasDistrict"><option value="">Choose your district</option></select>
-          </div>
-          <div class="dcard" id="atlasCard" aria-live="polite">
-            <p class="dcard__empty">Choose a district to see its results.</p>
-          </div>
-        </aside>
-      </div>
-
-      <div class="own" id="ownMap">
-        <div class="own__head">
-          <h3 class="h-md">Make my own map</h3>
-          <p>Move the slider to set a number of samples in 100. The map then marks every district at or above that number.</p>
-        </div>
-        <div class="own__control">
-          <label for="ownLevel" id="ownLabel">Number of samples in 100</label>
-          <div class="own__slider">
-            <input type="range" id="ownLevel" min="0" max="100" step="5" value="50" aria-describedby="ownOut">
-            <output class="fig own__out" id="ownOut" for="ownLevel">50 in 100</output>
-          </div>
-          <p class="own__result" id="ownResult" aria-live="polite"></p>
-          <div class="own__matches" id="ownMatches"></div>
-          <button type="button" class="btn btn--ghost btn--tool" id="ownReset" hidden><span>Back to the map of Few, About half and Most</span></button>
-        </div>
-      </div>
-
-      <div class="atable">
-        <h3 class="h-md" id="atableTitle">The map as a table</h3>
-        <p class="note" id="atableNote">Tap a column heading to sort the table. Tap a district name to select it.</p>
-        <div class="atable__scroll" tabindex="0" role="region" aria-labelledby="atableTitle">
-          <table id="atlasTable">
-            <thead>
-              <tr>
-                <th scope="col" data-sort="name"><button type="button">District</button></th>
-                <th scope="col" data-sort="share" class="num"><button type="button">Samples in 100</button></th>
-                <th scope="col" data-sort="step"><button type="button">Few, About half or Most</button></th>
-                <th scope="col" data-sort="median" class="num"><button type="button">Median</button></th>
-                <th scope="col" data-sort="n" class="num"><button type="button">Samples tested</button></th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
+      <p data-reveal><a class="btn magnetic" href="soil.html" data-cursor="Open"><span>Open the Soil Atlas</span></a></p>
     </div>
   </section>
 
@@ -143,7 +73,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
     <div class="t-wrap">
       <div class="band__head">
         <div>
-          <span class="eyebrow" data-reveal>Tool 2 · Crop nutrition creator</span>
+          <span class="eyebrow" data-reveal>Tool 1 · Crop nutrition creator</span>
           <h2 class="h-lg" id="creatorTitle" data-reveal>Crop nutrition creator</h2>
         </div>
         <p class="lead" data-reveal>The creator works out the bags, the nutrients and the stage-by-stage timeline for 8 crops. It uses our published crop plan and the rules of the Nutrition creator on van.com.pk. It multiplies each amount by your acres. If you enter a soil reading, it also adjusts the amounts to your soil.</p>
@@ -212,7 +142,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
   <section class="band band--clay t-calendar" id="calendar" aria-labelledby="calendarTitle">
     <div class="t-wrap t-calcard">
       <div class="t-calcard__copy">
-        <span class="eyebrow" data-reveal>Tool 3 · Sowing calendar</span>
+        <span class="eyebrow" data-reveal>Tool 2 · Sowing calendar</span>
         <h2 class="h-lg" id="calendarTitle" data-reveal>When each crop plan can start</h2>
         <div class="crops__month" id="cropMonth" aria-live="polite"></div>
         <p class="t-calcard__go"><a class="btn magnetic" href="crops.html" data-cursor="Open"><span>See all 28 crop plans</span></a></p>
@@ -229,7 +159,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
     <div class="t-wrap">
       <div class="band__head">
         <div>
-          <span class="eyebrow eyebrow--light" data-reveal>Tool 4 · Pilot · Wheat and potato</span>
+          <span class="eyebrow eyebrow--light" data-reveal>Tool 3 · Farm discipline simulator · Pilot for wheat and potato</span>
           <h2 class="h-lg" id="simTitle" data-reveal>Farm discipline simulator</h2>
         </div>
         <p class="lead" data-reveal>You score 10 practices of your season as Bad, OK or Best. The simulator then estimates the yield that your scores would give. It also shows which practices could add the most yield.</p>
@@ -273,10 +203,10 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
     <div class="t-wrap">
       <div class="band__head">
         <div>
-          <span class="eyebrow" data-reveal>Tool 5 · Unit and bag converter</span>
+          <span class="eyebrow" data-reveal>Tool 4 · Unit and bag converter</span>
           <h2 class="h-lg" id="converterTitle" data-reveal>Convert land, weight and the nutrients in a bag</h2>
         </div>
-        <div class="lead" data-reveal><p>This converter does 3 calculations that farmers and dealers otherwise do on paper. The “What’s in the bag” tab uses the declared analysis of each VAN brand. The declared analysis is the percentage of each nutrient that VAN states on the label. The tab works out the kilograms of each nutrient from these percentages and the packs you choose.</p></div>
+        <div class="lead" data-reveal><p>This converter does 3 calculations that farmers and dealers otherwise do on paper. The “What’s in the bag” tab uses the declared analysis of each VAN brand. The declared analysis is the percentage of each ingredient that VAN states on the label. The tab works out the kilograms of each declared ingredient from these percentages and the packs you choose.</p></div>
       </div>
       <div class="cv" id="converterTool">
         <div class="cv-tabs" role="tablist" aria-label="Converter">
@@ -290,7 +220,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
             <div class="field"><label for="cvAreaUnit">Unit</label><select id="cvAreaUnit"></select></div>
           </div>
           <div class="cv-out" id="cvAreaOut" aria-live="polite"></div>
-          <p class="cv-note">1 acre = 8 kanal = 160 marla = 0.404686 hectare.</p>
+          <p class="cv-note">1 acre = 8 kanal = 160 marla = 0.404686 hectare. These are the units used in land revenue records for farmland. Kanal and marla for town plots are often a different size.</p>
         </div>
         <div role="tabpanel" id="cvWeight" aria-labelledby="cvTab2" hidden>
           <div class="cv-row">
@@ -307,7 +237,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
           </div>
           <p class="cv-note" id="cvPackCap"></p>
           <div class="cv-out" id="cvBagOut" aria-live="polite"></div>
-          <p class="cv-note">Each figure is the declared percentage of that nutrient multiplied by the total amount in the packs you chose. Phosphate and potash are given as oxides (P₂O₅, K₂O), the way a fertiliser label states them.</p>
+          <p class="cv-note">Each figure is the declared percentage of that ingredient multiplied by the total amount in the packs you chose. Where the label declares a minimum, the result says “at least”. Phosphate and potash are given as oxides (P₂O₅, K₂O), the way a fertiliser label states them.</p>
         </div>
         <noscript><p class="cv-note">The converter needs JavaScript switched on.</p></noscript>
       </div>
@@ -328,7 +258,6 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
       <dl class="method">
         <div data-reveal><dt>Soil figures</dt><dd>The soil figures come from 770,160 samples of the Punjab soil testing programme. The samples were tested in about 2016 to 2018. The figures describe the soil as it was then.</dd></div>
         <div data-reveal><dt>District figures</dt><dd>A district figure describes the samples of the whole district. Your own field needs its own soil test.</dd></div>
-        <div data-reveal><dt>Map shapes</dt><dd>Each district is drawn from the squares of the Soil Atlas grid that hold samples. Each square is about 5.5 km by 4.8 km. A gap in the map is ground with no sample.</dd></div>
         <div data-reveal><dt>Crop plans</dt><dd>Each timeline follows our published crop plan. A crop plan is a general plan, set per acre for a typical crop on a typical soil. It does not replace a soil test.</dd></div>
         <div data-reveal><dt>Soil adjustment</dt><dd>The soil adjustment is a pilot. It uses the rules of the Nutrition creator on van.com.pk.</dd></div>
         <div data-reveal><dt>Wheat stage dates</dt><dd>The wheat stage dates are calculated from growing degree days. Growing degree days measure the heat a crop receives. The calculation uses Lahore’s temperature normals for 1991 to 2020. The dates therefore describe a normal season at Lahore.</dd></div>
@@ -352,7 +281,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
     <div><h3 class="footer__h">Head office</h3><p>605 Al-Hafeez Heights, Gulberg III, Lahore 54660</p><p><a href="tel:+924235762215">+92 42 35762215</a></p></div>
     <div><h3 class="footer__h">Plant</h3><p>49-Km Multan Road, Phool Nagar Bypass, Lahore</p></div>
     <div><h3 class="footer__h">Write to us</h3><p><a href="mailto:info@van.com.pk">info@van.com.pk</a></p><p><a href="mailto:partner@van.com.pk">partner@van.com.pk</a></p></div>
-    <div><h3 class="footer__h">Pages</h3><p><a href="products.html">Products</a></p><p><a href="tools.html">Vitalytics</a></p><p><a href="research.html">Research</a></p><p><a href="partner/index.html">Your brand</a></p><p><a href="about.html">About</a></p></div>
+    <div><h3 class="footer__h">Pages</h3><p><a href="products.html">Products</a></p><p><a href="soil.html">Soil Atlas</a></p><p><a href="tools.html">Vitalytics</a></p><p><a href="research.html">Research</a></p><p><a href="partner/index.html">Your brand</a></p><p><a href="about.html">About</a></p></div>
   </div>
   <p class="footer__legal">© 2026 Vital Agri Nutrients (Pvt) Ltd</p>
 </footer>
@@ -365,12 +294,12 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <script src="js/site.js?v=c735a2d2"></script>
 <script src="data/soil-districts.js?v=68ad3edf"></script>
 <script src="data/punjab-map.js?v=1a354f95"></script>
-<script src="data/crop-plans.js?v=fdb58efd"></script>
+<script src="data/crop-plans.js?v=0787f510"></script>
 <script src="data/crop-calendar.js?v=dff70b55"></script>
 <script src="js/crops.js?v=a06dfb8e"></script>
 <script src="data/simulator-text.js?v=4bbb9577"></script>
-<script src="js/tools.js?v=a2f10be2"></script>
-<script src="data/brands.js?v=e5fceb8c"></script>
-<script src="js/converter.js?v=6582acef"></script>
+<script src="js/tools.js?v=b536e830"></script>
+<script src="data/brands.js?v=ccae70e9"></script>
+<script src="js/converter.js?v=01034fb9"></script>
 </body>
 </html>

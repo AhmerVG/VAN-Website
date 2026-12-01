@@ -84,7 +84,7 @@
     { fam: 'K', name: 'Boron-coated potash 11:0:44', analysis: 'N 11% · K₂O 44%', form: 'Fully water-soluble granules · fertigation · 20 kg', use: '', tech: 'The granules are coated with boron in 2 forms.' },
     { fam: 'K', name: 'Potash 2:0:50 with sulfur, boron and magnesium', analysis: 'N 2% · K₂O 50% + S 1.5% · B 1% · Mg 1%', form: 'Granules for broadcasting, soluble powder for fertigation · 25 kg', use: '', tech: '' },
     { fam: 'K', name: 'Sulfate of potash (SOP)', analysis: 'K₂O 50% · S 17.5%', form: 'Soil application and fertigation · 25 kg', use: '', tech: '', traded: true },
-    { fam: 'K', name: 'Liquid potash, K₂O 30%', analysis: 'K₂O 30%', form: 'Liquid · fertigation and foliar · 1 L', use: '', tech: '' },
+    { fam: 'K', name: 'Liquid potash, K₂O 30%', analysis: 'K₂O 30% (% w/v, weight per volume)', form: 'Liquid · fertigation and foliar · 1 L', use: '', tech: '' },
     { fam: 'K', name: 'Potash 10:0:40 with magnesium, boron and chelated iron', analysis: 'N 10% · K₂O 40% + Mg · B · chelated Fe', form: 'Fertigation · 10 kg', use: '', tech: '' },
     { fam: 'NPK', name: 'NPK in 2 grades', analysis: 'NPK 15:15:15 and NPK 12:12:18', form: 'Side-dressing and band placement · NPK 15:15:15 in 1 kg and 20 kg · NPK 12:12:18 in 10 kg', use: '', tech: '' },
     { fam: 'NPK', name: 'Liquid NPK 8:8:6', analysis: 'N 8 · P₂O₅ 8 · K₂O 6 (% w/w)', form: 'Liquid · foliar · 1 L', use: '', tech: '' },
@@ -92,12 +92,12 @@
     { fam: 'MX', name: 'Liquid boron 5%', analysis: 'B 5% w/v', form: 'Liquid · fertigation and foliar · 1 L', use: '', tech: '' },
     { fam: 'MX', name: 'Liquid zinc 10%', analysis: 'Zn 10% w/v, as zinc sulfate', form: 'Liquid · fertigation and foliar · 3 L', use: '', tech: '' },
     { fam: 'MX', name: 'Granular zinc 21%', analysis: 'Zn 21%', form: 'Granules · 3 kg', use: '', tech: '' },
-    { fam: 'SEC', name: 'Liquid calcium and magnesium with nitrogen and boron', analysis: 'N 10% · Ca 6% · Mg 4% · B 1%', form: 'Liquid · fertigation and foliar · 1 L', use: '', tech: '' },
+    { fam: 'SEC', name: 'Liquid calcium and magnesium with nitrogen and boron', analysis: 'N 10% · Ca 6% · Mg 4% · B 1% (% w/v, weight per volume)', form: 'Liquid · fertigation and foliar · 1 L', use: '', tech: '' },
     { fam: 'SEC', name: 'Magnesium powder with boron', analysis: 'Mg 8.5% · B 1%', form: 'Powder · fertigation · 5 kg', use: '', tech: '' },
     { fam: 'SEC', name: 'Sulfur 70%', analysis: 'S 70%', form: 'Water-dispersible granules and powder · 1 kg, 5 kg and 20 kg', use: '', tech: '' },
     { fam: 'BIO', name: 'Compost with nitrogen', analysis: 'Organic matter 25% + N 5%', form: 'Soil applied · 20 kg', use: '', tech: '' },
     { fam: 'BIO', name: 'Potassium humate pellets', analysis: 'Humic acid 40% · K₂O 7%', form: 'Pellets · 8 kg', use: '', tech: '' },
-    { fam: 'BIO', name: 'Liquid humic acid with potash', analysis: 'Humic acid 10% · K₂O 3.5%', form: 'Liquid · fertigation · 4 L', use: '', tech: '' },
+    { fam: 'BIO', name: 'Liquid humic acid with potash', analysis: 'Humic acid 10% · K₂O 3.5% (% w/v, weight per volume)', form: 'Liquid · fertigation · 4 L', use: '', tech: '' },
     { fam: 'BIO', name: 'Liquid amino acids with humic acid, fulvic acid and seaweed', analysis: 'Amino acids 10% · humic 3.4% · fulvic 4.5% · seaweed 0.5% (% w/v)', form: 'Liquid · foliar · 0.5 L', use: '', tech: '' }
   ];
   var M = 'In production', T = 'On sale';

@@ -149,13 +149,13 @@ window.VAN_BRANDS = [
   },
   {
     slug: 'vl-potash-liquid', name: 'VL-Potash Liquid', cat: 'K',
-    analysis: 'K₂O 30%. VL-Potash Liquid is applied as a foliar spray or by fertigation.',
+    analysis: 'K₂O 30% (% w/v, weight per volume). VL-Potash Liquid is sprayed on the leaves (foliar spray) or applied in the irrigation water (fertigation).',
     unit: '% w/v', nutrients: [['Potash (K₂O)', '30']],
     form: 'Liquid',
     packs: ['1 L'],
     methods: ['Foliar', 'Fertigation'], filters: ['foliar', 'fertigation'],
     stages: ['Maturity'],
-    about: ['VL-Potash Liquid supplies potassium.', 'It is applied as a foliar spray or by fertigation.'],
+    about: ['VL-Potash Liquid supplies potassium.', 'It is sprayed on the leaves (foliar spray) or applied in the irrigation water (fertigation).'],
     guidance: [],
     wheat: [['Early growth', '1 pack', 'Foliar', '1 L'], ['Grand growth', '1 pack', 'Foliar', '1 L']],
     registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for VL-Potash Liquid.'],
@@ -266,7 +266,7 @@ window.VAN_BRANDS = [
   },
   {
     slug: 'cala-mag-v', name: 'Cala-Mag V', cat: 'SEC',
-    analysis: 'N 10% · Ca 6% · Mg 4% · B 1%',
+    analysis: 'N 10% · Ca 6% · Mg 4% · B 1% (% w/v, weight per volume)',
     unit: '% w/v', nutrients: [['Nitrogen (N)', '10'], ['Calcium (Ca)', '6'], ['Magnesium (Mg)', '4'], ['Boron (B)', '1']],
     form: '',
     packs: ['1 L'],
@@ -336,7 +336,7 @@ window.VAN_BRANDS = [
   },
   {
     slug: 'humi-grow-plus', name: 'Humi Grow Plus', cat: 'BIO', picNote: "The pack picture is drawn from the product's label artwork.",
-    analysis: 'Liquid. Humic acid 10% · K₂O 3.5%',
+    analysis: 'Liquid. Humic acid 10% · K₂O 3.5% (% w/v, weight per volume)',
     unit: '% w/v', nutrients: [['Humic acid', '10'], ['Potash (K₂O)', '3.5']],
     form: 'Liquid',
     packs: ['4 L'],

@@ -492,3 +492,10 @@ section[id] { scroll-margin-top: 110px; }
   .cv-row--bag .field:first-child { grid-column: 1 / -1; }
   .cv-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---- 1 Dec 2026: the Soil Atlas card that replaces Tool 1 (the map is on soil.html) ---- */
+.t-soilcard { padding-top: clamp(40px, 6vh, 64px); padding-bottom: clamp(40px, 6vh, 64px); }
+.t-soilcard__in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
+.t-soilcard h2 { max-width: 30ch; margin-top: 10px; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
+
+.cv-min { font-family: var(--sans); font-size: 14px; color: var(--ink-soft); letter-spacing: 0; }

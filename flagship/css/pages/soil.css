@@ -314,3 +314,26 @@ button.vt:hover { border-color: var(--ink); }
 #soil-built article a.k-row .k-grid img { max-height: 70px; width: 28px; object-fit: cover; object-position: center top; border-radius: 4px; }
 #caveats, #soil-myground, #soil-matrix { scroll-margin-top: 150px; }
 #teesra-khata { scroll-margin-top: 90px; }
+
+/* ---- 1 Dec 2026: the Soil Atlas full hero (Tahir). Applied by Re-skin tools\soilhero.py. ---- */
+.sa-hero { padding: clamp(112px, 14vh, 150px) var(--gutter) clamp(48px, 7vh, 80px); min-height: min(100vh, 900px); display: flex; align-items: center; }
+.sa-hero__grid { position: relative; width: 100%; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.sa-hero__title { font-size: clamp(40px, 4.6vw, 76px); max-width: 16ch; margin: 16px 0 22px; }
+.sa-hero__lead { color: var(--on-deep); max-width: 52ch; }
+.sa-hero__khata { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 28px; }
+.sa-hero__khata .tk-name { font-family: var(--urdu); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.9; color: var(--amber-lit); }
+.sa-hero__khata .k-cap { color: var(--on-deep-soft); }
+.sa-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.sa-hero__open .urdu { font-family: var(--urdu); font-size: 16px; line-height: 2; }
+.sa-hero__more { color: var(--on-deep); border-color: var(--hair-light); }
+.sa-hero__map { margin: 0; }
+.sa-hero__canvas { height: min(66vh, 620px); display: grid; place-items: center; }
+.sa-hero__canvas canvas { display: block; max-width: 100%; opacity: 0; transition: opacity 0.8s; }
+.sa-hero__canvas.is-drawn canvas { opacity: 1; }
+.sa-hero__map figcaption { margin-top: 12px; font-size: 13.5px; color: var(--on-deep-soft); max-width: 60ch; }
+.sa-hero ~ .sa-tk .tk-fold { display: none; }
+@media (max-width: 1000px) {
+  .sa-hero { min-height: 0; padding-top: 104px; }
+  .sa-hero__grid { grid-template-columns: 1fr; }
+  .sa-hero__canvas { height: 46vh; min-height: 260px; }
+}
