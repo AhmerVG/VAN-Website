@@ -100,7 +100,7 @@ window.VAN_BRANDS = [
     stageLead: 'The 5 L bottle label gives these doses and stages.',
     stageList: ['For wheat, apply 5 L per acre with the 2nd irrigation.', 'For maize, apply 5 L per acre before cob formation.', 'For sugarcane planted in February, apply 5 L per acre in June and 5 L per acre in July.', 'For potato, apply 5 L per acre at tuber initiation, when tubers start to form.', 'For tomato, chilli and other vegetables, apply 2.5 L per acre at flowering and 2.5 L per acre at fruit set.', 'For banana, apply 5 L per acre when flowering starts and 5 L per acre at fruit set.'],
     about: ['V-Germinator Pro supplies phosphorus.'],
-    guidance: ['If growth is slow after sowing, apply an extra 5 L per acre with the 1st irrigation.', 'Shake the bottle well before use. Mix 1 acre’s dose in a drum holding 200 L of water. While irrigating, pour this solution slowly into the flowing water at the field inlet.', 'Dealers sell V-Germinator Pro for fertigation.'],
+    guidance: ['If growth is slow after sowing, apply an extra 5 L per acre with the 1st irrigation.', 'Shake the bottle well before use. Mix 1 acre’s dose in a drum holding 200 L of water. While irrigating, pour this solution slowly into the flowing water at the field inlet.', 'Dealers sell V-Germinator Pro for fertigation.', 'Drone spraying of V-Germinator Pro is arranged only through VAN.'],
     wheat: [],
     registration: ['We hold Pakistan Standards and Quality Control Authority (PSQCA) licence CM/L-4300/2026 for V-Germinator Pro.', 'V-Germinator Pro is made to the standard PS 5469-2020.'],
     img: 'v-germinator-pro', imgV: 3, imgAlt: 'The front of the 5 L bottle of V-Germinator Pro.'

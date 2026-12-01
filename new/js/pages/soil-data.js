@@ -1437,7 +1437,7 @@ const FARMER_PRICE                              = {
   'green-phosphate': [{ size: 35, unit: 'kg', pricePkr: 12000 }, { size: 50, unit: 'kg', pricePkr: 16800 }],
   'v-phosphate': [{ size: 10, unit: 'kg', pricePkr: 7100 }],
   'fusion-phosphate': [{ size: 50, unit: 'kg', pricePkr: 15000 }],
-  'v-germinator-pro': [{ size: 8, unit: 'L', pricePkr: 4550 }],
+  'v-germinator-pro': [{ size: 5, unit: 'L', pricePkr: 5400 }],
   // Potash
   'vital-potash': [{ size: 5, unit: 'kg', pricePkr: 2900 }, { size: 20, unit: 'kg', pricePkr: 10500 }],
   'fusion-potash': [{ size: 25, unit: 'kg', pricePkr: 11500 }],
