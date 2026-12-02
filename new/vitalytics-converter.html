@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit and bag converter · Vitalytics · Vital Agri Nutrients</title>
+<meta name="description" content="Convert acres, kanal, marla, hectares and murabba, or kilograms, maunds, tonnes and bags. The converter also works out the kilograms of each ingredient declared on the label of the VAN packs you choose.">
+<link rel="canonical" href="https://www.van.com.pk/vitalytics-converter.html">
+<script>(function(){var q=location.search,c=null;try{c=localStorage.getItem('van-motion')}catch(e){}
+if(/[?&]motion=1/.test(q))c='full';if(/[?&]motion=0/.test(q))c='calm';
+var os=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=7c9fec23">
+<link rel="stylesheet" href="css/tools.css?v=a5401621">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vital Agri Nutrients">
+<meta property="og:title" content="Unit and bag converter · Vitalytics · Vital Agri Nutrients">
+<meta property="og:description" content="Convert acres, kanal, marla, hectares and murabba, or kilograms, maunds, tonnes and bags. The converter also works out the kilograms of each ingredient declared on the label of the VAN packs you choose.">
+<meta property="og:url" content="https://www.van.com.pk/vitalytics-converter.html">
+<meta property="og:image" content="https://www.van.com.pk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label" id="cursorLabel"></span></div><div class="cursor__dot"></div></div>
+
+<header class="nav" id="nav"><div class="nav__pill">
+  <a class="nav__brand" href="index.html" aria-label="Vital Agri Nutrients, home"><img class="nav__logo" src="img/brand/van-mark.svg" alt="" width="136" height="50"><span class="nav__name">Vital Agri Nutrients</span></a>
+  <nav class="nav__links" aria-label="Main menu">
+    <a href="products.html">Products</a><a href="soil.html">Soil Atlas</a><a href="tools.html" aria-current="page">Vitalytics</a><a href="research.html">Research</a><a href="knowledge/index.html">Knowledge</a><a href="partner/index.html">Your brand</a><a href="about.html">About</a>
+  </nav>
+  <a class="btn btn--small magnetic" href="crops.html" data-cursor="Open"><span>Find my crop plan</span></a>
+</div></header>
+
+<main id="main">
+
+  <!-- Tool 4: Unit and bag converter (1 Dec 2026). Text from the old Tools page (Tools.tsx, Converter.tsx); js/converter.js. -->
+  <section class="band t-first band--clay t-converter" id="converter" aria-labelledby="converterTitle">
+    <div class="t-wrap">
+      <p class="t-back"><a href="tools.html">← All Vitalytics tools</a></p>
+      <div class="band__head">
+        <div>
+          <span class="eyebrow" data-reveal>Vitalytics · Tool 4</span>
+          <h1 class="h-lg" id="converterTitle" data-reveal>Convert land, weight and the nutrients in a bag</h1>
+        </div>
+        <div class="lead" data-reveal><p>This converter does 3 calculations that farmers and dealers otherwise do on paper. The “What’s in the bag” tab uses the declared analysis of each VAN brand. The declared analysis is the percentage of each ingredient that VAN states on the label. The tab works out the kilograms of each declared ingredient from these percentages and the packs you choose.</p></div>
+      </div>
+      <div class="cv" id="converterTool">
+        <div class="cv-tabs" role="tablist" aria-label="Converter">
+          <button type="button" role="tab" id="cvTab1" aria-controls="cvLand" aria-selected="true">Land</button>
+          <button type="button" role="tab" id="cvTab2" aria-controls="cvWeight" aria-selected="false" tabindex="-1">Weight and yield</button>
+          <button type="button" role="tab" id="cvTab3" aria-controls="cvBag" aria-selected="false" tabindex="-1">What’s in the bag</button>
+        </div>
+        <div role="tabpanel" id="cvLand" aria-labelledby="cvTab1">
+          <div class="cv-row">
+            <div class="field"><label for="cvAreaVal">You have</label><input class="tinput fig" id="cvAreaVal" value="1" inputmode="decimal" autocomplete="off"></div>
+            <div class="field"><label for="cvAreaUnit">Unit</label><select id="cvAreaUnit"></select></div>
+          </div>
+          <div class="cv-out" id="cvAreaOut" aria-live="polite"></div>
+          <p class="cv-note">1 acre = 8 kanal = 160 marla = 0.404686 hectare. These are the units used in land revenue records for farmland. Kanal and marla for town plots are often a different size.</p>
+        </div>
+        <div role="tabpanel" id="cvWeight" aria-labelledby="cvTab2" hidden>
+          <div class="cv-row">
+            <div class="field"><label for="cvWVal">You have</label><input class="tinput fig" id="cvWVal" value="1" inputmode="decimal" autocomplete="off"></div>
+            <div class="field"><label for="cvWUnit">Unit</label><select id="cvWUnit"></select></div>
+          </div>
+          <div class="cv-out" id="cvWOut" aria-live="polite"></div>
+          <div class="cv-yield"><span class="eyebrow">As a yield</span><p id="cvYield"></p></div>
+        </div>
+        <div role="tabpanel" id="cvBag" aria-labelledby="cvTab3" hidden>
+          <div class="cv-row cv-row--bag">
+            <div class="field"><label for="cvProduct">Product</label><select id="cvProduct"></select></div>
+            <div class="field"><label for="cvPacks">How many packs</label><input class="tinput fig" id="cvPacks" value="1" inputmode="decimal" autocomplete="off"></div>
+          </div>
+          <p class="cv-note" id="cvPackCap"></p>
+          <div class="cv-out" id="cvBagOut" aria-live="polite"></div>
+          <p class="cv-note">Each figure is the declared percentage of that ingredient multiplied by the total amount in the packs you chose. Where the label declares a minimum, the result says “at least”. Phosphate and potash are given as oxides (P₂O₅, K₂O), the way a fertiliser label states them.</p>
+        </div>
+        <noscript><p class="cv-note">The converter needs JavaScript switched on.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="footer__curve" aria-hidden="true"></div>
+  <img class="footer__logo" src="img/brand/van-logo-light.svg" alt="Vital Agri Nutrients (Pvt) Ltd" width="300" height="82" loading="lazy">
+  <span class="rule rule--light" data-reveal></span>
+  <div class="footer__grid">
+    <div><h3 class="footer__h">Head office</h3><p>605 Al-Hafeez Heights, Gulberg III, Lahore 54660</p><p><a href="tel:+924235762215">+92 42 35762215</a></p></div>
+    <div><h3 class="footer__h">Plant</h3><p>49-Km Multan Road, Phool Nagar Bypass, Lahore</p></div>
+    <div><h3 class="footer__h">Write to us</h3><p><a href="mailto:info@van.com.pk">info@van.com.pk</a></p><p><a href="https://wa.me/923005003041">WhatsApp +92 300 5003041</a></p><p><a href="https://pk.linkedin.com/company/vital-agri-nutrients-private-limited" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/share/1J3LtwgQw3/" target="_blank" rel="noopener">Facebook</a></p><p><a href="mailto:partner@van.com.pk">partner@van.com.pk</a></p></div>
+    <div><h3 class="footer__h">Pages</h3><p><a href="products.html">Products</a></p><p><a href="soil.html">Soil Atlas</a></p><p><a href="tools.html">Vitalytics</a></p><p><a href="research.html">Research</a></p><p><a href="knowledge/index.html">Knowledge</a></p><p><a href="partner/index.html">Your brand</a></p><p><a href="about.html">About</a></p><p><a href="where-to-buy.html">Where to buy</a></p></div>
+  </div>
+  <p class="footer__legal">© 2026 Vital Agri Nutrients (Pvt) Ltd</p>
+</footer>
+
+<div class="calm-note" id="calmNote" hidden><span>Motion is reduced on this device.</span><button type="button">Play full motion</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/site.js?v=c735a2d2"></script>
+<script src="data/brands.js?v=ccae70e9"></script>
+<script src="js/converter.js?v=01034fb9"></script>
+</body>
+</html>

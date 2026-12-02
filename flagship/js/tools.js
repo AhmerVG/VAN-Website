@@ -643,7 +643,11 @@
       return lines.join('\n');
     }
 
+    var openStages = {};
+    out.addEventListener('toggle', function (e) { var d = e.target; if (d.classList && d.classList.contains('tl__det')) openStages[d.getAttribute('data-si')] = d.open; }, true);
+    window.addEventListener('beforeprint', function () { $$('.tl__det', out).forEach(function (d) { d.open = true; }); });
     function render(cropChanged) {
+      if (cropChanged) openStages = {};
       var P = PL.plans[state.crop], a = state.acres, res = calcCreator(state.crop, a, state.readings), tl = timeline(state.crop, a, state.date);
       var acresText = fmtInt(a) + ' acre' + (a > 1 ? 's' : '');
       var sowD = parseIso(state.date);
@@ -677,7 +681,7 @@
       h += '<section class="lsec"><h4 class="lsec__h"><span class="fig">B</span> Nutrients applied on ' + acresText + '</h4>';
       if (state.readings.pH > 8) h += '<p class="warn"><b>Soil pH above 8.</b> In calcareous soil with a pH above 8, free calcium binds most of the phosphate applied as fertiliser before the roots can take it up.</p>';
       h += '<dl class="nut">' + res.nutrients.map(function (n) { return '<div><dt>' + n.label + '</dt><dd class="fig">' + group(n.text) + '</dd></div>'; }).join('') + '</dl>';
-      if (P.rangeSentence) h += '<p class="lnote">The bag totals come from the Nutrition creator on van.com.pk. The timeline comes from our published crop plan. For ' + P.inline + ', the bag totals and the timeline do not contain exactly the same products. ' + P.rangeSentence.replace(/ below is a range/g, ' above is a range') + '</p>';
+      if (P.rangeSentence) h += '<p class="lnote">The bag totals come from the Nutrition creator on the crop pages. The timeline comes from our published crop plan. For ' + P.inline + ', the bag totals and the timeline do not contain exactly the same products. ' + P.rangeSentence.replace(/ below is a range/g, ' above is a range') + '</p>';
       h += '</section>';
 
       /* 3. Timeline */
@@ -685,12 +689,17 @@
       if (state.crop === 'wheat') h += '<p class="lnote">' + (tl[0].dates ? 'The dates are calculated for a normal season at Lahore. They are not a forecast for your district or for this year’s weather.' : 'Enter your sowing date to see the date of each stage.') + '</p>';
       else h += '<p class="lnote">We publish stage dates for wheat only. For ' + P.inline + ', the timeline lists the stages in order.</p>';
       if (P.rows.some(function (r) { return r.spray; })) h += '<p class="lnote">The spray rates in this plan are published per 200 litres of water. The figures for ' + acresText + ' assume 1 tank of 200 litres per acre.</p>';
-      h += '<ol class="tl">' + tl.map(function (s) {
-        return '<li class="tl__stage"><div class="tl__head"><span class="fig tl__n">' + s.n + '</span><div><p class="tl__name">' + esc(s.name) + '</p>' + (s.dates ? '<p class="fig tl__dates">' + s.dates.text + '</p>' : '') + '</div></div>' +
+      // 2 Dec 2026 (Tahir): on phones each stage with products is folded; the grower opens the stages they need. Wider screens open them all.
+      var openAll = !window.matchMedia || window.matchMedia('(min-width: 701px)').matches;
+      h += '<ol class="tl">' + tl.map(function (s, si) {
+        var headIn = '<span class="fig tl__n">' + s.n + '</span><div><p class="tl__name">' + esc(s.name) + '</p>' + (s.dates ? '<p class="fig tl__dates">' + s.dates.text + '</p>' : '') + '</div>';
+        if (s.rows.length) headIn += '<span class="tl__more">' + s.rows.length + ' product' + (s.rows.length > 1 ? 's' : '') + '</span>';
+        var isOpen = openAll || openStages[si];
+        return '<li class="tl__stage">' + (s.rows.length ? '<details class="tl__det" data-si="' + si + '"' + (isOpen ? ' open' : '') + '><summary class="tl__head">' + headIn + '</summary>' : '<div class="tl__head">' + headIn + '</div>') +
           (s.rows.length ? '<div class="tl__rows">' + s.rows.map(function (r) {
             return '<div class="tl__row"><span class="tl__p"><b>' + esc(r.product) + '</b>' + (r.van ? '' : '<span class="tag tag--grey">not made by VAN</span>') + '<span class="tl__m">' + esc(r.method) + '</span></span>' +
               '<span class="tl__q"><span class="tl__k">Per acre</span><span class="fig">' + esc(r.rate) + '</span></span><span class="tl__q"><span class="tl__k">For ' + acresText + '</span><span class="fig">' + r.qty + '</span>' + (r.range ? '<span class="tl__k">Where a rate is a range, the figure for ' + acresText + ' uses the lower rate.</span>' : '') + '</span></div>';
-          }).join('') + '</div>' : '<p class="lnote">The published plan applies nothing new at this stage.</p>') + '</li>';
+          }).join('') + '</div></details>' : '<p class="lnote">The published plan applies nothing new at this stage.</p>') + '</li>';
       }).join('') + '</ol></section>';
 
       h += '<p class="lnote ledger__limit">This crop plan is a general plan, set per acre for a typical crop on a typical soil. It is not a prescription for your field. It does not replace a soil test.</p>' +

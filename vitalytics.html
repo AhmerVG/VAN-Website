@@ -6,6 +6,14 @@
 <title>Vitalytics: crop and farm tools · Vital Agri Nutrients</title>
 <meta name="description" content="Vitalytics is the set of free grower tools of Vital Agri Nutrients. It has 4 tools: a crop nutrition creator for 8 crops, a sowing calendar for 28 crop plans, a farm discipline simulator and a unit and bag converter.">
 <link rel="canonical" href="https://www.van.com.pk/vitalytics.html">
+<script>/* 2 Dec 2026: the tools moved to their own pages. Old links (shared plans, sections, soil links) open the right page. */
+(function(){var s=location.search,h=location.hash,g=function(k){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(s);return m?m[1]:null;},to=null;
+if(g('district')!==null||g('layer')!==null)to='soil.html'+(g('district')?'?district='+g('district'):'');
+else if(g('crop')!==null||g('acres')!==null||g('sow')!==null||h==='#creator')to='vitalytics-creator.html'+s;
+else if(g('sim')!==null||h==='#simulator')to='vitalytics-simulator.html'+s;
+else if(h==='#converter')to='vitalytics-converter.html';
+else if(g('month')!==null||h==='#calendar'){var n=+g('month');to='crops.html'+(n>=1&&n<=12?'?month='+(n-1):'')+'#dial';}
+if(to)location.replace(to);})();</script>
 <script>(function(){var q=location.search,c=null;try{c=localStorage.getItem('van-motion')}catch(e){}
 if(/[?&]motion=1/.test(q))c='full';if(/[?&]motion=0/.test(q))c='calm';
 var os=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +22,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="flagship/css/site.css?v=7c9fec23">
-<link rel="stylesheet" href="flagship/css/tools.css?v=015cb8eb">
+<link rel="stylesheet" href="flagship/css/tools.css?v=a5401621">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vital Agri Nutrients">
 <meta property="og:title" content="Vitalytics: crop and farm tools · Vital Agri Nutrients">
@@ -45,12 +53,12 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
       <p class="eyebrow eyebrow--light t-hero__eyebrow" data-reveal>Vitalytics · free tools for your field</p>
       <h1 class="h-xl t-hero__title" id="heroTitle">Crop and farm tools for your field</h1>
       <div class="t-hero__row">
-        <p class="lead" data-reveal>Vitalytics has 4 free tools for growers. They work out a crop plan for your acres, the months in which each crop plan can start and the yield that your farm practices could give. They also convert land units and pack weights and show the nutrients in your packs. The soil figures for your district are on their own page, the <a href="soil.html">Soil Atlas</a>.</p>
-        <nav class="t-tabs" aria-label="Tools on this page" data-reveal>
-          <a href="#creator" data-cursor="Go"><span class="fig">01</span><span>Crop nutrition creator</span></a>
-          <a href="#calendar" data-cursor="Go"><span class="fig">02</span><span>Sowing calendar</span></a>
-          <a href="#simulator" data-cursor="Go"><span class="fig">03</span><span>Farm discipline simulator</span></a>
-          <a href="#converter" data-cursor="Go"><span class="fig">04</span><span>Unit and bag converter</span></a>
+        <p class="lead" data-reveal>Vitalytics has 4 free tools for growers. Choose a tool below to open it. For the soil figures of your district, open the <a href="soil.html">Soil Atlas</a> page.</p>
+        <nav class="t-tabs t-tabs--pages" aria-label="Vitalytics tools" data-reveal>
+          <a href="vitalytics-creator.html" data-cursor="Open"><span class="fig">01</span><span>Crop nutrition creator<small>The creator works out the bags, the nutrients and a stage-by-stage timeline for 8 crops for the acres you enter.</small></span></a>
+          <a href="crops.html#dial" data-cursor="Open"><span class="fig">02</span><span>Sowing calendar<small>The calendar shows the months in which each of the 28 crop plans can start. The calendar is on the Crop plans page.</small></span></a>
+          <a href="vitalytics-simulator.html" data-cursor="Open"><span class="fig">03</span><span>Farm discipline simulator<small>The simulator estimates the yield you could get from your farm practices. It is a pilot for wheat and potato.</small></span></a>
+          <a href="vitalytics-converter.html" data-cursor="Open"><span class="fig">04</span><span>Unit and bag converter<small>The converter converts land units and pack weights. It also works out the nutrients in your packs.</small></span></a>
         </nav>
       </div>
     </div>
@@ -68,204 +76,6 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
     </div>
   </section>
 
-  <!-- Tool 2: Crop nutrition creator -->
-  <section class="band t-creator" id="creator" aria-labelledby="creatorTitle">
-    <div class="t-wrap">
-      <div class="band__head">
-        <div>
-          <span class="eyebrow" data-reveal>Tool 1 · Crop nutrition creator</span>
-          <h2 class="h-lg" id="creatorTitle" data-reveal>Crop nutrition creator</h2>
-        </div>
-        <p class="lead" data-reveal>The creator works out the bags, the nutrients and the stage-by-stage timeline for 8 crops. It uses our published crop plan and the rules of the Nutrition creator on van.com.pk. It multiplies each amount by your acres. If you enter a soil reading, it also adjusts the amounts to your soil.</p>
-      </div>
-      <span class="rule" data-reveal></span>
-
-      <div class="creator" id="creatorApp">
-        <form class="console" id="creatorForm" novalidate aria-label="Your crop and your field">
-          <p class="console__title">Your field</p>
-
-          <div class="cstep">
-            <p class="cstep__label" id="cropLabel"><span class="fig">1</span> Crop</p>
-            <p class="cstep__hint">Pick your crop.</p>
-            <div class="crops" id="creatorCrops" role="radiogroup" aria-labelledby="cropLabel"></div>
-          </div>
-
-          <div class="cstep">
-            <label class="cstep__label" for="creatorAcres"><span class="fig">2</span> Acres</label>
-            <p class="cstep__hint" id="acresHint">Set your acres, from 1 to 500.</p>
-            <div class="dual">
-              <input type="range" id="acresRange" min="1" max="500" step="1" value="1" aria-label="Acres, slider">
-              <input type="number" id="creatorAcres" class="tinput fig" inputmode="numeric" min="1" max="500" step="1" value="1" aria-describedby="acresHint">
-            </div>
-          </div>
-
-          <div class="cstep">
-            <label class="cstep__label" for="creatorDate"><span class="fig">3</span> <span id="dateLabel">Sowing date</span></label>
-            <p class="cstep__hint" id="dateHint">Enter your sowing date.</p>
-            <input type="date" id="creatorDate" class="tinput fig" aria-describedby="dateHint">
-          </div>
-
-          <fieldset class="cstep">
-            <legend class="cstep__label"><span class="fig">4</span> Soil readings</legend>
-            <p class="cstep__hint">Enter the figures from your soil report. Leave a reading empty if your report does not give it.</p>
-            <div class="soilgrid">
-              <div class="field">
-                <label for="soil_pH">Soil pH</label>
-                <input type="number" id="soil_pH" class="tinput fig" inputmode="decimal" min="0" max="14" step="0.1" data-param="pH">
-              </div>
-              <div class="field">
-                <label for="soil_OM">Organic matter, %</label>
-                <input type="number" id="soil_OM" class="tinput fig" inputmode="decimal" min="0" max="10" step="0.01" data-param="OM">
-              </div>
-              <div class="field">
-                <label for="soil_P2O">Available phosphorus (P), ppm</label>
-                <input type="number" id="soil_P2O" class="tinput fig" inputmode="decimal" min="0" max="200" step="0.1" data-param="P2O" aria-describedby="pHint">
-              </div>
-            </div>
-            <p class="note" id="pHint">Enter phosphorus as phosphorus (P) in ppm. Do not enter a P₂O₅ figure.</p>
-            <p class="note" id="soilRule"></p>
-            <div class="field field--inset">
-              <label for="creatorDistrict">No soil report? Choose your district.</label>
-              <select id="creatorDistrict"><option value="">Choose your district</option></select>
-              <p class="note">The creator then fills the 3 readings with that district’s median readings from the samples that the Punjab soil testing programme tested in about 2016 to 2018.</p>
-            </div>
-            <button type="button" class="link-btn" id="soilClear">Clear the soil readings</button>
-          </fieldset>
-        </form>
-
-        <div class="ledger" id="planResult" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tool 3: Sowing calendar. The full calendar, the season dial and the 28 plans are on crops.html (Tahir, 26 Nov 2026). -->
-  <section class="band band--clay t-calendar" id="calendar" aria-labelledby="calendarTitle">
-    <div class="t-wrap t-calcard">
-      <div class="t-calcard__copy">
-        <span class="eyebrow" data-reveal>Tool 2 · Sowing calendar</span>
-        <h2 class="h-lg" id="calendarTitle" data-reveal>When each crop plan can start</h2>
-        <div class="crops__month" id="cropMonth" aria-live="polite"></div>
-        
-      </div>
-      <figure class="crops__wheel t-calcard__wheel">
-        <svg id="cropWheel" viewBox="0 0 420 420" role="group" aria-label="Sowing wheel: choose a month to open the crop plans that can start in that month"></svg>
-        <figcaption>Choose a month to see its crop plans.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Tool 4: Farm discipline simulator -->
-  <section class="band band--deep t-sim" id="simulator" aria-labelledby="simTitle">
-    <div class="t-wrap">
-      <div class="band__head">
-        <div>
-          <span class="eyebrow eyebrow--light" data-reveal>Tool 3 · Farm discipline simulator · Pilot for wheat and potato</span>
-          <h2 class="h-lg" id="simTitle" data-reveal>Farm discipline simulator</h2>
-        </div>
-        <p class="lead" data-reveal>You score 10 practices of your season as Bad, OK or Best. The simulator then estimates the yield that your scores would give. It also shows which practices could add the most yield.</p>
-      </div>
-      <span class="rule rule--light" data-reveal></span>
-
-      <div class="sim" id="simApp">
-        <div class="sim__board">
-          <div class="sim__crop" role="radiogroup" aria-label="Crop" id="simCrops"></div>
-          <div class="sim__gauge">
-            <svg id="simGauge" viewBox="0 0 320 180" role="img" aria-labelledby="simGaugeTitle"><title id="simGaugeTitle">Estimated yield gauge</title></svg>
-            <p class="sim__label">Estimated yield from your scores (model estimate)</p>
-            <p class="sim__value"><span class="fig" id="simYield">0</span> <span class="sim__unit">maunds per acre</span></p>
-            <p class="sim__gap" id="simGap" aria-live="polite"></p>
-          </div>
-          <div class="sim__target">
-            <label for="simTarget">Your yield target, maunds per acre</label>
-            <div class="dual dual--dark">
-              <input type="range" id="simTargetRange" min="0" max="78" step="1" value="60" aria-label="Yield target, slider">
-              <input type="number" id="simTarget" class="tinput fig" inputmode="numeric" min="0" max="78" step="1" value="60" aria-describedby="simTargetNote">
-            </div>
-            <p class="note" id="simTargetNote"></p>
-          </div>
-          <div class="sim__loss">
-            <h3 class="sim__h">Where the most yield could be gained (model estimates, not trial results)</h3>
-            <ol class="sim__bars" id="simBars" aria-live="polite"></ol>
-          </div>
-        </div>
-        <div class="sim__practices">
-          <p class="t-step t-step--light">Score each practice of your season. Every practice starts at OK.</p>
-          <div id="simLevers"></div>
-        </div>
-      </div>
-      <p class="note sim__pilot">This is a pilot model built from our own agronomy work. It has not yet been checked against a full season’s field results. Use the estimated yield as a rough guide to which practices matter most. It is not a forecast for your field.</p>
-      <p class="sim__more"><a class="link-arrow" href="simulator.html" data-cursor="Open">Open the farm discipline simulator on van.com.pk</a></p>
-    </div>
-  </section>
-
-  <!-- Tool 5: Unit and bag converter (1 Dec 2026). Text from the old Tools page (Tools.tsx, Converter.tsx); js/converter.js. -->
-  <section class="band band--clay t-converter" id="converter" aria-labelledby="converterTitle">
-    <div class="t-wrap">
-      <div class="band__head">
-        <div>
-          <span class="eyebrow" data-reveal>Tool 4 · Unit and bag converter</span>
-          <h2 class="h-lg" id="converterTitle" data-reveal>Convert land, weight and the nutrients in a bag</h2>
-        </div>
-        <div class="lead" data-reveal><p>This converter does 3 calculations that farmers and dealers otherwise do on paper. The “What’s in the bag” tab uses the declared analysis of each VAN brand. The declared analysis is the percentage of each ingredient that VAN states on the label. The tab works out the kilograms of each declared ingredient from these percentages and the packs you choose.</p></div>
-      </div>
-      <div class="cv" id="converterTool">
-        <div class="cv-tabs" role="tablist" aria-label="Converter">
-          <button type="button" role="tab" id="cvTab1" aria-controls="cvLand" aria-selected="true">Land</button>
-          <button type="button" role="tab" id="cvTab2" aria-controls="cvWeight" aria-selected="false" tabindex="-1">Weight and yield</button>
-          <button type="button" role="tab" id="cvTab3" aria-controls="cvBag" aria-selected="false" tabindex="-1">What’s in the bag</button>
-        </div>
-        <div role="tabpanel" id="cvLand" aria-labelledby="cvTab1">
-          <div class="cv-row">
-            <div class="field"><label for="cvAreaVal">You have</label><input class="tinput fig" id="cvAreaVal" value="1" inputmode="decimal" autocomplete="off"></div>
-            <div class="field"><label for="cvAreaUnit">Unit</label><select id="cvAreaUnit"></select></div>
-          </div>
-          <div class="cv-out" id="cvAreaOut" aria-live="polite"></div>
-          <p class="cv-note">1 acre = 8 kanal = 160 marla = 0.404686 hectare. These are the units used in land revenue records for farmland. Kanal and marla for town plots are often a different size.</p>
-        </div>
-        <div role="tabpanel" id="cvWeight" aria-labelledby="cvTab2" hidden>
-          <div class="cv-row">
-            <div class="field"><label for="cvWVal">You have</label><input class="tinput fig" id="cvWVal" value="1" inputmode="decimal" autocomplete="off"></div>
-            <div class="field"><label for="cvWUnit">Unit</label><select id="cvWUnit"></select></div>
-          </div>
-          <div class="cv-out" id="cvWOut" aria-live="polite"></div>
-          <div class="cv-yield"><span class="eyebrow">As a yield</span><p id="cvYield"></p></div>
-        </div>
-        <div role="tabpanel" id="cvBag" aria-labelledby="cvTab3" hidden>
-          <div class="cv-row cv-row--bag">
-            <div class="field"><label for="cvProduct">Product</label><select id="cvProduct"></select></div>
-            <div class="field"><label for="cvPacks">How many packs</label><input class="tinput fig" id="cvPacks" value="1" inputmode="decimal" autocomplete="off"></div>
-          </div>
-          <p class="cv-note" id="cvPackCap"></p>
-          <div class="cv-out" id="cvBagOut" aria-live="polite"></div>
-          <p class="cv-note">Each figure is the declared percentage of that ingredient multiplied by the total amount in the packs you chose. Where the label declares a minimum, the result says “at least”. Phosphate and potash are given as oxides (P₂O₅, K₂O), the way a fertiliser label states them.</p>
-        </div>
-        <noscript><p class="cv-note">The converter needs JavaScript switched on.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <!-- About the figures -->
-  <section class="band t-method" aria-labelledby="methodTitle">
-    <div class="t-wrap">
-      <div class="band__head">
-        <div>
-          <span class="eyebrow" data-reveal>Read this before you act</span>
-          <h2 class="h-lg" id="methodTitle" data-reveal>About the figures on this page</h2>
-        </div>
-        <div class="lead" data-reveal><p>The tools on this page use the data and rules of the tools on van.com.pk, with 3 differences.</p><ol class="diffs"><li>This page takes 1 to 500 acres. The <a href="crops.html">Nutrition creator on van.com.pk</a> takes 1 to 50 acres.</li><li>This page takes 3 soil readings. The Nutrition creator on van.com.pk takes up to 10 readings. For a field with a full soil report, use the Nutrition creator on van.com.pk.</li><li>The simulator on this page lists every estimated yield gain above 0.2 maunds per acre. The simulator on van.com.pk lists the 3 largest estimated yield gains.</li></ol></div>
-      </div>
-      <span class="rule" data-reveal></span>
-      <dl class="method">
-        <div data-reveal><dt>Soil figures</dt><dd>The soil figures come from 770,160 samples of the Punjab soil testing programme. The samples were tested in about 2016 to 2018. The figures describe the soil as it was then.</dd></div>
-        <div data-reveal><dt>District figures</dt><dd>A district figure describes the samples of the whole district. Your own field needs its own soil test.</dd></div>
-        <div data-reveal><dt>Crop plans</dt><dd>Each timeline follows our published crop plan. A crop plan is a general plan, set per acre for a typical crop on a typical soil. It does not replace a soil test.</dd></div>
-        <div data-reveal><dt>Soil adjustment</dt><dd>The soil adjustment is a pilot. It uses the rules of the Nutrition creator on van.com.pk.</dd></div>
-        <div data-reveal><dt>Wheat stage dates</dt><dd>The wheat stage dates are calculated from growing degree days. Growing degree days measure the heat a crop receives. The calculation uses Lahore’s temperature normals for 1991 to 2020. The dates therefore describe a normal season at Lahore.</dd></div>
-        <div data-reveal><dt>Estimated yield</dt><dd>The estimated yield in the simulator is a model estimate. The model is a pilot.</dd></div>
-      </dl>
-      <p class="method__link" data-reveal><a class="link-arrow" href="soil.html" data-cursor="Open">Read the method and limitations of the soil data on van.com.pk</a></p>
-    </div>
-  </section>
 
 
   <!-- 2 Dec 2026: moved here from the footer (one action per page) -->
@@ -291,16 +101,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="flagship/js/site.js?v=c735a2d2"></script>
-<script src="flagship/data/soil-districts.js?v=68ad3edf"></script>
-<script src="flagship/data/punjab-map.js?v=1a354f95"></script>
-<script src="flagship/data/crop-plans.js?v=0787f510"></script>
-<script src="flagship/data/crop-calendar.js?v=dff70b55"></script>
-<script src="flagship/js/crops.js?v=a06dfb8e"></script>
-<script src="flagship/data/simulator-text.js?v=4bbb9577"></script>
-<script src="flagship/js/tools.js?v=b536e830"></script>
-<script src="flagship/data/brands.js?v=ccae70e9"></script>
-<script src="flagship/js/converter.js?v=01034fb9"></script>
-<script src="/flagship/js/search-index.js?v=fa12eb6e" defer></script>
+<script src="/flagship/js/search-index.js?v=605c4ecf" defer></script>
 <script src="/flagship/js/search.js?v=47665f17" defer></script>
 </body>
 </html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm discipline simulator · Vitalytics · Vital Agri Nutrients</title>
+<meta name="description" content="You score 10 practices of your season as Bad, OK or Best. The simulator then estimates the yield that those practices would give. It is a pilot for wheat and potato.">
+<link rel="canonical" href="https://www.van.com.pk/vitalytics-simulator.html">
+<script>(function(){var q=location.search,c=null;try{c=localStorage.getItem('van-motion')}catch(e){}
+if(/[?&]motion=1/.test(q))c='full';if(/[?&]motion=0/.test(q))c='calm';
+var os=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=7c9fec23">
+<link rel="stylesheet" href="css/tools.css?v=a5401621">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vital Agri Nutrients">
+<meta property="og:title" content="Farm discipline simulator · Vitalytics · Vital Agri Nutrients">
+<meta property="og:description" content="You score 10 practices of your season as Bad, OK or Best. The simulator then estimates the yield that those practices would give. It is a pilot for wheat and potato.">
+<meta property="og:url" content="https://www.van.com.pk/vitalytics-simulator.html">
+<meta property="og:image" content="https://www.van.com.pk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label" id="cursorLabel"></span></div><div class="cursor__dot"></div></div>
+
+<header class="nav" id="nav"><div class="nav__pill">
+  <a class="nav__brand" href="index.html" aria-label="Vital Agri Nutrients, home"><img class="nav__logo" src="img/brand/van-mark.svg" alt="" width="136" height="50"><span class="nav__name">Vital Agri Nutrients</span></a>
+  <nav class="nav__links" aria-label="Main menu">
+    <a href="products.html">Products</a><a href="soil.html">Soil Atlas</a><a href="tools.html" aria-current="page">Vitalytics</a><a href="research.html">Research</a><a href="knowledge/index.html">Knowledge</a><a href="partner/index.html">Your brand</a><a href="about.html">About</a>
+  </nav>
+  <a class="btn btn--small magnetic" href="crops.html" data-cursor="Open"><span>Find my crop plan</span></a>
+</div></header>
+
+<main id="main">
+
+  <!-- Tool 3: Farm discipline simulator -->
+  <section class="band t-first band--deep t-sim" id="simulator" aria-labelledby="simTitle">
+    <div class="t-wrap">
+      <p class="t-back"><a href="tools.html">← All Vitalytics tools</a></p>
+      <div class="band__head">
+        <div>
+          <span class="eyebrow eyebrow--light" data-reveal>Vitalytics · Tool 3 · Pilot for wheat and potato</span>
+          <h1 class="h-lg" id="simTitle" data-reveal>Farm discipline simulator</h1>
+        </div>
+        <p class="lead" data-reveal>You score 10 practices of your season as Bad, OK or Best. The simulator then estimates the yield that your scores would give. It also shows which practices could add the most yield.</p>
+      </div>
+      <span class="rule rule--light" data-reveal></span>
+
+      <div class="sim" id="simApp">
+        <div class="sim__board">
+          <div class="sim__crop" role="radiogroup" aria-label="Crop" id="simCrops"></div>
+          <div class="sim__gauge">
+            <svg id="simGauge" viewBox="0 0 320 180" role="img" aria-labelledby="simGaugeTitle"><title id="simGaugeTitle">Estimated yield gauge</title></svg>
+            <p class="sim__label">Estimated yield from your scores (model estimate)</p>
+            <p class="sim__value"><span class="fig" id="simYield">0</span> <span class="sim__unit">maunds per acre</span></p>
+            <p class="sim__gap" id="simGap" aria-live="polite"></p>
+          </div>
+          <div class="sim__target">
+            <label for="simTarget">Your yield target, maunds per acre</label>
+            <div class="dual dual--dark">
+              <input type="range" id="simTargetRange" min="0" max="78" step="1" value="60" aria-label="Yield target, slider">
+              <input type="number" id="simTarget" class="tinput fig" inputmode="numeric" min="0" max="78" step="1" value="60" aria-describedby="simTargetNote">
+            </div>
+            <p class="note" id="simTargetNote"></p>
+          </div>
+          <div class="sim__loss">
+            <h3 class="sim__h">Where the most yield could be gained (model estimates, not trial results)</h3>
+            <ol class="sim__bars" id="simBars" aria-live="polite"></ol>
+          </div>
+        </div>
+        <div class="sim__practices">
+          <p class="t-step t-step--light">Score each practice of your season. Every practice starts at OK.</p>
+          <div id="simLevers"></div>
+        </div>
+      </div>
+      <p class="note sim__pilot">This is a pilot model built from our own agronomy work. It has not yet been checked against a full season’s field results. Use the estimated yield as a rough guide to which practices matter most. It is not a forecast for your field.</p>
+      <p class="sim__more"><a class="link-arrow" href="simulator.html" data-cursor="Open">Open the page “Farm discipline simulator: the next version”</a></p>
+    </div>
+  </section>
+
+  <!-- About the figures -->
+  <section class="band t-method" aria-labelledby="methodTitle">
+    <div class="t-wrap">
+      <div class="band__head">
+        <div>
+          <span class="eyebrow" data-reveal>Read this before you act</span>
+          <h2 class="h-lg" id="methodTitle" data-reveal>About the figures on this page</h2>
+        </div>
+        <div class="lead" data-reveal><p>The simulator on this page uses the data and rules of the page “Farm discipline simulator: the next version”, with 1 difference.</p><p>The simulator on this page lists every estimated yield gain above 0.2 maunds per acre. The simulator on that page lists the 3 largest estimated yield gains.</p></div>
+      </div>
+      <span class="rule" data-reveal></span>
+      <dl class="method">
+        <div data-reveal><dt>Estimated yield</dt><dd>The estimated yield in the simulator is a model estimate. The model is a pilot.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="footer__curve" aria-hidden="true"></div>
+  <img class="footer__logo" src="img/brand/van-logo-light.svg" alt="Vital Agri Nutrients (Pvt) Ltd" width="300" height="82" loading="lazy">
+  <span class="rule rule--light" data-reveal></span>
+  <div class="footer__grid">
+    <div><h3 class="footer__h">Head office</h3><p>605 Al-Hafeez Heights, Gulberg III, Lahore 54660</p><p><a href="tel:+924235762215">+92 42 35762215</a></p></div>
+    <div><h3 class="footer__h">Plant</h3><p>49-Km Multan Road, Phool Nagar Bypass, Lahore</p></div>
+    <div><h3 class="footer__h">Write to us</h3><p><a href="mailto:info@van.com.pk">info@van.com.pk</a></p><p><a href="https://wa.me/923005003041">WhatsApp +92 300 5003041</a></p><p><a href="https://pk.linkedin.com/company/vital-agri-nutrients-private-limited" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/share/1J3LtwgQw3/" target="_blank" rel="noopener">Facebook</a></p><p><a href="mailto:partner@van.com.pk">partner@van.com.pk</a></p></div>
+    <div><h3 class="footer__h">Pages</h3><p><a href="products.html">Products</a></p><p><a href="soil.html">Soil Atlas</a></p><p><a href="tools.html">Vitalytics</a></p><p><a href="research.html">Research</a></p><p><a href="knowledge/index.html">Knowledge</a></p><p><a href="partner/index.html">Your brand</a></p><p><a href="about.html">About</a></p><p><a href="where-to-buy.html">Where to buy</a></p></div>
+  </div>
+  <p class="footer__legal">© 2026 Vital Agri Nutrients (Pvt) Ltd</p>
+</footer>
+
+<div class="calm-note" id="calmNote" hidden><span>Motion is reduced on this device.</span><button type="button">Play full motion</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/site.js?v=c735a2d2"></script>
+<script src="data/crop-plans.js?v=0787f510"></script>
+<script src="data/simulator-text.js?v=4bbb9577"></script>
+<script src="js/tools.js?v=6ac1e71b"></script>
+</body>
+</html>

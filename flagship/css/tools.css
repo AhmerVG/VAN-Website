@@ -503,3 +503,22 @@ section[id] { scroll-margin-top: 110px; }
 /* ---- 2 Dec 2026: the "Ask for a plan" section moved from the footer into the page ---- */
 .t-ask .lead { max-width: 60ch; margin-top: 14px; }
 .t-ask__go { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---- 2 Dec 2026 (Tahir): Vitalytics is an index; each tool has its own page ---- */
+.t-tabs--pages a { grid-template-columns: 44px 1fr auto; min-height: 76px; padding-top: 14px; padding-bottom: 14px; }
+.t-tabs--pages a::after { content: "→"; }
+.t-tabs--pages small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 15px; font-weight: 400; line-height: 1.4; opacity: 0.8; }
+.t-first { padding-top: clamp(112px, 15vh, 160px); }
+.t-back { margin: 0 0 18px; font-size: 15px; }
+.t-back a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .t-tabs--pages small { font-size: 14px; } }
+
+/* The creator's timeline: each stage folds (closed on phones, open on wider screens; all open for printing). */
+.tl__det > summary { list-style: none; cursor: pointer; }
+.tl__det > summary::-webkit-details-marker { display: none; }
+.tl__det > summary.tl__head { min-height: 44px; }
+.tl__det > summary .tl__more { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--amber-deep); white-space: nowrap; }
+.tl__det > summary .tl__more::after { content: " +"; }
+.tl__det[open] > summary .tl__more::after { content: " −"; }
+.tl__det > summary:focus-visible { outline: 2px solid var(--amber-deep); outline-offset: 4px; border-radius: 6px; }
+@media print { .tl__more { display: none; } }
