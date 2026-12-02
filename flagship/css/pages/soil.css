@@ -337,3 +337,25 @@ button.vt:hover { border-color: var(--ink); }
   .sa-hero__grid { grid-template-columns: 1fr; }
   .sa-hero__canvas { height: 46vh; min-height: 260px; }
 }
+
+/* ---- 2 Dec 2026: design audit findings 16 and 17 (Tahir: fix small text and tap targets).
+   Reading text is at least 14 px; chart and table unit labels at least 12 px; every button, chip and district name at least 44 px tall. ---- */
+.sa-page .sa-glabel, .sa-page .sa-legend, .sa-page .rd-list dt, .sa-page .vt-s, .sa-page .tk-small, .sa-page .tk-legend,
+.sa-page .gps-ticks, .sa-page .sa-hero__map figcaption, .sa-page #soil-built article a.k-row .k-cap, .sa-page .mx-tbl th.mx-name > .k-cap { font-size: 14px !important; }
+.sa-page .mx-tbl, .sa-page .mx-head .s { font-size: 14px; }
+.sa-page .sa-legend--mid, .sa-page .vt-m, .sa-page .vt-p, .sa-page .vt-w, .sa-page .vt-h, .sa-page .tk-btn-en, .sa-page .gps-credit,
+.sa-page .tk-nm small, .sa-page .tk-v small, .sa-page .sa-chip .urdu, .sa-page .tk-legend .urdu { font-size: 13px; }
+.sa-page .mx-head .u, .sa-page .mx-cell .mx-mean, .sa-page .vt-b { font-size: 12px; }
+.sa-page .sa-chip { min-height: 44px; padding-left: 15px; padding-right: 15px; }
+.sa-page .mx-tbl th.mx-name button { min-height: 44px; padding-top: 10px; }
+.sa-page .mx-head button, .sa-page .mx-cell button { min-height: 44px; }
+.sa-page .tk-btn, .sa-page .sa-push, .sa-page .btn--small { min-height: 44px; }
+.sa-page .k-src, .sa-page .lz-source { font-size: 14px; }
+.sa-page .lz-linkbtn { font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; }
+/* 2 Dec 2026, fact check round: the last controls under 44 px and reading lines under 14 px on the Soil Atlas. */
+.sa-page .k-secbar a, .sa-page .k-toc a { min-height: 44px !important; display: flex; align-items: center; }
+.sa-page .sa-input, .sa-page select, .sa-page input[type="search"], .sa-page input[type="text"] { min-height: 44px !important; }
+.sa-page input[type="range"] { height: 44px !important; }
+.sa-page a.k-cap[href] { display: inline-flex; align-items: center; min-height: 44px; }
+.sa-page .vt-w, .sa-page .vt-m, .sa-page .vt-p { font-size: 14px !important; }
+.sa-page .vt-h { font-size: 13px !important; }

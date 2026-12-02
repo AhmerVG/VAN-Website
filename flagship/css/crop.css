@@ -229,3 +229,22 @@ label.cp-st0 .cp-r, label.cp-st1 .cp-r, label.cp-st2 .cp-r, label.cp-st3 .cp-r, 
   .cp-tile .cp-pic img.k-pack { height: 96px; }
 }
 .cp-bag .k-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+
+/* ---- 2 Dec 2026: design audit findings 16 and 17 (Tahir: fix small text and tap targets) on the crop plans.
+   Reading text is at least 14 px; small labels at least 12 px; buttons and chips at least 44 px tall;
+   product names in the plan table get a 44 px tap area without moving the table. ---- */
+.cp-page .cp-cell .k-cap, .cp-page li.k-step:not(:has(> .k-stepnum)) .k-cap, .cp-page .cp-tile .k-cap,
+.cp-page .sw-cap, .cp-page .cp-crumb, .cp-page .cp-live, .cp-page .cp-sb, .cp-page .cp-chip--sm, .cp-page .cp-chip--xs { font-size: 14px; }
+.cp-page .k-tag--grey, .cp-page .nc-name .k-tag, .cp-page .cp-stagetab .cp-n, .cp-page .nc-band { font-size: 12px; }
+.cp-page .cp-chip--sm, .cp-page .cp-chip--xs, .cp-page .cp-sb, .cp-page .nc-band { min-height: 44px; }
+.cp-page .btn--small, .cp-page .cp-btnlg { min-height: 44px; }
+.cp-page .cp-cell a.k-sb, .cp-page .k-table a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+.cp-page .k-toc a { min-height: 44px; display: flex; align-items: center; }
+.cp-page .k-src, .cp-page .lz-source { font-size: 14px; }
+.cp-page .lz-linkbtn { font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; }
+/* 2 Dec 2026, fact check round: the last controls under 44 px on the crop plans (the tool stylesheets load after this one). */
+.cp-page .cp-chip, .cp-page .cp-chip--sm, .cp-page .cp-step, .cp-page .cp-input, .cp-page .nc-in, .cp-page input[type="number"], .cp-page input[type="text"], .cp-page input[type="date"], .cp-page select { min-height: 44px !important; }
+.cp-page .cp-step { min-width: 44px !important; }
+.cp-page .cp-cell a.k-sb, .cp-page .k-table a { padding: 12px 0 !important; margin: -12px 0 !important; }
+.cp-page a.k-pull { display: inline-block; padding: 12px 0; margin: -12px 0; }
+.cp-page .sw-chip, .cp-page .sw-input { min-height: 44px !important; }
