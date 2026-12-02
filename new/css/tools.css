@@ -499,3 +499,7 @@ section[id] { scroll-margin-top: 110px; }
 .t-soilcard h2 { max-width: 30ch; margin-top: 10px; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
 
 .cv-min { font-family: var(--sans); font-size: 14px; color: var(--ink-soft); letter-spacing: 0; }
+
+/* ---- 2 Dec 2026: the "Ask for a plan" section moved from the footer into the page ---- */
+.t-ask .lead { max-width: 60ch; margin-top: 14px; }
+.t-ask__go { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }

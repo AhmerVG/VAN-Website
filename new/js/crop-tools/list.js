@@ -410,7 +410,7 @@
       if (R.plantDoses.length > 0) {
         h += '<div class="k-card cp-panel lt-dashed"><span class="k-eyebrow cp-navy">Per-plant doses, not counted above</span><p class="k-small k-muted">These doses are published <b>per plant</b>, not per acre, so they cannot be converted into bags until the number of trees per acre is known. Send your tree count and row spacing, and <b>Vital Green will calculate the quantities for your own orchard</b>.</p><ul class="k-plain k-grid k-grid--1">' +
           R.plantDoses.map(function (d) { return '<li class="k-step"><div class="k-stack"><span class="k-b">' + esc(d.product) + '</span><span class="k-fig">' + esc(d.rate.replace(/dose/i, '').trim().replace(/(\d)(kg|g|ml|L)\b/g, '$1 $2')) + ' per plant</span><span class="k-cap">' + esc(d.stage + ' · ' + d.method) + '</span></div></li>' }).join('') +
-          '</ul>' + waButton(wa('Hello VAN. My ' + cropName + ' orchard. Please calculate the per-plant doses for me. My tree count and spacing:'), 'Send my orchard details') + '</div>'
+          '</ul></div>' // 2 Dec 2026 (Tahir): one WhatsApp button per crop page; 'Send my orchard details' removed
       }
       if (showCost) {
         var c = R.cost
@@ -421,12 +421,10 @@
         if (c.unpriced.length > 0) h += '<div class="lt-unpriced"><div class="k-cap k-b k-upper">Not in that total</div>' + c.unpriced.map(function (u) { return '<div class="k-cap">' + esc(u.product + '. ' + u.why) + '</div>' }).join('') + '</div>'
         h += '<p class="k-cap">Prices as at ' + esc(D.price.source.window) + '. ' + esc(D.price.source.note) + '</p></div>'
       }
-      h += '<div class="k-row">' + (!showCost ? '<button class="btn btn--small btn--ghost cp-btnlg" data-act="cost" data-focus="cost">What will this cost me? →</button>' : '') +
-        waButton(wa(R.text), published ? 'Send the published plan on WhatsApp' : 'Send this list on WhatsApp', true) +
-        '<a class="btn btn--small btn--ghost cp-btnlg" href="https://www.van.com.pk/' + esc(C.pdf) + '" target="_blank" rel="noopener">Download the PDF ↓</a></div>'
+      // 2 Dec 2026 (Tahir): one PDF button (in the hero) and one WhatsApp button per page; the row now holds only the cost button.
+      if (!showCost) h += '<div class="k-row"><button class="btn btn--small btn--ghost cp-btnlg" data-act="cost" data-focus="cost">What will this cost me? →</button></div>'
       var dn = R.districtName
-      if (published) h += '<p class="k-cap">The “Send the published plan on WhatsApp” button sends VAN’s published ' + esc(cropName) + ' plan for the stages you ticked' + (dn ? ', with your district, ' + esc(dn) : '') + '. The shopping list above is not adjusted to your soil. For a list adjusted to your soil test, use the Nutrition creator further down the page.' + (dn ? '' : ' Add your district to the WhatsApp message. VAN will then reply with the price, availability and your nearest dealer.') + '</p>'
-      else h += '<p class="k-cap">The WhatsApp message contains the bags and packs in the list above. ' + (dn ? 'It names your district, ' + esc(dn) + ', and VAN will reply with the price, availability and your nearest dealer.' : 'Add your district to the WhatsApp message. VAN will then reply with the price, availability and your nearest dealer.') + '</p>'
+      // 2 Dec 2026: the notes that explained the removed WhatsApp button are removed with it.
       h += '</div></div>'
 
       var focusKey = document.activeElement && el.contains(document.activeElement) ? document.activeElement.getAttribute('data-focus') : null

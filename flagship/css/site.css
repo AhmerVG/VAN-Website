@@ -226,3 +226,7 @@ section, .footer { position: relative; z-index: 2; }
   .nav.has-toggle .nav__toggle { padding: 0 12px; }
   .nav.has-toggle .nav__toggle .nav__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
+
+/* ---- 2 Dec 2026: one action per page (Tahir). A section reduced to one line that links to the page that holds the full block. ---- */
+.lab--link { padding-top: clamp(32px, 5vh, 56px); padding-bottom: clamp(32px, 5vh, 56px); }
+.lab__linkline { margin-top: 12px; font-size: clamp(20px, 2vw, 26px); }

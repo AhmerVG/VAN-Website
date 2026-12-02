@@ -13,7 +13,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=eb6106d4">
+<link rel="stylesheet" href="css/site.css?v=524295ca">
 <link rel="stylesheet" href="css/products.css?v=10f38818">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vital Agri Nutrients">
@@ -347,63 +347,10 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
   </div>
 </section>
 
-<!-- 4. Lab report -->
-<section class="band band--deep lab" id="verify" aria-labelledby="labTitle">
-  <div class="band__head">
-    <div>
-      <span class="eyebrow eyebrow--light">03 · Verify a bag</span>
-      <h2 class="h-lg" id="labTitle" data-reveal>Check the lab report for your bag by its batch number</h2>
-    </div>
-    <p class="lead" data-reveal>We test every batch before it leaves the plant. The Verify page of van.com.pk opens the approved lab report for a batch from the batch number printed on the bag. The check is free. You do not need to send a sample.</p>
-  </div>
-
-  <div class="lab__grid">
-    <form class="console" id="verifyForm" action="verify.html" method="get" target="_blank" rel="noopener" data-reveal>
-      <div class="console__top">
-        <div class="console__tag">
-          <p class="console__stamp fig">VAN · TESTED BEFORE IT LEAVES THE PLANT</p>
-          <!-- Tahir confirmed on 24 Nov 2026 that VU25186 is the correct example. -->
-          <p class="console__batch fig">BATCH No. VU25186</p>
-        </div>
-        <p class="note console__tagnote">The batch number above is an example of the format printed on a bag.</p>
-      </div>
-      <label class="console__label" for="batchInput">Batch number, printed on the bag</label>
-      <div class="console__row">
-        <input class="console__input fig" id="batchInput" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" inputmode="text" aria-describedby="batchHelp">
-        <button class="btn btn--amber magnetic" type="submit" data-cursor="Verify"><span>Open the Verify page</span></button>
-      </div>
-      <p class="note" id="batchHelp">The Verify page opens in a new tab. Type the batch number there to get the lab report for that batch.</p>
-      <p class="console__status" id="batchStatus" role="status" aria-live="polite"></p>
-      <ul class="console__facts">
-        <li>The lab report gives the batch’s physical status, moisture, particle size, pH and chemical analysis.</li>
-        <li>For each test, the lab report shows the specification, the result and the test method.</li>
-        <li>Every copy shows the batch number and the date it was downloaded.</li>
-      </ul>
-    </form>
-
-    <div class="lab__side">
-      <div class="lab__card" data-reveal>
-        <h3 class="lab__h fig">Accreditation</h3>
-        <p>The Pakistan National Accreditation Council (PNAC) has accredited our quality control laboratory to ISO/IEC 17025:2017, under accreditation number LAB 336. The accreditation covers 8 of the laboratory’s 21 fertiliser tests.</p>
-      </div>
-      <div class="lab__card" data-reveal>
-        <h3 class="lab__h fig">Blind testing</h3>
-        <svg class="lab__chain" viewBox="0 0 420 96" role="img" aria-label="A sample goes to Sample Reception, receives a code, and then goes to the laboratory.">
-          <g fill="none" stroke="#E7B866" stroke-width="1.4">
-            <rect x="2" y="24" width="120" height="48" rx="10"/><rect x="150" y="24" width="120" height="48" rx="10" stroke-dasharray="5 4"/><rect x="298" y="24" width="120" height="48" rx="10"/>
-            <path d="M124 48 H146 M272 48 H294"/><path d="M140 43 l6 5 l-6 5 M288 43 l6 5 l-6 5"/>
-          </g>
-          <g fill="#F7F4EE" font-family="Public Sans, sans-serif" font-size="11" text-anchor="middle">
-            <text x="62" y="44">Sample</text><text x="62" y="60">Reception</text>
-            <text x="210" y="52">Code</text>
-            <text x="358" y="52">Laboratory</text>
-          </g>
-        </svg>
-        <p>To have one of our products tested blind, send 500 g of it to Sample Reception and book a normal paid test. Sample Reception works from a building separate from our laboratory. The sample is given a code in place of the product name. The analysts therefore do not know that the sample is our product.</p>
-        <a class="link-arrow" href="lab/index.html" target="_blank" rel="noopener" data-cursor="Open">How blind testing works</a>
-      </div>
-    </div>
-  </div>
+<!-- 4. Lab report: 2 Dec 2026 (Tahir): the full block is on the home page only; this page links to the Verify page. -->
+<section class="band lab lab--link" id="verify" aria-labelledby="labTitle">
+  <span class="eyebrow">03 · Verify a bag</span>
+  <p class="lab__linkline"><a class="link-arrow" id="labTitle" href="verify.html" data-cursor="Open">Check the lab report for your bag by its batch number</a></p>
 </section>
 
 <!-- 5. Order -->
@@ -483,10 +430,6 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <footer class="footer">
   <div class="footer__curve" aria-hidden="true"></div>
   <img class="footer__logo" src="img/brand/van-logo-light.svg" alt="Vital Agri Nutrients (Pvt) Ltd" width="300" height="82" loading="lazy">
-  <span class="eyebrow eyebrow--light">28 crop plans · per acre · stage by stage · free</span>
-  <h2 class="footer__title">Find the plan for your crop</h2>
-  <p class="footer__lead">We publish 28 crop plans. Each plan gives the amount to apply per acre at every crop stage.</p>
-  <a class="btn btn--amber magnetic" href="crops.html" data-cursor="Open"><span>Open the crop plans</span></a>
   <span class="rule rule--light" data-reveal></span>
   <div class="footer__grid">
     <div>
@@ -500,7 +443,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
     </div>
     <div>
       <h3 class="footer__h">Write to us</h3>
-      <p><a href="mailto:info@van.com.pk">info@van.com.pk</a></p>
+      <p><a href="mailto:info@van.com.pk">info@van.com.pk</a></p><p><a href="https://wa.me/923005003041">WhatsApp +92 300 5003041</a></p>
       <p><a href="mailto:partner@van.com.pk">partner@van.com.pk</a></p>
     </div>
     <div>
@@ -510,7 +453,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
       <p><a href="tools.html">Vitalytics</a></p>
       <p><a href="research.html">Research</a></p>
       <p><a href="partner/index.html">Your brand</a></p>
-      <p><a href="about.html">About</a></p>
+      <p><a href="about.html">About</a></p><p><a href="where-to-buy.html">Where to buy</a></p>
     </div>
   </div>
   <p class="footer__legal">© 2026 Vital Agri Nutrients (Pvt) Ltd</p>

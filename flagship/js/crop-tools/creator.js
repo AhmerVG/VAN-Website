@@ -454,8 +454,7 @@
         h += '<p class="k-cap">Prices as at ' + esc(D.priceSource.window) + '. ' + esc(D.priceSource.note) + '</p></div>'
       }
       h += '</div>'
-      h += '<div class="k-row"><a class="btn btn--small btn--wa cp-btnlg" data-wa="list" href="' + esc(wa(text)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Send this list on WhatsApp</a></div>'
-      h += '<p class="k-cap">' + (st.district ? 'The WhatsApp message names your district, and VAN will reply with the price, availability and your nearest dealer.' : 'Add your district to the WhatsApp message. VAN will then reply with the price, availability and your nearest dealer.') + '</p>'
+      // 2 Dec 2026 (Tahir): one WhatsApp button per crop page; this list's own button and its note are removed.
       if (totals.soilAdjusted) {
         h += '<p class="k-cap">This soil adjustment is a trial version. It has not yet been calibrated against a full season’s results, so confirm any change made for your soil with your VAN dealer before you apply it.'
         if (srcHas('district')) h += ' Part of this plan is adjusted from your district’s survey median rather than a test of your own land. A soil test would make it exact.'
