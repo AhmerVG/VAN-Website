@@ -1,0 +1,11 @@
+/* Long article pages: sections fold on phones (js/k-fold.js). 2 Dec 2026 (Tahir). Same look as the Soil Atlas folds. */
+.kf-hide { display: none !important; }
+.kf-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; padding: 0 18px; border: 1px solid rgba(23, 26, 22, 0.3); border-radius: 999px; background: #fff; color: #171A16; font: 600 15px/1 var(--sans, "Public Sans", system-ui, sans-serif); cursor: pointer; }
+.kf-toggle::after { content: "+"; color: #855610; }
+.kf-toggle[aria-expanded="true"]::after { content: "−"; }
+.kf-toggle:focus-visible { outline: 2px solid #855610; outline-offset: 3px; }
+.kf-toggle[hidden] { display: none; }
+.k-card--dark .kf-toggle { background: transparent; color: inherit; border-color: rgba(247, 244, 238, 0.4); }
+.kf-folded { padding-bottom: 8px; }
+article[data-fold] > section[id] { scroll-margin-top: 150px; }
+@media print { .kf-toggle { display: none !important; } .kf-hide { display: revert !important; } }
