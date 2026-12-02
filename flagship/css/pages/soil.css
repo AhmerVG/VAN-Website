@@ -359,3 +359,14 @@ button.vt:hover { border-color: var(--ink); }
 .sa-page a.k-cap[href] { display: inline-flex; align-items: center; min-height: 44px; }
 .sa-page .vt-w, .sa-page .vt-m, .sa-page .vt-p { font-size: 14px !important; }
 .sa-page .vt-h { font-size: 13px !important; }
+
+/* ---- 2 Dec 2026: sections fold on phones (Tahir). Applied by Re-skin tools\soilfold.py; js/pages/soil-fold.js. ---- */
+.sf-hide { display: none !important; }
+.sf-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; padding: 0 18px; border: 1px solid rgba(23, 26, 22, 0.3); border-radius: 999px; background: #fff; color: var(--ink); font: 600 15px/1 var(--sans); cursor: pointer; }
+.sf-toggle::after { content: "+"; font-family: var(--mono); color: var(--amber-deep); }
+.sf-toggle[aria-expanded="true"]::after { content: "−"; }
+.sf-toggle:focus-visible { outline: 2px solid var(--amber-deep); outline-offset: 3px; }
+.sf-toggle[hidden] { display: none; }
+.sa-sec.sf-folded { padding-bottom: 8px; }
+#sulfur { scroll-margin-top: 150px; }
+@media print { .sf-toggle { display: none !important; } .sf-hide { display: revert !important; } }
