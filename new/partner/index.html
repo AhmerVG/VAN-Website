@@ -16,7 +16,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <link rel="stylesheet" href="../css/site.css?v=7c9fec23">
 <link rel="stylesheet" href="../css/article.css?v=c6dfc4cd">
 <link rel="stylesheet" href="../css/partner.css?v=1d9f9136">
-<link rel="stylesheet" href="../css/partner-wall.css?v=3253c86c">
+<link rel="stylesheet" href="../css/partner-wall.css?v=d5d6d328">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vital Agri Nutrients">
 <meta property="og:title" content="Your brand: products made under your brand · Vital Agri Nutrients">
@@ -133,7 +133,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 
     <div class="pp-panel" id="tab-quality" role="tabpanel" aria-labelledby="tabb-quality" hidden>
       <p class="pp-tab-note">We test every batch before it leaves the plant. On the Verify page of van.com.pk, you enter the batch number printed on the bag to open the approved laboratory report for that batch. <a class="link-arrow" href="../verify.html">Verify a batch</a></p>
-      <h3 class="h-md">How to have a VAN product tested blind</h3>
+      <h3 class="h-md" id="blind-chain">How to have a VAN product tested blind</h3>
       <p class="pp-tab-note">To have one of our products tested blind, send 500 g of it to Sample Reception and book a normal paid test. Sample Reception works from a building separate from our laboratory. The sample is given a code in place of the product name. The analysts therefore do not know that the sample is our product.</p>
       <ol class="pp-steps">
         <li><span><b>The parcel</b>You send 500 g of the product to Sample Reception. The parcel has your name on it.</span></li>
@@ -314,6 +314,15 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
           <label for="bForm">Formulation</label>
           <select id="bForm"></select>
         </div>
+        <!-- 3 Dec 2026 (Tahir): shown only when the chosen formulation can be supplied as a solid or as a liquid. -->
+        <div class="field" id="bPhysField" hidden>
+          <label for="bPhys">Supplied as</label>
+          <select id="bPhys">
+            <option value="">Not decided yet</option>
+            <option value="solid">Solid</option>
+            <option value="liquid">Liquid</option>
+          </select>
+        </div>
         <div class="field">
           <label for="bTon">Estimated quantity, tonnes a year</label>
           <input id="bTon" type="number" min="0" step="1" inputmode="numeric" placeholder="For example, 200">
@@ -387,6 +396,6 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="../js/site.js?v=c735a2d2"></script>
 <script src="../js/library-data.js?v=57d63983"></script>
-<script src="../js/partner.js?v=31505183"></script>
+<script src="../js/partner.js?v=9d682bd9"></script>
 </body>
 </html>

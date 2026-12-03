@@ -179,6 +179,7 @@
 
   /* ---------- 4. The partner brief ---------- */
   var fTrack = $('bTrack'), fForm = $('bForm'), fTon = $('bTon'), fCo = $('bCo'), prev = $('bPreview'), wa = $('bWa'), mail = $('bMail');
+  var fPhys = $('bPhys'), fPhysField = $('bPhysField');
   if (fForm) {
     var opt = function (v, t) { var o = el('option', '', t); o.value = v; return o; };
     fForm.appendChild(opt('', 'Not decided yet'));
@@ -201,6 +202,10 @@
     if (fCo.value.trim()) lines.push('Company: ' + fCo.value.trim() + '.');
     lines.push('Way of working: ' + fTrack.value + '.');
     lines.push('Formulation: ' + (x ? (x.shelf === 'lib' ? x.code + ', ' + x.name : x.name + ' (' + x.analysis + ')') : 'not decided yet') + '.');
+    /* The "Supplied as" choice shows only for a formulation that VAN can supply as a solid or as a liquid (3 Dec 2026). */
+    var either = !!(x && x.phys === 'either');
+    if (fPhysField) { fPhysField.hidden = !either; if (!either && fPhys) fPhys.value = ''; }
+    if (either && fPhys) lines.push('Supplied as: ' + (fPhys.value || 'not decided yet') + '.');
     var t = parseFloat(fTon.value);
     if (t > 0) lines.push('Estimated quantity: ' + t.toLocaleString('en-US') + ' tonnes a year.');
     var msg = lines.join(' ');
@@ -208,7 +213,7 @@
     wa.href = 'https://wa.me/923005003041?text=' + encodeURIComponent(msg);
     mail.href = 'mailto:partner@van.com.pk?subject=' + encodeURIComponent('Partner brief: ' + fTrack.value) + '&body=' + encodeURIComponent(msg);
   }
-  [fTrack, fForm, fTon, fCo].forEach(function (f) { if (f) { f.addEventListener('input', brief); f.addEventListener('change', brief); } });
+  [fTrack, fForm, fPhys, fTon, fCo].forEach(function (f) { if (f) { f.addEventListener('input', brief); f.addEventListener('change', brief); } });
   brief();
   if (fForm) fForm.addEventListener('change', function () {
     st.sel = fForm.value === '' ? -1 : +fForm.value; st.open = false;
@@ -246,6 +251,9 @@
     if (!hash || hash.length < 2) return;
     var t = document.getElementById(hash.slice(1)); if (!t) return;
     var sec = t.closest('.pp-fold'), d = t.tagName === 'DETAILS' ? t : t.closest('details');
+    /* A target inside a tab that is not showing: the tab is opened first (for example #blind-chain). */
+    var pn = t.closest('[role="tabpanel"]');
+    if (pn && pn.hidden) { var tb = document.querySelector('[role="tab"][aria-controls="' + pn.id + '"]'); if (tb) tb.click(); }
     if (!sec && !d) return false;
     if (sec) setFold(sec, true);
     if (d) d.open = true;

@@ -86,7 +86,15 @@
 .motion .pp-fold [data-reveal] { opacity: 1; transform: none; }
 
 @media (max-width: 900px) {
-  .pw__head { grid-template-columns: 1fr; }
+  .pw__head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+  .pw { padding-top: 84px; }
+  .pw__title { font-size: 26px; margin-top: 8px; }
+  .pw__lead { font-size: 15.5px; }
+  /* The filter buttons sit in 1 row that is swiped sideways, so the product cards show on the first screen. */
+  .finder { padding: 12px; gap: 10px; }
+  #lxPills { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -12px; padding: 0 12px 2px; }
+  #lxPills::-webkit-scrollbar { display: none; }
+  #lxPills .chip { flex: none; }
   .finder { position: static; }
   .finder__sep { display: none; }
   .finder input { width: 100%; }
@@ -105,3 +113,6 @@
 
 /* The physical form on each card (3 Dec 2026). */
 .card__phys { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+
+/* The Form choice in the brief is hidden until a formulation with 2 forms is chosen. */
+.pp-form .field[hidden] { display: none; }
