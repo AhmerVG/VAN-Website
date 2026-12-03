@@ -16,6 +16,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <link rel="stylesheet" href="../flagship/css/site.css?v=7c9fec23">
 <link rel="stylesheet" href="../flagship/css/article.css?v=c6dfc4cd">
 <link rel="stylesheet" href="../flagship/css/partner.css?v=1d9f9136">
+<link rel="stylesheet" href="../flagship/css/partner-wall.css?v=3253c86c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vital Agri Nutrients">
 <meta property="og:title" content="Your brand: products made under your brand · Vital Agri Nutrients">
@@ -39,36 +40,35 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 
 <main id="main">
 
-<!-- Opening: the text on the left, the visitor's own brand on a bag on the right -->
-<section class="pp-hero" id="top">
-  <div class="pp-hero__grid">
+<!-- 3 Dec 2026 (Tahir chose draft A): the products are the first screen. A finder bar sits above a wall of product cards.
+     The brand name typed once shows on every pack. js/partner.js draws the cards, the drawer and the bar at the bottom. -->
+<section class="pw" id="top">
+  <div class="pw__head">
     <div>
-      <span class="eyebrow eyebrow--light">Vital Agri Nutrients (Pvt) Ltd · Lahore, Pakistan</span>
-      <h1 class="pp-hero__title" id="heroTitle">26 formulations in our library that we can make under your brand name</h1>
-      <div class="pp-hero__lead">
-        <p>We are Vital Agri Nutrients (VAN). We formulate, manufacture and test crop nutrition products at our plant in Lahore. We also register products with the Pakistan Standards and Quality Control Authority (PSQCA). A product sold under a partner's brand needs a PSQCA registration, with VAN named as the manufacturer, unless it uses 1 of our PSQCA licences. We hold 12 PSQCA licences that a partner can use: 10 for formulations in our library and 2 for formulations that we already sell.</p>
-        <p>You can use us as your manufacturer in Pakistan, whether your company is based in Pakistan or abroad.</p>
-      </div>
-      <div class="pp-hero__acts">
-        <a class="btn magnetic" href="#library" data-cursor="Open"><span>Choose a formulation</span></a>
-        
-      </div>
+      <span class="eyebrow">Vital Agri Nutrients (Pvt) Ltd · Lahore, Pakistan</span>
+      <h1 class="pw__title" id="heroTitle">Your brand name can go on 26 formulations from our library and 24 that we already sell.</h1>
     </div>
-    <div class="bagcard" aria-label="Your brand name on a bag">
-      <span class="bagcard__k">Your brand on the bag</span>
-      <div class="bagcard__draw" id="bagDraw"></div>
-      <div class="bagcard__ctrl">
-        <div class="bagcard__field">
-          <label for="bagName">Type your brand name</label>
-          <input id="bagName" type="text" maxlength="20" autocomplete="organization" placeholder="YOUR BRAND" value="YOUR BRAND">
-        </div>
-        <div class="bagcard__kg" role="group" aria-label="Pack size">
-          <button type="button" data-kg="25" aria-pressed="true">25 kg</button><button type="button" data-kg="50" aria-pressed="false">50 kg</button>
-        </div>
-      </div>
-      <p class="note">The bag is a drawing. It shows the formulation selected in the library below. You supply your own artwork, made to your brand guidelines.</p>
-    </div>
+    <p class="pw__lead">You can use us as your manufacturer in Pakistan, whether your company is based in Pakistan or abroad.</p>
   </div>
+  <div class="finder" id="library">
+    <div class="finder__row">
+      <label for="bagName">Type your brand name</label>
+      <input id="bagName" type="text" maxlength="20" autocomplete="organization" placeholder="YOUR BRAND" value="YOUR BRAND" spellcheck="false">
+      <!-- 3 Dec 2026 (Tahir): no weight on the drawn bags, so the 25 kg and 50 kg buttons are removed. -->
+      <span class="finder__sep" aria-hidden="true"></span>
+      <span class="seg" id="lxShelves" role="group" aria-label="Choose a list of formulations"><button type="button" data-shelf="lib" aria-pressed="true">Library formulations <b>26</b></button><button type="button" data-shelf="own" aria-pressed="false">Formulations we already sell <b>24</b></button></span>
+    </div>
+    <div class="finder__row" id="lxPills" role="group" aria-label="Show formulations by nutrient, readiness or form"></div>
+  </div>
+  <p class="pw__count" id="lxCount" aria-live="polite"></p>
+  <div class="cards" id="lxList"></div>
+  <p class="pw__more"><button type="button" class="btn btn--ghost" id="lxMore" hidden><span>Show all 26 library formulations</span></button></p>
+  <p class="note pw__note">Each pack is a drawing. You supply your own artwork, made to your brand guidelines.</p>
+  <noscript><p class="note">The library needs JavaScript. You can ask for the list at partner@van.com.pk.</p></noscript>
+</section>
+
+<!-- VAN in figures (moved whole from the old opening) -->
+<section class="pp-figs" aria-label="VAN in figures">
   <ul class="pp-facts" aria-label="VAN in figures, published on van.com.pk in November 2026">
     <li><span class="pp-facts__n">14</span><span class="pp-facts__t">We make products for 14 national and multinational companies.</span></li>
     <li><span class="pp-facts__n">100+</span><span class="pp-facts__t">More than 100 partner brands are registered with PSQCA, with VAN named as the manufacturer.</span></li>
@@ -78,46 +78,12 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
   <p class="pp-facts__note">We published these figures on van.com.pk in November 2026.</p>
 </section>
 
-<!-- 01 The formulation library -->
-<section class="band pp-sec" id="library" aria-labelledby="libTitle">
-  <div class="band__head">
-    <div>
-      <span class="eyebrow">01 · The formulation library</span>
-      <h2 class="h-lg" id="libTitle" data-reveal>Choose a formulation for your brand</h2>
-    </div>
-    <div class="pp-lead" data-reveal>
-      <p>You can choose a formulation in 3 ways.</p>
-      <ol class="pp-routes">
-        <li>Take 1 of the 26 formulations in our library. We hold each library formulation under a neutral code until a partner gives it a brand name.</li>
-        <li>Take 1 of the 24 formulations that we already sell. We make 23 of them in our plant. We can supply each of the 24 formulations under your brand.</li>
-        <li>Ask for a new formulation. We develop it with you as a <a href="#models">joint product development</a> project.</li>
-      </ol>
-      <p>10 of the 26 library formulations already hold a PSQCA licence. If you choose 1 of these 10, we give you the exclusive right to use its licence. You then launch the product under your brand without a new registration. We make its first commercial batch within 60 days.</p>
-      <p>The other 16 are marked Validated. We register a Validated formulation with PSQCA under your brand, and then we make it. We make its first commercial batch in about 3 months, registration included.</p>
-    </div>
-  </div>
-  <div class="pp-in">
-    <div class="lx-shelves" id="lxShelves" role="group" aria-label="Choose a list of formulations">
-      <button type="button" class="lx-shelf" data-shelf="lib" aria-pressed="true"><span>Library formulations</span><b>26</b></button>
-      <button type="button" class="lx-shelf" data-shelf="own" aria-pressed="false"><span>Formulations we already sell</span><b>24</b></button>
-    </div>
-    <div class="lx">
-      <div class="lx__left">
-        <div class="lx-pills" id="lxPills" role="group" aria-label="Show formulations by readiness or form"></div>
-        <p class="lx-count" id="lxCount" aria-live="polite"></p>
-        <div class="lx-list" id="lxList"></div>
-      </div>
-      <article class="lx-card" id="lxCard" aria-live="polite"></article>
-    </div>
-    <noscript><p class="note">The library needs JavaScript. You can ask for the list at partner@van.com.pk.</p></noscript>
-  </div>
-</section>
 
-<!-- 02 How the partnership works -->
+<!-- 01 How the partnership works -->
 <section class="band band--clay pp-sec" id="how" aria-labelledby="howTitle">
   <div class="band__head">
     <div>
-      <span class="eyebrow">02 · How the partnership works</span>
+      <span class="eyebrow">01 · How the partnership works</span>
       <h2 class="h-lg" id="howTitle" data-reveal>How the partnership works</h2>
     </div>
     <p class="lead" data-reveal>We make the products for your brand at our plant, and we test every batch. For sulfate of potash, we supply the product. You market and sell the product.</p>
@@ -191,11 +157,63 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
   </div>
 </section>
 
-<!-- 03 Coatings -->
-<section class="band pp-sec" id="coatings" aria-labelledby="coatTitle">
+<!-- 02 How to choose (folded; the text is moved whole from the old opening and the old library section) -->
+<section class="band pp-sec pp-fold" id="choose" aria-labelledby="libTitle">
   <div class="band__head">
     <div>
-      <span class="eyebrow">03 · Coatings</span>
+      <span class="eyebrow">02 · How to choose a formulation</span>
+      <h2 class="h-lg" id="libTitle" data-reveal>Choose a formulation for your brand</h2>
+    </div>
+    <p class="lead" data-reveal>You can choose a formulation in 3 ways.</p>
+  </div>
+  <div class="pp-in pp-lead pp-choose">
+    <ol class="pp-routes">
+        <li>Take 1 of the 26 formulations in our library. We hold each library formulation under a neutral code until a partner gives it a brand name.</li>
+        <li>Take 1 of the 24 formulations that we already sell. We make 23 of them in our plant. We can supply each of the 24 formulations under your brand.</li>
+        <li>Ask for a new formulation. We develop it with you as a <a href="#models">joint product development</a> project.</li>
+      </ol>
+    <p>10 of the 26 library formulations already hold a PSQCA licence. If you choose 1 of these 10, we give you the exclusive right to use its licence. You then launch the product under your brand without a new registration. We make its first commercial batch within 60 days.</p>
+    <p>The other 16 are marked Validated. We register a Validated formulation with PSQCA under your brand, and then we make it. We make its first commercial batch in about 3 months, registration included.</p>
+    <p>We are Vital Agri Nutrients (VAN). We formulate, manufacture and test crop nutrition products at our plant in Lahore. We also register products with the Pakistan Standards and Quality Control Authority (PSQCA). A product sold under a partner's brand needs a PSQCA registration, with VAN named as the manufacturer, unless it uses 1 of our PSQCA licences. We hold 12 PSQCA licences that a partner can use: 10 for formulations in our library and 2 for formulations that we already sell.</p>
+  </div>
+</section>
+
+
+<!-- 03 The 3 models -->
+<section class="band pp-sec pp-fold" id="models" aria-labelledby="modelsTitle">
+  <div class="band__head">
+    <div>
+      <span class="eyebrow">03 · Models</span>
+      <h2 class="h-lg" id="modelsTitle" data-reveal>3 models for working with us</h2>
+    </div>
+    <div class="pp-lead" data-reveal>
+      <p>In all 3 models, we test every batch. We manufacture every product at our plant, apart from sulfate of potash, which we supply.</p>
+      <p>We agree the commercial terms with each partner separately for each project.</p>
+    </div>
+  </div>
+  <div class="pp-in pp-models">
+    <article class="pp-model"><span class="pp-model__n">1</span><h3>White labelling</h3>
+      <p>You choose a library formulation, or 1 of the formulations that we already sell.</p>
+      <p>We manufacture it. For sulfate of potash, we supply the product.</p>
+      <p>For a formulation that already holds 1 of our 12 partner licences, we give you the exclusive right to use that licence. For any other formulation, we file a new registration with PSQCA under your brand.</p>
+      <p>We keep ownership of the formulation and the manufacturing process.</p></article>
+    <article class="pp-model"><span class="pp-model__n">2</span><h3>Joint product development</h3>
+      <p>You bring a brief, or a crop problem that needs a product.</p>
+      <p>We develop the product to your brief. We then manufacture it and file its registration with PSQCA under your brand.</p>
+      <p>For each project, our agreement with you sets out who owns the formulation.</p></article>
+    <article class="pp-model"><span class="pp-model__n">3</span><h3>Toll manufacturing</h3>
+      <p>You bring your own formulation.</p>
+      <p>You keep ownership of the formulation.</p>
+      <p>For each project, we agree with you who supplies the raw materials.</p>
+      <p>For each project, we agree with you whose name the product is registered under.</p></article>
+  </div>
+</section>
+
+<!-- 04 Coatings -->
+<section class="band pp-sec pp-fold" id="coatings" aria-labelledby="coatTitle">
+  <div class="band__head">
+    <div>
+      <span class="eyebrow">04 · Coatings</span>
       <h2 class="h-lg" id="coatTitle" data-reveal>Coatings we apply to the granule</h2>
     </div>
     <p class="lead" data-reveal>The drawings are not to scale. The boron coatings are shown in teal to make them visible. The other colours follow the natural colours of the materials.</p>
@@ -234,38 +252,8 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
   </div>
 </section>
 
-<!-- 04 The 3 models -->
-<section class="band band--clay pp-sec" id="models" aria-labelledby="modelsTitle">
-  <div class="band__head">
-    <div>
-      <span class="eyebrow">04 · Models</span>
-      <h2 class="h-lg" id="modelsTitle" data-reveal>3 models for working with us</h2>
-    </div>
-    <div class="pp-lead" data-reveal>
-      <p>In all 3 models, we test every batch. We manufacture every product at our plant, apart from sulfate of potash, which we supply.</p>
-      <p>We agree the commercial terms with each partner separately for each project.</p>
-    </div>
-  </div>
-  <div class="pp-in pp-models">
-    <article class="pp-model"><span class="pp-model__n">1</span><h3>White labelling</h3>
-      <p>You choose a library formulation, or 1 of the formulations that we already sell.</p>
-      <p>We manufacture it. For sulfate of potash, we supply the product.</p>
-      <p>For a formulation that already holds 1 of our 12 partner licences, we give you the exclusive right to use that licence. For any other formulation, we file a new registration with PSQCA under your brand.</p>
-      <p>We keep ownership of the formulation and the manufacturing process.</p></article>
-    <article class="pp-model"><span class="pp-model__n">2</span><h3>Joint product development</h3>
-      <p>You bring a brief, or a crop problem that needs a product.</p>
-      <p>We develop the product to your brief. We then manufacture it and file its registration with PSQCA under your brand.</p>
-      <p>For each project, our agreement with you sets out who owns the formulation.</p></article>
-    <article class="pp-model"><span class="pp-model__n">3</span><h3>Toll manufacturing</h3>
-      <p>You bring your own formulation.</p>
-      <p>You keep ownership of the formulation.</p>
-      <p>For each project, we agree with you who supplies the raw materials.</p>
-      <p>For each project, we agree with you whose name the product is registered under.</p></article>
-  </div>
-</section>
-
 <!-- 05 Published detail on 5 codes (from the former pipeline page) -->
-<section class="band pp-sec" id="detail" aria-labelledby="detailTitle">
+<section class="band pp-sec pp-fold" id="detail" aria-labelledby="detailTitle">
   <div class="band__head">
     <div>
       <span class="eyebrow">05 · Published detail</span>
@@ -280,7 +268,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 </section>
 
 <!-- 06 Agronomy tools -->
-<section class="band band--clay pp-sec" id="tools" aria-labelledby="toolsTitle">
+<section class="band pp-sec pp-fold" id="tools" aria-labelledby="toolsTitle">
   <div class="band__head">
     <div>
       <span class="eyebrow">06 · Agronomy tools</span>
@@ -355,6 +343,11 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 
 </main>
 
+<!-- 3 Dec 2026: the facts of the chosen formulation, and the bar that carries the choice to the brief -->
+<aside class="drawer" id="lxCard" aria-label="The chosen formulation" aria-hidden="true"></aside>
+<div class="pick" id="lxPick" aria-live="polite"><span class="pick__pack" id="lxPickPack"></span><div class="pick__t"><small id="lxPickBrand">YOUR BRAND</small><span id="lxPickName"></span></div><a class="btn btn--amber btn--small" href="#brief" id="lxPickAsk"><span>Request this formulation</span></a></div>
+
+
 <footer class="footer">
   <div class="footer__curve" aria-hidden="true"></div>
   <img class="footer__logo" src="../flagship/img/brand/van-logo-light.svg" alt="Vital Agri Nutrients (Pvt) Ltd" width="300" height="82" loading="lazy">
@@ -393,8 +386,8 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="../flagship/js/site.js?v=c735a2d2"></script>
-<script src="../flagship/js/library-data.js?v=d64e1383"></script>
-<script src="../flagship/js/partner.js?v=8a13ae20"></script>
+<script src="../flagship/js/library-data.js?v=57d63983"></script>
+<script src="../flagship/js/partner.js?v=31505183"></script>
 <script src="/flagship/js/search-index.js?v=acdfabd1" defer></script>
 <script src="/flagship/js/search.js?v=47665f17" defer></script>
 </body>

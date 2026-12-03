@@ -100,6 +100,20 @@
     { fam: 'BIO', name: 'Liquid humic acid with potash', analysis: 'Humic acid 10% · K₂O 3.5% (% w/v, weight per volume)', form: 'Liquid · fertigation · 4 L', use: '', tech: '' },
     { fam: 'BIO', name: 'Liquid amino acids with humic acid, fulvic acid and seaweed', analysis: 'Amino acids 10% · humic 3.4% · fulvic 4.5% · seaweed 0.5% (% w/v)', form: 'Liquid · foliar · 0.5 L', use: '', tech: '' }
   ];
+  /* Physical form of each formulation (Tahir's answers, 3 Dec 2026): 'solid', 'liquid', or 'either' when VAN can
+     supply it as a solid or as a liquid, as the customer prefers. He corrected his first answers in a second pass.
+     Of the 26 library formulations 14 are solid, 5 are liquid and 7 are 'either' (N-15C, PK-82, the 3
+     micronutrient formulations, BIO-M01 and BIO-S01). Each of the 24 formulations VAN already sells has 1 form,
+     as its pack states. */
+  var PHYS = {
+    'N-26L': 'liquid', 'N-17L': 'liquid', 'N-15C': 'either', 'P-44L': 'liquid', 'NP-540': 'solid', 'NP-838S': 'solid',
+    'UP-44': 'solid', 'P-DRC': 'solid', 'KN-44': 'solid', 'K-45L': 'liquid', 'K-50DC': 'solid', 'PK-82': 'either',
+    'NPK-128M': 'solid', 'NPK-19': 'solid', 'NPK-10': 'solid', 'V-Crop series': 'solid', 'V-Stage series': 'solid',
+    'MX-Z05': 'either', 'MX-ZB3': 'either', 'MX-F05': 'either', 'BIO-H50F': 'solid', 'BIO-H40': 'solid',
+    'BIO-P01': 'solid', 'BIO-P01L': 'liquid', 'BIO-M01': 'either', 'BIO-S01': 'either'
+  };
+  LIB.forEach(function (x) { x.phys = PHYS[x.code]; });
+  OWN.forEach(function (x) { x.phys = /liquid/i.test(x.name + ' ' + x.form) ? 'liquid' : 'solid'; });
   var M = 'In production', T = 'On sale';
   window.VAN_LIBRARY = { FAMILY: FAMILY, LIB: LIB, OWN: OWN, L: L, V: V, M: M, T: T };
 })();

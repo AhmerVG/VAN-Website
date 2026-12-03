@@ -1,6 +1,8 @@
-/* Your brand page, 27 Nov 2026: the brand bag preview, the library explorer, the partnership tabs and the brief builder.
-   Data: js/library-data.js (window.VAN_LIBRARY). Nothing is sent anywhere: the brief opens WhatsApp or the email
-   program with the message filled in, and the visitor sends it. */
+/* Your brand page. 27 Nov 2026: the library, the partnership tabs and the brief builder.
+   3 Dec 2026 (Tahir chose draft A): the library is a wall of product cards under a finder bar; each card is a drawn pack
+   that carries the brand name the visitor types; a drawer shows the facts; a bar at the bottom carries the choice to the
+   brief; 5 sections fold. Data: js/library-data.js (window.VAN_LIBRARY). Nothing is sent anywhere: the brief opens
+   WhatsApp or the email program with the message filled in, and the visitor sends it. */
 (function () {
   'use strict';
   var D = window.VAN_LIBRARY;
@@ -19,140 +21,142 @@
   var label = function (x) { return x.shelf === 'lib' ? x.code + ' · ' + x.name : x.name; };
   var formHas = function (x, k) { return (x.form || '').toLowerCase().indexOf(k) > -1; };
 
-  /* ---------- 1. Your brand on the bag ---------- */
-  var bag = { name: 'YOUR BRAND', kg: 25, item: null };
-  var bagBox = $('bagDraw'), bagName = $('bagName');
-  function drawBag() {
-    if (!bagBox) return;
-    var name = (bag.name || '').trim() || 'YOUR BRAND', it = bag.item, fam = it ? D.FAMILY[it.fam] : null;
-    var col = fam ? fam.color : '#2D5A3C';
-    var size = 46;
-    var sub = it ? (it.shelf === 'lib' ? it.name : it.name) : 'Your formulation';
-    var ana = it && it.analysis ? it.analysis : '';
-    var svg =
-      '<svg viewBox="0 0 320 420" role="img" aria-label="' + esc('A ' + bag.kg + ' kg bag with the brand name ' + name) + '">' +
-      '<defs><linearGradient id="bgShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>' +
-      '<pattern id="bgWeave" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6M3 0v6" stroke="#000" stroke-opacity=".035" stroke-width="1"/></pattern></defs>' +
-      '<path d="M44 34 Q160 18 276 34 L292 380 Q160 402 28 380 Z" fill="#F4F1EA"/>' +
-      '<path d="M44 34 Q160 18 276 34 L292 380 Q160 402 28 380 Z" fill="url(#bgWeave)"/>' +
-      '<path d="M40 112 Q160 100 280 112 L284 196 Q160 186 36 196 Z" fill="' + col + '"/>' +
-      nameLines(name).map(function (ln, k, all) {
-        var y = all.length === 1 ? 156 : 138 + k * 36;
-        return '<text data-fit="216" data-min="14" x="160" y="' + y + '" dominant-baseline="middle" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="' + (all.length === 1 ? size : 32) + '" fill="#fff" letter-spacing="0.5">' + esc(ln) + '</text>';
-      }).join('') +
-      splitLines(sub, 30).map(function (ln, k) {
-        return '<text data-fit="222" data-min="12" x="160" y="' + (230 + k * 19) + '" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="15" font-weight="700" fill="#171A16">' + esc(ln) + '</text>';
-      }).join('') +
-      (ana ? '<text data-fit="222" data-min="10" x="160" y="' + (splitLines(sub, 30).length > 1 ? 272 : 256) + '" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12.5" fill="#4B5148">' + esc(ana) + '</text>' : '') +
-      '<rect x="112" y="300" width="96" height="44" rx="10" fill="none" stroke="' + col + '" stroke-width="2"/>' +
-      '<text x="160" y="330" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="22" font-weight="700" fill="' + col + '">' + bag.kg + ' kg</text>' +
-      '<path d="M44 34 Q160 18 276 34 L292 380 Q160 402 28 380 Z" fill="url(#bgShade)"/>' +
-      '<path d="M46 46 Q160 31 274 46 M30 368 Q160 390 290 368" fill="none" stroke="#000" stroke-opacity=".12" stroke-dasharray="3 4"/>' +
-      '</svg>';
-    bagBox.innerHTML = svg;
-    fitBag();
+  /* ---------- 1. The pack: a drawn bag for a solid, a drawn bottle for a liquid, and both for a formulation ----------
+     that VAN can supply in either form (the data's phys field: Tahir's answers of 3 Dec 2026).
+     The band takes the colour of the nutrient family and carries the brand name the visitor typed.
+     The pack prints the nutrient family under the band. It prints no weight and no analysis (Tahir, 3 Dec 2026):
+     each product has its own pack size, and a shortened analysis read as another grade. */
+  var bag = { name: 'YOUR BRAND' };
+  // The card and the facts panel use the same words for the physical form (editor, 3 Dec 2026).
+  var PHYS = { solid: 'Solid', liquid: 'Liquid', either: 'Solid or liquid, as you prefer' };
+  var PHYS_LONG = PHYS;
+  function txt(x0, y, size, weight, fill, s, extra) { return '<text x="' + x0 + '" y="' + y + '" text-anchor="middle" font-family="Public Sans, sans-serif" font-weight="' + weight + '" font-size="' + size.toFixed(1) + '" fill="' + fill + '"' + (extra || '') + '>' + esc(s) + '</text>'; }
+  function bagShape(c) { return '<path d="M15 9h90q6 0 6 6l-5 126q0 9-9 9H23q-9 0-9-9L9 15q0-6 6-6z" fill="#FBF9F4" stroke="rgba(23,26,22,.22)"/><path d="M13 18h94M14 142h92" stroke="rgba(23,26,22,.28)" stroke-dasharray="3 3"/><rect x="11" y="52" width="98" height="36" fill="' + c + '"/>'; }
+  function bottleShape(c) { return '<path d="M47 4h26v15q21 9 21 31v96q0 9-9 9H35q-9 0-9-9V50q0-22 21-31z" fill="#FBF9F4" stroke="rgba(23,26,22,.22)"/><rect x="45" y="1" width="30" height="9" rx="2" fill="' + c + '"/><rect x="26" y="62" width="68" height="34" fill="' + c + '"/>'; }
+  function pack(x) {
+    var c = D.FAMILY[x.fam].color, liq = x.phys === 'liquid', both = x.phys === 'either';
+    var b = ((bag.name || '').trim() || 'YOUR BRAND').toUpperCase().slice(0, 20), fam = D.FAMILY[x.fam].name;
+    var w = liq ? 60 : 90;
+    var fs = Math.max(5, Math.min(13, w / (Math.max(4, b.length) * 0.64))), afs = Math.max(5, Math.min(9.5, w / (Math.max(4, fam.length) * 0.56)));
+    var y = liq ? 83 : 75;
+    var main = (liq ? bottleShape(c) : bagShape(c)) + txt(60, y, fs, 700, '#fff', b, ' letter-spacing=".04em"') + txt(60, y + 28, afs, 600, '#171A16', fam);
+    // Either form: the bag stands behind and a smaller bottle stands in front of it, on the right.
+    if (both) main = '<g transform="translate(-8 4) scale(.9)">' + main + '</g><g transform="translate(64 62) scale(.6)">' + bottleShape(c) + '</g>';
+    return '<svg viewBox="0 0 120 160" aria-hidden="true" focusable="false">' + main + '</svg>';
   }
-  /* Each text line on the bag shrinks until it fits inside the bag (Tahir, 27 Nov 2026). */
-  function fitBag() {
-    bagBox.querySelectorAll('text[data-fit]').forEach(function (t) {
-      if (!t.getComputedTextLength) return;
-      var max = +t.getAttribute('data-fit'), min = +t.getAttribute('data-min'), fs = parseFloat(t.getAttribute('font-size')), n = 0;
-      while (t.getComputedTextLength() > max && fs > min && n++ < 60) { fs -= 1; t.setAttribute('font-size', fs); }
-      /* still too long at the smallest size: the line is squeezed to the width of the bag */
-      if (t.getComputedTextLength() > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
-    });
-  }
-  /* A long brand name goes onto 2 lines, broken at the space nearest the middle. */
-  function splitLines(s, limit) {
-    if (s.length <= limit || s.indexOf(' ') < 0) return [s];
-    var mid = s.length / 2, best = -1;
-    for (var i = 0; i < s.length; i++) if (s[i] === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
-    return [s.slice(0, best), s.slice(best + 1)];
-  }
-  function nameLines(name) { return splitLines(name, 11); }
-  if (bagName) bagName.addEventListener('input', function () { bag.name = bagName.value.toUpperCase(); drawBag(); });
-  document.querySelectorAll('[data-kg]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      bag.kg = +b.getAttribute('data-kg');
-      document.querySelectorAll('[data-kg]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      drawBag();
-    });
-  });
+  var badge = function (x) { return '<span class="lx-badge' + (x.stage === D.V ? ' is-v' : x.stage === D.L ? ' is-l' : '') + '">' + esc(BADGE[x.stage]) + '</span>'; };
 
-  /* ---------- 2. The library explorer ---------- */
-  var list = $('lxList'), pills = $('lxPills'), card = $('lxCard'), count = $('lxCount'), shelves = $('lxShelves');
-  var st = { shelf: 'lib', filter: 'ALL', sel: 0 };
+  /* ---------- 2. The product wall: finder, cards, the facts drawer and the bar that carries the choice ---------- */
+  var list = $('lxList'), pills = $('lxPills'), card = $('lxCard'), count = $('lxCount'), shelves = $('lxShelves'), bagName = $('bagName');
+  var bar = $('lxPick'), barPack = $('lxPickPack'), barBrand = $('lxPickBrand'), barName = $('lxPickName'), barAsk = $('lxPickAsk');
+  var st = { shelf: 'lib', fam: 'ALL', filter: 'ALL', sel: -1, open: false, all: false };
+  var more = $('lxMore');
+  if (more) more.addEventListener('click', function () { st.all = true; buildList(); });
   var FILTERS = {
-    lib: [['ALL', 'All'], [D.L, 'PSQCA licensed · first batch within 60 days'], [D.V, 'Validated · first batch in about 3 months'], ['granul', 'Granular'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar']],
-    own: [['ALL', 'All'], [D.M, 'Made in our plant'], [D.T, 'Supplied by us'], ['granul', 'Granular'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar']]
+    lib: [[D.L, BADGE[D.L]], [D.V, BADGE[D.V]], ['phys:solid', 'Supplied as solid'], ['phys:liquid', 'Supplied as liquid'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar']],
+    own: [[D.M, BADGE[D.M]], [D.T, BADGE[D.T]], ['phys:solid', 'Supplied as solid'], ['phys:liquid', 'Supplied as liquid'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar']]
   };
   var NOUN = { lib: 'library formulations', own: 'formulations we already sell' };
-  function match(x, f) { return f === 'ALL' ? true : (f === D.L || f === D.V || f === D.M || f === D.T) ? x.stage === f : formHas(x, f); }
+  /* A formulation that can be supplied in either form matches both the Solid and the Liquid filter. */
+  function match(x, f) {
+    if (f === 'ALL') return true;
+    if (f === D.L || f === D.V || f === D.M || f === D.T) return x.stage === f;
+    if (f.indexOf('phys:') === 0) return x.phys === 'either' || x.phys === f.slice(5);
+    return formHas(x, f);
+  }
   function inShelf() { return ALL.filter(function (x) { return x.shelf === st.shelf; }); }
+  function shown() { return inShelf().filter(function (x) { return (st.fam === 'ALL' || x.fam === st.fam) && match(x, st.filter); }); }
+  function chip(text, n, on, fam, fn) {
+    var b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', String(on));
+    if (fam) { b.style.setProperty('--fam', D.FAMILY[fam].color); b.appendChild(el('i')); }
+    b.appendChild(el('span', '', text)); b.appendChild(el('b', '', String(n)));
+    b.addEventListener('click', fn); pills.appendChild(b);
+  }
   function buildPills() {
     pills.textContent = '';
-    var items = inShelf();
+    var items = inShelf(), inFam = items.filter(function (x) { return st.fam === 'ALL' || x.fam === st.fam; });
+    chip('All', items.length, st.fam === 'ALL' && st.filter === 'ALL', null, function () { st.fam = 'ALL'; st.filter = 'ALL'; buildPills(); buildList(); });
+    Object.keys(D.FAMILY).forEach(function (f) {
+      var n = items.filter(function (x) { return x.fam === f; }).length; if (!n) return;
+      chip(D.FAMILY[f].name, n, st.fam === f, f, function () { st.fam = st.fam === f ? 'ALL' : f; st.filter = 'ALL'; buildPills(); buildList(); });
+    });
+    var sep = el('span', 'finder__sep'); sep.setAttribute('aria-hidden', 'true'); pills.appendChild(sep);
     FILTERS[st.shelf].forEach(function (f) {
-      var n = items.filter(function (x) { return match(x, f[0]); }).length;
-      if (!n) return;
-      var b = el('button', 'lx-pill'); b.type = 'button';
-      b.setAttribute('aria-pressed', String(f[0] === st.filter));
-      b.appendChild(el('span', '', f[1])); b.appendChild(el('b', '', String(n)));
-      b.addEventListener('click', function () { st.filter = f[0]; buildPills(); buildList(true); });
-      pills.appendChild(b);
+      var n = inFam.filter(function (x) { return match(x, f[0]); }).length; if (!n) return;
+      chip(f[1], n, st.filter === f[0], null, function () { st.filter = st.filter === f[0] ? 'ALL' : f[0]; buildPills(); buildList(); });
     });
   }
-  function buildList(pickFirst) {
+  function buildList() {
     list.textContent = '';
-    var items = inShelf().filter(function (x) { return match(x, st.filter); });
-    if (pickFirst || !items.some(function (x) { return x.i === st.sel; })) st.sel = items.length ? items[0].i : -1;
-    items.forEach(function (x) {
-      var b = el('button', 'lx-item'); b.type = 'button';
-      b.style.setProperty('--fam', D.FAMILY[x.fam].color);
+    var items = shown();
+    /* The wall opens with its first rows only, so the page stays short. 1 button shows the rest.
+       A chosen card is always shown. With any filter on, every match is shown. */
+    var limit = window.matchMedia('(max-width: 900px)').matches ? 6 : 10;
+    var cut = !st.all && st.fam === 'ALL' && st.filter === 'ALL' && items.length > limit && !items.slice(limit).some(function (x) { return x.i === st.sel; });
+    (cut ? items.slice(0, limit) : items).forEach(function (x) {
+      var b = el('button', 'card'); b.type = 'button'; b.style.setProperty('--fam', D.FAMILY[x.fam].color);
       b.setAttribute('aria-pressed', String(x.i === st.sel));
-      var t = el('span', 'lx-item__t');
-      if (x.shelf === 'lib') t.appendChild(el('span', 'lx-item__code', x.code));
-      t.appendChild(el('span', 'lx-item__name', x.name));
-      b.appendChild(t);
-      var m = el('span', 'lx-item__m');
-      m.appendChild(el('span', 'lx-item__ana', x.analysis || D.FAMILY[x.fam].name));
-      m.appendChild(el('span', 'lx-badge' + (x.stage === D.V ? ' is-v' : x.stage === D.L ? ' is-l' : ''), BADGE[x.stage]));
-      b.appendChild(m);
-      b.addEventListener('click', function () { st.sel = x.i; buildList(false); showCard(); if (window.matchMedia('(max-width: 899px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      b.innerHTML = '<span class="card__pack">' + pack(x) + '</span><span class="card__body"><span class="card__fam"><i></i>' + esc(x.shelf === 'lib' ? x.code : D.FAMILY[x.fam].name) + '</span><span class="card__name">' + esc(x.name) + '</span><span class="card__ana">' + esc(x.analysis || '') + '</span><span class="card__phys">' + esc(PHYS[x.phys]) + '</span><span>' + badge(x) + '</span></span>';
+      b.addEventListener('click', function () { if (st.sel !== x.i) pickInBrief(x); st.sel = x.i; st.open = true; buildList(); });
       list.appendChild(b);
     });
-    count.textContent = items.length + ' of ' + inShelf().length + ' ' + NOUN[st.shelf];
-    showCard();
+    if (!items.length) list.appendChild(el('p', 'note', 'No formulation matches this filter.'));
+    if (more) {
+      more.hidden = !cut;
+      if (cut) more.firstChild.textContent = 'Show all ' + items.length + ' ' + NOUN[st.shelf];
+    }
+    count.textContent = (cut ? limit : items.length) + ' of ' + inShelf().length + ' ' + NOUN[st.shelf];
+    sync();
   }
   function row(k, v) { return v ? '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }
+  function readiness(x) {
+    if (x.shelf === 'own') return x.traded ? 'We sell this product now. We can also supply it under your brand.' : 'We make and sell this formulation now. We can also make it for sale under your brand.';
+    return x.stage === D.L
+      ? 'This formulation already holds a PSQCA licence. If you choose it, we give you the exclusive right to use its licence. You then launch the product under your brand without a new registration. We make its first commercial batch within 60 days.'
+      : 'We register this formulation with PSQCA under your brand, and then we make it. We make its first commercial batch in about 3 months, registration included.';
+  }
   function showCard() {
     var x = ALL[st.sel];
-    if (!x) { card.innerHTML = '<p class="note">No formulation matches this filter.</p>'; return; }
+    if (!x || !st.open) { card.classList.remove('is-open'); card.setAttribute('aria-hidden', 'true'); return; }
     var fam = D.FAMILY[x.fam], own = x.shelf === 'own';
-    var ready = own
-      ? (x.traded ? 'We sell this product now. We can also supply it under your brand.' : 'We make and sell this formulation now. We can also make it for sale under your brand.')
-      : x.stage === D.L
-        ? 'This formulation already holds a PSQCA licence. If you choose it, we give you the exclusive right to use its licence. You then launch the product under your brand without a new registration. We make its first commercial batch within 60 days.'
-        : 'We register this formulation with PSQCA under your brand, and then we make it. We make its first commercial batch in about 3 months, registration included.';
     card.style.setProperty('--fam', fam.color);
     card.innerHTML =
-      '<div class="lx-card__top"><span class="lx-card__code">' + esc(own ? fam.name : x.code) + '</span><span class="lx-badge' + (x.stage === D.V ? ' is-v' : x.stage === D.L ? ' is-l' : '') + '">' + esc(BADGE[x.stage]) + '</span></div>' +
-      '<h3 class="lx-card__name">' + esc(x.name) + '</h3>' +
-      '<p class="lx-card__fam"><i></i>' + esc(fam.name) + '</p>' +
-      '<dl class="lx-card__rows">' + row('Analysis', x.analysis) + row('Form', x.form) + row('Use', x.use) + row('Technology', x.tech) + row('Readiness', ready) + '</dl>' +
-      '<div class="lx-card__acts"><button type="button" class="btn magnetic" id="lxAsk"><span>Request this formulation</span></button>' +
-      (DETAIL[x.code] ? '<a class="link-arrow" href="#' + DETAIL[x.code] + '">Read the published detail on ' + esc(x.code) + '</a>' : '') + '</div>';
-    $('lxAsk').addEventListener('click', function () { pickInBrief(x); var b = $('brief'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    bag.item = x; drawBag();
+      '<div class="drawer__top">' + pack(x) + '<button class="drawer__x" id="lxClose" type="button" aria-label="Close">×</button></div>' +
+      '<div class="drawer__mid"><div>' + badge(x) + '</div>' +
+      '<p class="card__fam"><i></i>' + esc(own ? fam.name : x.code + ' · ' + fam.name) + '</p>' +
+      '<h2 class="drawer__name">' + esc(x.name) + '</h2>' +
+      '<dl class="drawer__rows">' + row('Analysis', x.analysis) + row('Supplied as', PHYS_LONG[x.phys]) + row('Form', x.form) + row('Use', x.use) + row('Technology', x.tech) + row('Readiness', readiness(x)) + '</dl>' +
+      (DETAIL[x.code] ? '<p><a class="link-arrow" href="#' + DETAIL[x.code] + '">Read the published detail on ' + esc(x.code) + '</a></p>' : '') + '</div>' +
+      '<div class="drawer__bot"><a class="btn" href="#brief" id="lxAsk"><span>Request this formulation</span></a></div>';
+    card.classList.add('is-open'); card.setAttribute('aria-hidden', 'false');
+    $('lxClose').addEventListener('click', closeCard);
+    $('lxAsk').addEventListener('click', closeCard);
+    card.querySelectorAll('a[href^="#detail"]').forEach(function (a) { a.addEventListener('click', closeCard); });
   }
+  function closeCard() { st.open = false; showCard(); }
+  /* 1 place updates everything that shows the choice: the cards, the drawer and the bar at the bottom.
+     The brief form is filled when a card is chosen, and a formulation chosen in the form by hand is shown here too. */
+  function sync() {
+    var x = ALL[st.sel];
+    showCard();
+    if (!bar) return;
+    bar.classList.toggle('is-on', !!x);
+    if (!x) return;
+    barPack.innerHTML = pack(x); barBrand.textContent = ((bag.name || '').trim() || 'YOUR BRAND').toUpperCase();
+    barName.textContent = label(x) + ' · ' + BADGE[x.stage];
+  }
+  if (barAsk) barAsk.addEventListener('click', closeCard);
+  if (bagName) bagName.addEventListener('input', function () { bag.name = bagName.value.toUpperCase(); buildList(); });
   if (shelves) shelves.querySelectorAll('[data-shelf]').forEach(function (b) {
     b.addEventListener('click', function () {
-      st.shelf = b.getAttribute('data-shelf'); st.filter = 'ALL';
-      shelves.querySelectorAll('[data-shelf]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      buildPills(); buildList(true);
+      st.shelf = b.getAttribute('data-shelf'); st.fam = 'ALL'; st.filter = 'ALL'; st.all = false;
+      shelves.querySelectorAll('[data-shelf]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      buildPills(); buildList();
     });
   });
-  if (list) { buildPills(); buildList(true); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) closeCard(); });
+  /* The bar steps aside while the brief form is on screen, so it never covers the form. */
+  if (bar && $('brief') && 'IntersectionObserver' in window) new IntersectionObserver(function (en) { bar.classList.toggle('is-away', en[0].isIntersecting); }, { threshold: 0.15 }).observe($('brief'));
 
   /* ---------- 3. Tabs (keyboard: left and right arrows) ---------- */
   document.querySelectorAll('[data-tabs]').forEach(function (bar) {
@@ -206,19 +210,53 @@
   }
   [fTrack, fForm, fTon, fCo].forEach(function (f) { if (f) { f.addEventListener('input', brief); f.addEventListener('change', brief); } });
   brief();
-  drawBag();
+  if (fForm) fForm.addEventListener('change', function () {
+    st.sel = fForm.value === '' ? -1 : +fForm.value; st.open = false;
+    var x = ALL[st.sel];
+    if (x && list) {
+      st.shelf = x.shelf; st.fam = 'ALL'; st.filter = 'ALL';
+      if (shelves) shelves.querySelectorAll('[data-shelf]').forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-shelf') === st.shelf)); });
+      buildPills();
+    }
+    if (list) buildList();
+  });
+  // The wall is drawn last, because choosing a card fills in the brief form.
+  if (list) { buildPills(); buildList(); }
 
-  /* ---------- 5. A link to a code's published detail opens its section ---------- */
+  /* ---------- 5. Folded sections (3 Dec 2026) ----------
+     A section marked pp-fold shows its heading and 1 line, then a button. The words on the button are the ones
+     Tahir approved for the folds on other pages. Without this script every section stays open. */
+  var folds = [].slice.call(document.querySelectorAll('.pp-fold'));
+  function setFold(sec, open) {
+    sec.classList.toggle('is-open', open);
+    var b = sec.querySelector('.pp-fold__btn'); if (b) { b.setAttribute('aria-expanded', String(open)); b.firstChild.textContent = open ? 'Close this section' : 'Open this section'; }
+  }
+  folds.forEach(function (sec, k) {
+    var body = sec.querySelector('.pp-in'), head = sec.querySelector('.band__head'); if (!body || !head) return;
+    if (!body.id) body.id = 'fold-' + (sec.id || k);
+    var b = el('button', 'pp-fold__btn'); b.type = 'button'; b.appendChild(el('span', '', 'Open this section'));
+    b.setAttribute('aria-controls', body.id); b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function () { setFold(sec, !sec.classList.contains('is-open')); });
+    head.appendChild(b);
+    sec.classList.add('can-fold');
+  });
+
+  /* ---------- 6. A link to something inside a folded or closed part opens it first ---------- */
   function openFor(hash) {
     if (!hash || hash.length < 2) return;
     var t = document.getElementById(hash.slice(1)); if (!t) return;
-    var d = t.tagName === 'DETAILS' ? t : t.closest('details'); if (!d) return;
-    d.open = true;
+    var sec = t.closest('.pp-fold'), d = t.tagName === 'DETAILS' ? t : t.closest('details');
+    if (!sec && !d) return false;
+    if (sec) setFold(sec, true);
+    if (d) d.open = true;
     setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 30);
+    return true;
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#detail"]');
-    if (a) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); openFor(a.getAttribute('href')); }
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var h = a.getAttribute('href');
+    if (openFor(h) === true) { e.preventDefault(); history.replaceState(null, '', h); }
   });
-  openFor(location.hash);
+  window.addEventListener('hashchange', function () { openFor(location.hash); });
+  if (openFor(location.hash) === false) { var land = document.getElementById(location.hash.slice(1)); setTimeout(function () { land.scrollIntoView({ block: 'start' }); }, 60); }
 })();

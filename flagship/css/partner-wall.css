@@ -1,0 +1,107 @@
+/* Your brand page, 3 Dec 2026 (Tahir chose draft A). Loads after partner.css.
+   1. The product wall: head, finder bar, product cards. 2. The facts drawer. 3. The bar that carries the choice.
+   4. The figures band. 5. Folded sections. */
+
+/* ---- 1. The product wall ---- */
+.pw { padding: clamp(84px, 10vh, 100px) var(--gutter) clamp(32px, 5vh, 56px); background:
+  radial-gradient(46% 40% at 88% 0%, rgba(231, 184, 102, 0.34), transparent 70%), var(--canvas); }
+.pw__head { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.45fr); gap: clamp(20px, 4vw, 64px); align-items: end; margin-bottom: 16px; }
+.pw__title { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.9vw, 46px); line-height: 1.05; letter-spacing: -0.025em; margin-top: 12px; }
+.pw__lead { font-size: 17px; color: var(--ink-soft); max-width: 40ch; }
+.pw__count { margin: 18px 2px 12px; font-size: 14px; color: var(--ink-soft); }
+.pw__note { margin-top: 16px; }
+
+.finder { position: sticky; top: 12px; z-index: 30; display: grid; gap: 12px; padding: 14px 16px; border-radius: 22px; background: var(--deep); color: var(--on-deep); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.7); scroll-margin-top: 96px; }
+.finder__row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.finder label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber-lit); }
+.finder input { min-height: 46px; width: min(280px, 100%); padding: 0 16px; border-radius: 12px; border: 1px solid rgba(247, 244, 238, 0.35); background: rgba(247, 244, 238, 0.08); color: var(--on-deep); font-size: 16px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.finder input::placeholder { color: rgba(247, 244, 238, 0.5); }
+.finder input:focus-visible { outline: 2px solid var(--amber-lit); outline-offset: 2px; }
+.finder .seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 999px; background: rgba(247, 244, 238, 0.1); }
+.finder .seg button, .finder .chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; color: var(--on-deep); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.25s, color 0.25s; }
+.finder .seg button[aria-pressed="true"] { background: var(--amber-lit); color: var(--deep); }
+.finder .seg b, .finder .chip b { font-weight: 700; opacity: 0.7; font-size: 12px; }
+.finder .chip { border: 1px solid rgba(247, 244, 238, 0.24); }
+.finder .chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--fam, transparent); }
+.finder .chip:hover { border-color: var(--on-deep); }
+.finder .chip[aria-pressed="true"] { background: var(--on-deep); color: var(--deep); border-color: var(--on-deep); }
+.finder .seg button:focus-visible, .finder .chip:focus-visible { outline: 2px solid var(--amber-lit); outline-offset: 2px; }
+.finder__sep { width: 1px; align-self: stretch; min-height: 28px; background: rgba(247, 244, 238, 0.2); margin: 0 4px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 14px; }
+.card { position: relative; display: grid; grid-template-rows: auto 1fr; text-align: left; padding: 0; border: 0; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); cursor: pointer; font: inherit; color: inherit; overflow: hidden; transition: transform 0.35s var(--ease), box-shadow 0.35s; }
+.card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--fam), 0 24px 40px -28px rgba(23, 26, 22, 0.55); }
+.card:focus-visible { outline: 2px solid var(--fam); outline-offset: 2px; }
+.card[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--fam), 0 24px 40px -28px rgba(23, 26, 22, 0.55); }
+.card__pack { display: grid; place-items: center; padding: 18px 0 12px; background: color-mix(in srgb, var(--fam) 13%, #fff); }
+.card__pack svg { width: 124px; height: auto; filter: drop-shadow(0 12px 12px rgba(23, 26, 22, 0.22)); }
+.card__body { display: grid; gap: 6px; align-content: start; padding: 14px 16px 16px; }
+.card__fam { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fam); }
+.card__fam i { width: 8px; height: 8px; border-radius: 50%; background: var(--fam); }
+.card__name { font-family: var(--serif); font-size: 18.5px; line-height: 1.18; }
+.card__ana { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.card .lx-badge, .drawer .lx-badge { display: inline-block; white-space: normal; }
+
+/* ---- 2. The facts drawer ---- */
+.drawer { position: fixed; right: 14px; top: 14px; bottom: 14px; width: min(430px, calc(100vw - 28px)); z-index: 70; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6), inset 0 0 0 1px var(--hair); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; visibility: hidden; transform: translateX(calc(100% + 30px)); transition: transform 0.5s var(--ease), visibility 0s 0.5s; }
+.drawer.is-open { visibility: visible; transform: none; transition: transform 0.5s var(--ease); }
+.drawer__top { position: relative; display: grid; place-items: center; padding: 24px 0 16px; background: color-mix(in srgb, var(--fam) 15%, #fff); }
+.drawer__top svg { width: 150px; height: auto; filter: drop-shadow(0 18px 18px rgba(23, 26, 22, 0.25)); }
+.drawer__x { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(23, 26, 22, 0.08); font-size: 22px; line-height: 1; cursor: pointer; }
+.drawer__mid { overflow: auto; padding: 18px 24px; display: grid; gap: 12px; align-content: start; }
+.drawer__name { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; }
+.drawer__rows { display: grid; border-top: 1px solid var(--hair); }
+.drawer__rows > div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.drawer__rows dt { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-deep); padding-top: 2px; }
+.drawer__rows dd { font-size: 14.5px; line-height: 1.5; margin: 0; }
+.drawer__bot { padding: 14px 24px 20px; border-top: 1px solid var(--hair); }
+.drawer__bot .btn { width: 100%; }
+
+/* ---- 3. The bar that carries the choice to the brief ---- */
+.pick { position: fixed; left: 50%; bottom: 14px; transform: translate(-50%, 140%); z-index: 60; width: min(980px, calc(100vw - 28px)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px 12px 10px 14px; border-radius: 20px; background: rgba(23, 26, 22, 0.94); color: var(--on-deep); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); visibility: hidden; transition: transform 0.5s var(--ease), visibility 0s 0.5s; }
+.pick.is-on { visibility: visible; transform: translate(-50%, 0); transition: transform 0.5s var(--ease); }
+.pick.is-on.is-away { visibility: hidden; transform: translate(-50%, 140%); transition: transform 0.5s var(--ease), visibility 0s 0.5s; }
+.pick__pack svg { width: 40px; height: auto; display: block; }
+.pick__t { display: grid; gap: 2px; min-width: 0; }
+.pick__t small { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-lit); }
+.pick__t span { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- 4. The figures band ---- */
+.pp-figs { background: var(--deep); color: var(--on-deep); padding: clamp(8px, 2vh, 20px) var(--gutter) clamp(28px, 4vh, 44px); }
+.pp-figs .pp-facts { margin-top: 0; border-top: 0; }
+
+/* ---- 5. Folded sections ---- */
+.pp-fold.can-fold { background: var(--canvas); padding-top: clamp(26px, 4vh, 40px); padding-bottom: clamp(26px, 4vh, 40px); border-top: 1px solid var(--hair); }
+.pp-fold.can-fold .band__head { margin-bottom: 0; align-items: start; }
+.pp-fold.can-fold .h-lg { font-size: clamp(24px, 2.4vw, 36px); }
+.pp-fold.can-fold:not(.is-open) > .pp-in { display: none; }
+.pp-fold.can-fold.is-open > .pp-in { margin-top: clamp(20px, 3vh, 36px); }
+.pp-fold__btn { grid-column: 1 / -1; justify-self: start; margin-top: 14px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: background-color 0.25s, color 0.25s; }
+.pp-fold__btn::after { content: "+"; font-size: 18px; line-height: 1; }
+.pp-fold__btn[aria-expanded="true"]::after { content: "−"; }
+.pp-fold__btn:hover { background: var(--deep); color: var(--canvas); }
+.pp-choose { max-width: 78ch; display: grid; gap: 14px; }
+/* A link to a piece of published detail lands below the fixed menu, not under it. */
+.pp-detail [id^="detail-"], #detail-codes, #detail-np { scroll-margin-top: 96px; }
+.motion .pp-fold [data-reveal] { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .pw__head { grid-template-columns: 1fr; }
+  .finder { position: static; }
+  .finder__sep { display: none; }
+  .finder input { width: 100%; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card__name { font-size: 16px; }
+  .card__pack svg { width: 84px; }
+  .card__body { padding: 12px 12px 14px; }
+  .pick { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .pick__pack { display: none; }
+  .drawer { right: 8px; left: 8px; top: auto; bottom: 8px; width: auto; max-height: 86vh; transform: translateY(calc(100% + 30px)); }
+  .drawer__top svg { width: 110px; }
+}
+
+.pw__more { margin-top: 18px; display: flex; justify-content: center; }
+.pw__more:has([hidden]) { margin: 0; }
+
+/* The physical form on each card (3 Dec 2026). */
+.card__phys { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
