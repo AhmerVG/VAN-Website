@@ -44,7 +44,7 @@ window.VAN_BRANDS = [
     guidance: ['The bag label gives 1 bag (25 kg) per acre at sowing for wheat, maize, cotton and vegetables.', 'For rice, the label gives 1 bag per acre at transplanting.', 'For sugarcane, the label gives 2 bags per acre. The label gives 1 bag at sowing and 1 bag at the first irrigation.', 'For banana, the label gives 2 bags per acre. The label gives 1 bag at flowering and 1 bag before the fruit sets.', 'At sowing, the label says to mix Nitro Sulfur with the other fertilisers applied at sowing and to broadcast it evenly over the field.', 'The label also gives fertigation (application with irrigation water) as a method for rice, sugarcane and banana. The label says to put the fertiliser slowly into the water at the field inlet during irrigation.'],
     wheat: [],
     registration: ['The Pakistan Standards and Quality Control Authority (PSQCA) has approved a licence for Nitro Sulfur.'],
-    img: 'nitro-sulfur', imgAlt: 'The front of the 25 kg bag of Nitro Sulfur.'
+    img: 'nitro-sulfur', imgV: 3, imgAlt: 'The front of the 25 kg bag of Nitro Sulfur.'
   },
   {
     slug: 'v-phosphate', name: 'V-Phosphate', cat: 'P',
@@ -192,7 +192,7 @@ window.VAN_BRANDS = [
     guidance: ['In our crop plans, Crop Force is applied by band placement or side-dressing at the grand growth and maturity stages.'],
     wheat: [],
     registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for Crop Force.'],
-    img: 'crop-force', imgAlt: 'The front of the 10 kg bag of Crop Force NPK 12:12:18.'
+    img: 'crop-force', imgV: 3, imgAlt: 'The front of the 10 kg bag of Crop Force NPK 12:12:18.'
   },
   {
     slug: 'vl-npk', name: 'VL-NPK', cat: 'NPK',

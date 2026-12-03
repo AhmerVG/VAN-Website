@@ -284,6 +284,10 @@
 
   var gridEl = $('#catGrid');
   var filter = { method: 'all', cat: 'all' };
+  /* 3 Dec 2026 (Tahir): on a screen up to 1000 px wide the list opens with its first 8 cards, so the page is shorter.
+     1 button shows the rest. With a filter on, or when the address points at 1 brand, every match is shown.
+     The count line always gives the number of cards on screen. */
+  var FIRST = 8, showAll = !!window.location.hash, moreBtn = $('#catMore');
   var drawer = $('#drawer'), panel = $('#drawerPanel'), dBody = $('#drawerBody');
   var opener = null, closeTimer = 0;
 
@@ -294,13 +298,17 @@
   }
   function applyFilter() {
     var shown = 0;
+    var cut = !showAll && filter.method === 'all' && filter.cat === 'all' && window.matchMedia('(max-width: 1000px)').matches;
     $$('.card', gridEl).forEach(function (li, i) {
       var ok = matches(BRANDS[i]);
-      li.hidden = !ok; if (ok) shown++;
+      if (ok) shown++;
+      li.hidden = !ok || (cut && shown > FIRST);
       // A filtered list shows its cards at once. The scroll reveal is only for the first full list.
       if (filter.method !== 'all' || filter.cat !== 'all') li.classList.add('is-in');
     });
-    $('#catStatus').textContent = 'Showing ' + shown + ' of ' + BRANDS.length + ' brands.';
+    cut = cut && shown > FIRST;
+    $('#catStatus').textContent = 'Showing ' + (cut ? FIRST : shown) + ' of ' + BRANDS.length + ' brands.';
+    if (moreBtn) { moreBtn.hidden = !cut; if (cut) moreBtn.firstChild.textContent = 'Show all ' + shown + ' brands'; }
     $('#catEmpty').hidden = shown > 0;
     $$('#methodChips .chip').forEach(function (c) {
       var m = c.getAttribute('data-method'), on = m === filter.method;
@@ -324,6 +332,7 @@
     if (V.hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
   }
 
+  if (moreBtn) moreBtn.addEventListener('click', function () { showAll = true; applyFilter(); });
   if (gridEl && BRANDS.length) {
     // Counts on the method chips come from the data, so they always match the list.
     $$('#methodChips .chip').forEach(function (c) {

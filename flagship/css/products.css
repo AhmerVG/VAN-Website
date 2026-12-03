@@ -323,3 +323,32 @@ section[id], #orderForm { scroll-margin-top: 120px; }
 @media (max-width: 640px) { .gcard { top: auto; } }
 .phero__lic { margin-top: 14px; max-width: 60ch; }
 .phero__title { font-size: clamp(36px, 4.2vw, 68px); max-width: 18ch; }
+
+/* ---- 3 Dec 2026 (Tahir): less empty space on the Products page. No word and no drawing is changed. ----
+   1. Laptop hero: the headline, lead and buttons stand beside the granule drawing; the 69.1% figure, the licence
+      note and the 4 jump buttons move into rows under them, so the hero fits 1 screen (it was 1,154 px).
+   2. Less space above and below each section (it was 72 px each way).
+   3. Brand cards: 5 in a row on a laptop (it was 4), so the 24 cards take 5 rows. */
+@media (min-width: 1001px) {
+  .phero { padding-top: clamp(96px, 12vh, 116px); padding-bottom: 24px; }
+  .phero__grid { align-items: start; row-gap: 0; padding-bottom: 24px; }
+  .phero__text { display: contents; }
+  .phero__eyebrow { grid-column: 1; grid-row: 1; margin-bottom: 16px; }
+  .phero__title { grid-column: 1; grid-row: 2; font-size: clamp(32px, 3.4vw, 52px); line-height: 1.02; max-width: 26ch; }
+  .phero__lead { grid-column: 1; grid-row: 3; margin-top: 20px; }
+  .phero__cta { grid-column: 1; grid-row: 4; margin-top: 22px; }
+  .phero__fig { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+  .phero__stat { grid-column: 1; grid-row: 5; margin-top: 24px; }
+  .phero__lic { grid-column: 2; grid-row: 5; align-self: center; margin-top: 24px; }
+  .phero .ptabs { grid-column: 1 / -1; grid-row: 6; margin-top: 20px; }
+}
+@media (max-width: 1000px) {
+  .phero { padding-top: 96px; padding-bottom: 28px; }
+  .phero__grid { padding-bottom: 28px; }
+}
+.cat, .soil, .order { padding-top: clamp(40px, 5.5vh, 56px); padding-bottom: clamp(40px, 5.5vh, 56px); }
+@media (min-width: 1001px) { .cat__grid { grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); } }
+/* The button under the first 8 cards on a phone. */
+.cat__more { display: flex; justify-content: center; margin: 18px auto 0; max-width: 1360px; }
+.cat__more:has([hidden]) { margin: 0; }
+.cat__more .btn { width: 100%; max-width: 420px; }
