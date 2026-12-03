@@ -148,7 +148,8 @@
         var fr = node('iframe'); fr.src = r.url; fr.title = 'Lab report for batch ' + r.batch; fr.loading = 'lazy';
         var a = node('a', 'btn btn--small', 'Open the report'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
         var pa = node('p'); pa.appendChild(a);
-        show('found', [node('h3', '', 'The lab report for batch ' + r.batch + (r.approvedOn ? ' was approved on ' + fmtDate(r.approvedOn) + '.' : ' is approved.')), fr, pa]);
+        // 3 Dec 2026 (Tahir): a neutral line. It is true whether the service's date is the test date or the approval date.
+        show('found', [node('h3', '', r.approvedOn ? 'The lab report for batch ' + r.batch + ' is dated ' + fmtDate(r.approvedOn) + '.' : 'The lab report for batch ' + r.batch + ' is approved.'), fr, pa]);
       } else if (r.reason === 'not-found') {
         show('rust', [node('h3', '', 'This batch number is not in VAN\'s records, or its lab report is not approved yet.'), node('p', 'note', 'Check the batch number printed on the bag.')]);
       } else if (r.reason === 'too-many') {

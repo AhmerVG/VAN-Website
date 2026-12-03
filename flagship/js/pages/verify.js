@@ -47,12 +47,13 @@
   /* ---- the 4 answers (BatchVerify.tsx) ---- */
   var wideQ = window.matchMedia('(min-width: 768px)');
   function found(r) {
-    var approved = r.approvedOn ? ' was approved on ' + fmtDate(r.approvedOn) + '.' : ' is approved.';
+    // 3 Dec 2026 (Tahir): a neutral line. It is true whether the service's date is the test date or the approval date.
+    var title = r.approvedOn ? 'The lab report for batch ' + r.batch + ' is dated ' + fmtDate(r.approvedOn) + '.' : 'The lab report for batch ' + r.batch + ' is approved.';
     var seal = el('span', { 'class': 'vf-seal', 'aria-hidden': 'true' });
     seal.innerHTML = '<svg viewBox="57 190 229 193" width="72" height="61" focusable="false"><use href="img/brand/van-mark.svg#surface1"></use></svg>';
     var box = el('div', { 'class': 'k-card vf-ans vf-ans--found' }, [seal,
       el('div', { 'class': 'vf-ans__head' }, [el('span', { 'class': 'lab-mark lab-mark--pass', 'aria-hidden': 'true', text: '✓' }),
-        el('div', { 'class': 'lab-result__title', text: 'The lab report for batch ' + r.batch + approved })]),
+        el('div', { 'class': 'lab-result__title', text: title })]),
       el('div', { 'class': 'lab-actions' }, [el('a', { 'class': 'btn', href: r.reportUrl, target: '_blank', rel: 'noopener noreferrer', text: 'Open the report' })])]);
     var frame = null;
     function wide() {
