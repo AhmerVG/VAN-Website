@@ -191,3 +191,67 @@
     if ($('#mapPlant')) mt.fromTo('#mapPlant', { opacity: 0.15 }, { opacity: 1, duration: 0.3 }, 0.7);
   }
 })();
+
+/* 3 Dec 2026 (Tahir): every director's profile is folded by default. A row opens when it is chosen.
+   Without this script all 5 profiles stay open. */
+(function () {
+  var rows = [].slice.call(document.querySelectorAll('.people__list li.has-brief'));
+  rows.forEach(function (li, i) {
+    var brief = li.querySelector('.people__brief'), name = li.querySelector('.people__name'); if (!brief || !name) return;
+    brief.id = brief.id || 'profile-' + i;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'people__toggle';
+    b.setAttribute('aria-controls', brief.id);
+    function set(open) {
+      brief.hidden = !open; li.classList.toggle('is-open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.setAttribute('aria-label', (open ? 'Close the profile of ' : 'Open the profile of ') + name.textContent.trim());
+    }
+    b.addEventListener('click', function (e) { e.stopPropagation(); set(brief.hidden); });
+    // The whole row opens the profile, not only the small button.
+    li.addEventListener('click', function (e) { if (e.target.closest('a, button, .people__brief')) return; set(brief.hidden); });
+    li.insertBefore(b, brief);
+    li.classList.add('can-fold');
+    set(false);
+  });
+})();
+
+/* 3 Dec 2026 (Tahir chose draft A): the chronology shows 1 milestone at a time.
+   The 10 milestones are read from the list in the page (#csList), which is then hidden. The stage shows the year,
+   its drawing and its words; the row of 10 drawings below fills in with colour as the years pass. It moves forward
+   by itself every 5.5 seconds while it is on screen, until the visitor chooses a year. Calm mode: no automatic change.
+   Test hook: about.html?m=3 opens milestone 3 (counted from 0) and stops the automatic change. */
+(function () {
+  var list = document.getElementById('csList'), stage = document.getElementById('csStage');
+  if (!list || !stage) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var M = [].slice.call(list.querySelectorAll('.chrono__item')).map(function (li) {
+    var g = li.querySelector('.chrono__glyph');
+    return { glyph: g ? g.outerHTML : '', year: li.querySelector('.chrono__year').textContent.trim(), title: li.querySelector('.chrono__title').textContent.trim(), body: li.querySelector('.chrono__body').textContent.trim() };
+  });
+  if (!M.length) return;
+  var row = $('csRow'), years = $('csYears'), slide = $('csSlide');
+  var short = function (y) { return y.replace('About ', '').replace(' to ', '–'); };
+  M.forEach(function (m, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.innerHTML = m.glyph; b.setAttribute('aria-label', m.year + ': ' + m.title); b.setAttribute('data-i', i); row.appendChild(b);
+    var y = document.createElement('button'); y.type = 'button'; y.tabIndex = -1; y.textContent = short(m.year); y.setAttribute('data-i', i); years.appendChild(y);
+  });
+  var rowB = [].slice.call(row.children), yearB = [].slice.call(years.children);
+  var cur = 0, timer = 0, calm = document.documentElement.classList.contains('calm'), auto = !calm, inView = false;
+  function show(n) {
+    cur = (n + M.length) % M.length; var m = M[cur];
+    $('csPic').innerHTML = m.glyph; $('csYear').textContent = m.year; $('csYear').classList.toggle('is-long', m.year.length > 4);
+    $('csTitle').textContent = m.title; $('csBody').textContent = m.body;
+    [rowB, yearB].forEach(function (set) { set.forEach(function (b, i) { b.classList.toggle('is-done', i <= cur); b.classList.toggle('is-on', i === cur); }); });
+    $('csFill').style.width = (cur / (M.length - 1) * 100) + '%';
+    slide.classList.remove('is-in'); void slide.offsetWidth; slide.classList.add('is-in');
+  }
+  function next() { clearTimeout(timer); if (auto && inView) timer = setTimeout(function () { show(cur + 1); next(); }, 5500); }
+  function stop() { auto = false; clearTimeout(timer); }
+  rowB.concat(yearB).forEach(function (b) { b.addEventListener('click', function () { stop(); show(+b.getAttribute('data-i')); }); });
+  $('csPrev').addEventListener('click', function () { stop(); show(cur - 1); });
+  $('csNext').addEventListener('click', function () { stop(); show(cur + 1); });
+  list.hidden = true; stage.hidden = false;
+  var q = /[?&]m=(\d+)/.exec(window.location.search);
+  if (q) { stop(); show(+q[1]); } else show(0);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) next(); else clearTimeout(timer); }, { threshold: 0.4 }).observe(stage);
+})();

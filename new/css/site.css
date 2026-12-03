@@ -258,6 +258,12 @@ section, .footer { position: relative; z-index: 2; }
   .nav__links { gap: 16px; } .nav__links a, .nav .btn--small { white-space: nowrap; font-size: 14px; }
   .nav .btn--small { padding: 0 16px; }
 }
+/* 3 Dec 2026 (Tahir): "Home" is the 8th menu item on every page but the home page. From 1366 px up the menu keeps to one line. */
+@media (min-width: 1366px) {
+  .nav__links a, .nav .btn--small { white-space: nowrap; }
+  .nav__links { gap: 20px; }
+  .nav__brand, .nav__search { flex: none; }
+}
 
 /* ---- 3 Dec 2026 (Tahir): 1 shorter footer for every page ----
    The build (assemble.js) writes the same 4 blocks into every footer. The 10 page links sit in 2 columns of 5.

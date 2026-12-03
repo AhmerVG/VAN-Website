@@ -13,8 +13,8 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=fe21000e">
-<link rel="stylesheet" href="css/about.css?v=cee0995d">
+<link rel="stylesheet" href="css/site.css?v=1d70029f">
+<link rel="stylesheet" href="css/about.css?v=8cc0dae7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vital Agri Nutrients">
 <meta property="og:title" content="About VAN · Vital Agri Nutrients">
@@ -30,7 +30,7 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <header class="nav" id="nav"><div class="nav__pill">
   <a class="nav__brand" href="index.html" aria-label="Vital Agri Nutrients, home"><img class="nav__logo" src="img/brand/van-mark.svg" alt="" width="136" height="50"><span class="nav__name">Vital Agri Nutrients</span></a>
   <nav class="nav__links" aria-label="Main menu">
-    <a href="products.html">Products</a><a href="soil.html">Soil Atlas</a><a href="tools.html">Vitalytics</a><a href="research.html">Research</a><a href="knowledge/index.html">Knowledge</a><a href="partner/index.html">Your brand</a><a href="about.html" aria-current="page">About</a>
+    <a href="index.html">Home</a><a href="products.html">Products</a><a href="soil.html">Soil Atlas</a><a href="tools.html">Vitalytics</a><a href="research.html">Research</a><a href="knowledge/index.html">Knowledge</a><a href="partner/index.html">Your brand</a><a href="about.html" aria-current="page">About</a>
   </nav>
   <a class="btn btn--small magnetic" href="crops.html" data-cursor="Open"><span>Find my crop plan</span></a>
 </div></header>
@@ -70,6 +70,15 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
     <span class="ab-hero__badge fig">31.24° N, 73.99° E · Phool Nagar research farm</span>
     <figcaption class="plate__cap">The illustration shows trial plots separated by irrigation bunds at dawn.</figcaption>
   </figure>
+</section>
+
+<!-- 3 Dec 2026 (Tahir): the founding story is back. The heading and the 2 paragraphs are copied word for word from the old live About page. -->
+<section class="band band--deep ab-why" id="why" aria-labelledby="whyTitle">
+  <h2 class="ab-why__title" id="whyTitle" data-reveal>Crop nutrition was sold by the bag, not by what the crop needs at each stage.</h2>
+  <div class="ab-why__cols">
+    <p data-reveal>Before VAN existed, nutrition was sold as 1 bag of this, 3 bags of that. The same prescription for a cotton grower on light soil and a rice grower on a heavy alkaline field in the next district. VAN’s founder saw that in the fields, season after season.</p>
+    <p data-reveal>In 2007, VAN’s founder produced humic acid in Pakistan from Pakistani leonardite, the oxidised lignite that humic substances are drawn from, a material until then imported and, as far as VAN knows, not made here before. What followed built the rest: more chemistries were tried, then tested on ground VAN came to own. That research farm is what the company was built on.</p>
+  </div>
 </section>
 
 <!-- 2. Proof and scale: the ledger -->
@@ -154,17 +163,28 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 </section>
 
 <!-- 3. Chronology -->
-<section class="band band--clay chrono" id="chronology" aria-labelledby="chronoTitle">
-  <div class="chrono__pin" id="chronoPin">
-    <div class="band__head chrono__head">
+<section class="band band--clay chrono cs" id="chronology" aria-labelledby="chronoTitle">
+  <!-- 3 Dec 2026 (Tahir chose draft A): 1 milestone at a time. The list below holds the 10 milestones, unchanged.
+       js/about.js reads it, hides it, and shows 1 milestone large, with a row of the 10 drawings that fills in as the years pass.
+       Without the script the list shows as it is. -->
+    <div class="band__head cs__head">
       <div>
         <span class="eyebrow">Chronology</span>
         <h2 class="h-lg" id="chronoTitle">2009 to 2026</h2>
       </div>
       <p class="lead">These are the dated milestones of our company from 2009 to 2026.</p>
     </div>
-    <div class="chrono__viewport" id="chronoViewport">
-      <ol class="chrono__track" id="chronoTrack">
+    <div class="cs__stage" id="csStage" hidden>
+      <div class="cs__slide" id="csSlide" aria-live="polite">
+        <div class="cs__pic" id="csPic"></div>
+        <div class="cs__text"><p class="cs__year fig" id="csYear"></p><h3 class="cs__title" id="csTitle"></h3><p class="cs__body" id="csBody"></p></div>
+      </div>
+      <div class="cs__row" id="csRow"></div>
+      <div class="cs__line"><i id="csFill"></i></div>
+      <div class="cs__years" id="csYears" aria-hidden="true"></div>
+      <div class="cs__ctl"><button type="button" id="csPrev" aria-label="Earlier milestone">‹</button><button type="button" id="csNext" aria-label="Later milestone">›</button></div>
+    </div>
+    <ol class="chrono__track" id="csList">
         <li class="chrono__item">
           <svg class="chrono__glyph" viewBox="0 0 96 96" aria-hidden="true"><path d="M8 78 L30 26 H66 L88 78z" fill="#BFA57E"/><path d="M13 74 L24 48 H45 L43 74z" fill="url(#pCrop)"/><path d="M48 74 L49 48 H72 L83 74z" fill="url(#pSoil)"/><path d="M26 44 L32 30 H46 L45 44z" fill="url(#pSoil)"/><path d="M50 44 V30 H64 L70 44z" fill="url(#pCrop)"/><path d="M8 78 L30 26 H66 L88 78z" fill="none" stroke="#171A16" stroke-width="1.2"/></svg>
           <p class="chrono__year fig">2009</p>
@@ -226,9 +246,6 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
           <p class="chrono__body">Pakistan Patent 144684 was granted in 2026 for Vital Urea, our sulfur-coated urea. Pakistan Patent 144684 covers the coating of Vital Urea. We set up our first biological laboratory in 2026.</p>
         </li>
       </ol>
-    </div>
-    <div class="chrono__bar" aria-hidden="true"><span class="chrono__fill" id="chronoFill"></span></div>
-  </div>
 </section>
 
 <!-- 4. LAB 336 and blind testing -->
@@ -333,12 +350,20 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
   </div>
 
   <div class="people">
+    <!-- 3 Dec 2026 (Tahir): the size of the team is back, word for word from the old live About page. -->
+    <p class="people__count" data-reveal>More than 150 people work at VAN.</p>
     <div class="people__col" data-reveal>
       <h3 class="h-md">Board of directors</h3>
       <ul class="people__list">
-        <li class="has-pic"><img class="people__pic" src="img/people/imtiaz-anjum-chaudhary.webp" alt="Imtiaz Anjum Chaudhary" width="160" height="160" loading="lazy"><span class="people__name">Imtiaz Anjum Chaudhary</span><span class="people__role">Chairman</span></li>
-        <!-- Tahir confirmed on 24 Nov 2026 that this entry stays. It is copied word for word from the board entry on the live About page. -->
-        <li class="has-pic"><img class="people__pic" src="img/people/ahmed-umair.webp" alt="Ahmed Umair" width="160" height="160" loading="lazy"><span class="people__name">Ahmed Umair</span><span class="people__role">Founder and Chief Executive Officer</span>
+        <li class="has-pic has-brief"><img class="people__pic" src="img/people/imtiaz-anjum-chaudhary.webp" alt="Imtiaz Anjum Chaudhary" width="160" height="160" loading="lazy"><span class="people__name">Imtiaz Anjum Chaudhary</span><span class="people__role">Chairman</span>
+          <div class="people__brief">
+            <p>With VAN since the beginning</p>
+            <p>Imtiaz Sahib put in the seed capital when VAN was an experimental station and an argument. Before there was a product, a plant or a customer to point at.</p>
+            <p>17 years later he is still here, and the company has stayed on that path.</p>
+            <p>A retired civil servant, professionally trained in tax and finance, with a career spent in tax administration, finance and administration.</p>
+          </div></li>
+        <!-- 3 Dec 2026 (Tahir): all 5 directors carry their profile, copied word for word from the board entries of the old live About page, and all 5 are folded by default (js/about.js). -->
+        <li class="has-pic has-brief"><img class="people__pic" src="img/people/ahmed-umair.webp" alt="Ahmed Umair" width="160" height="160" loading="lazy"><span class="people__name">Ahmed Umair</span><span class="people__role">Founder and Chief Executive Officer</span>
           <div class="people__brief">
             <p>Made VAN’s first product, humic acid, in 2007</p>
             <p>Founder and Chief Executive Officer of Vital Agri Nutrients, a co-founder of Vital Green, and the person who has led the company since it was incorporated.</p>
@@ -346,9 +371,27 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
             <p>Serves as Prime Minister’s Coordinator on Agriculture and as Chairman of the National Agri-trade and Food Safety Authority (NAFSA); also an Independent Director at the National Credit Guarantee Company Limited, a Director of PAMRA, and Adjunct Faculty at the Lahore University of Management Sciences.</p>
             <p>Currently on sabbatical from the company while serving in federal government.</p>
           </div></li>
-        <li class="has-pic"><img class="people__pic" src="img/people/faisal-dawood.webp" alt="Faisal Dawood" width="160" height="160" loading="lazy"><span class="people__name">Faisal Dawood</span><span class="people__role">Director</span></li>
-        <li class="has-pic"><img class="people__pic" src="img/people/ahmed-shoaib.webp" alt="Dr Ahmed Shoaib" width="160" height="160" loading="lazy"><span class="people__name">Dr Ahmed Shoaib</span><span class="people__role">Director</span></li>
-        <li class="has-pic"><img class="people__pic" src="img/people/ahmed-uzair.webp" alt="Barrister Ahmed Uzair" width="160" height="160" loading="lazy"><span class="people__name">Barrister Ahmed Uzair</span><span class="people__role">Director</span></li>
+        <li class="has-pic has-brief"><img class="people__pic" src="img/people/faisal-dawood.webp" alt="Faisal Dawood" width="160" height="160" loading="lazy"><span class="people__name">Faisal Dawood</span><span class="people__role">Director</span>
+          <div class="people__brief">
+            <p>Vice Chairman, Descon</p>
+            <p>Vice Chairman of Descon, where he leads the Power and Chemicals businesses and manages the group’s diversification portfolio.</p>
+            <p>Sits on the boards of several Descon companies and of Descon Technical Institute, and on the Board of the National Management Foundation at LUMS.</p>
+            <p>BSc in Materials Science and Engineering, Cornell University; MBA, Columbia University.</p>
+          </div></li>
+        <li class="has-pic has-brief"><img class="people__pic" src="img/people/ahmed-shoaib.webp" alt="Dr Ahmed Shoaib" width="160" height="160" loading="lazy"><span class="people__name">Dr Ahmed Shoaib</span><span class="people__role">Director</span>
+          <div class="people__brief">
+            <p>Product vision &amp; R&amp;D philosophy</p>
+            <p>A medical doctor, with 15 years working in the United Kingdom.</p>
+            <p>His part here has been larger than a board seat: he shapes the product vision and the R&amp;D philosophy, that soil, food and human health sit on the same chain, which places crop nutrition further upstream than the fertilizer industry usually places itself.</p>
+            <p>That reading is why fortifying the crop through its nutrition, not only raising the tonnage it yields, shapes what VAN develops.</p>
+          </div></li>
+        <li class="has-pic has-brief"><img class="people__pic" src="img/people/ahmed-uzair.webp" alt="Barrister Ahmed Uzair" width="160" height="160" loading="lazy"><span class="people__name">Barrister Ahmed Uzair</span><span class="people__role">Director</span>
+          <div class="people__brief">
+            <p>Legal, compliance &amp; contracting</p>
+            <p>The legal, compliance and contracting side of VAN is his work. The agreements, boundaries and protections that let VAN manufacture under somebody else’s brand without either side being exposed, across counterparties from national buyers to multinationals.</p>
+            <p>Barrister of Lincoln’s Inn and a Partner at AUC | Law since 2012, where he heads the firm’s corporate practice in technology and investment law.</p>
+            <p>Appointed by the Government of Pakistan to advise development finance institutions on a private equity and venture capital fund; has advised the SECP on Companies Act 2017 reform, and the Government of Punjab on the Lahore Smart City project.</p>
+          </div></li>
       </ul>
     </div>
     <div class="people__col" data-reveal>
@@ -385,6 +428,6 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/site.js?v=c735a2d2"></script>
-<script src="js/about.js?v=f90a471b"></script>
+<script src="js/about.js?v=c49fbe8f"></script>
 </body>
 </html>

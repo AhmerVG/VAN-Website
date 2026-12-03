@@ -196,3 +196,73 @@ section[id] { scroll-margin-top: 110px; }
 .people__list li.has-pic { align-items: start; }
 .people__pic { grid-row: 1 / span 1; align-self: start; }
 .people__list li.has-pic > .people__name, .people__list li.has-pic > .people__role { align-self: center; min-height: 56px; display: flex; align-items: center; }
+
+/* 3 Dec 2026 (Tahir): all 5 directors carry a profile, folded by default. */
+.people__list li.has-brief.can-fold { grid-template-columns: 56px minmax(0, 1fr) auto 44px; cursor: pointer; }
+.people__list li.has-brief.can-fold .people__brief { grid-column: 2 / -1; cursor: auto; padding-bottom: 6px; }
+.people__list li.has-brief .people__brief[hidden] { display: none; }
+.people__toggle { grid-column: 4; grid-row: 1; align-self: center; justify-self: end; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--hair); background: transparent; cursor: pointer; position: relative; transition: background-color 0.25s, border-color 0.25s; }
+.people__toggle::before, .people__toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; background: var(--ink); transition: transform 0.3s var(--ease), background-color 0.25s; }
+.people__toggle::after { transform: rotate(90deg); }
+.people__list li.is-open .people__toggle::after { transform: rotate(0deg); }
+.people__list li.has-brief.can-fold:hover .people__toggle, .people__toggle:focus-visible { background: var(--deep); border-color: var(--deep); }
+.people__list li.has-brief.can-fold:hover .people__toggle::before, .people__list li.has-brief.can-fold:hover .people__toggle::after, .people__toggle:focus-visible::before, .people__toggle:focus-visible::after { background: var(--canvas); }
+@media (max-width: 800px) {
+  .people__list li.has-brief.can-fold { grid-template-columns: 48px minmax(0, 1fr) 44px; }
+  .people__list li.has-brief.can-fold .people__toggle { grid-column: 3; }
+  .people__list li.has-brief.can-fold .people__brief { grid-column: 1 / -1; }
+}
+
+/* ---- 3 Dec 2026 (Tahir): the founding story, the chronology as 1 milestone at a time, the size of the team ---- */
+/* The founding story: 1 large sentence, then its 2 paragraphs side by side. */
+.ab-why { padding-top: clamp(56px, 9vh, 104px); padding-bottom: clamp(56px, 9vh, 104px); background: radial-gradient(60% 80% at 20% 10%, rgba(200, 138, 46, 0.2), transparent 70%), var(--deep); }
+.ab-why__title { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4.4vw, 72px); line-height: 1.04; letter-spacing: -0.02em; max-width: 21ch; }
+.ab-why__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 64px); margin-top: clamp(28px, 5vh, 56px); padding-top: clamp(20px, 3vh, 32px); border-top: 1px solid var(--hair-light); }
+.ab-why__cols p { font-size: clamp(16.5px, 1.25vw, 19px); line-height: 1.6; color: var(--on-deep-soft); max-width: 56ch; }
+@media (max-width: 800px) { .ab-why__cols { grid-template-columns: 1fr; } }
+
+/* The chronology stage. */
+.chrono.cs { overflow: visible; background: radial-gradient(50% 60% at 50% 50%, rgba(231, 184, 102, 0.28), transparent 72%), var(--clay); }
+.cs__head { margin-bottom: clamp(16px, 3vh, 32px); }
+.cs__stage[hidden] { display: none; }
+.cs__slide { display: grid; grid-template-columns: auto minmax(0, 560px); gap: clamp(24px, 5vw, 80px); align-items: center; justify-content: center; min-height: clamp(280px, 44vh, 400px); }
+.cs__pic { display: grid; place-items: center; width: clamp(190px, 24vw, 330px); aspect-ratio: 1; border-radius: 50%; background: rgba(247, 244, 238, 0.7); box-shadow: inset 0 0 0 1px var(--hair), 0 40px 70px -40px rgba(23, 26, 22, 0.45); }
+.cs__pic .chrono__glyph { width: 58%; height: 58%; grid-row: auto; }
+.cs__year { font-family: var(--serif); font-size: clamp(64px, 9vw, 148px); line-height: 0.9; letter-spacing: -0.03em; color: var(--amber-deep); }
+.cs__year.is-long { font-size: clamp(38px, 5vw, 80px); line-height: 1; }
+.cs__title { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.8vw, 44px); line-height: 1.08; margin: 14px 0 12px; }
+.cs__body { font-size: 17px; line-height: 1.55; color: var(--ink-soft); max-width: 50ch; }
+.full .cs__slide.is-in .cs__pic { animation: csPop 0.7s var(--ease) both; }
+.full .cs__slide.is-in .cs__text > * { animation: csRise 0.7s var(--ease) both; }
+.full .cs__slide.is-in .cs__text > :nth-child(2) { animation-delay: 0.07s; }
+.full .cs__slide.is-in .cs__text > :nth-child(3) { animation-delay: 0.14s; }
+@keyframes csPop { from { opacity: 0; transform: scale(0.86) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@keyframes csRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.cs__row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: end; gap: 6px; margin-top: clamp(16px, 3vh, 30px); }
+.cs__row button { display: grid; justify-items: center; padding: 6px 2px 8px; border: 0; background: transparent; cursor: pointer; }
+.cs__row .chrono__glyph { width: clamp(30px, 4.2vw, 58px); height: clamp(30px, 4.2vw, 58px); grid-row: auto; filter: grayscale(1) opacity(0.28); transition: filter 0.6s var(--ease), transform 0.6s var(--ease); }
+.cs__row button.is-done .chrono__glyph { filter: none; }
+.cs__row button.is-on .chrono__glyph { transform: translateY(-6px) scale(1.18); }
+.cs__row button:focus-visible { outline: 2px solid var(--amber-deep); outline-offset: 2px; border-radius: 10px; }
+.cs__line { position: relative; height: 2px; background: var(--hair); margin: 0 5%; }
+.cs__line i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--amber); transition: width 0.7s var(--ease); }
+.cs__years { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.cs__years button { position: relative; border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-soft); padding: 6px 0 10px; }
+.cs__years button::before { content: ""; position: absolute; left: 50%; top: -14px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--clay); border: 2px solid var(--hair); transition: background-color 0.4s, border-color 0.4s, transform 0.4s; }
+.cs__years button.is-done::before { background: var(--amber); border-color: var(--amber); }
+.cs__years button.is-on { color: var(--ink); }
+.cs__years button.is-on::before { transform: scale(1.5); background: var(--amber-deep); border-color: var(--amber-deep); }
+.cs__ctl { display: flex; justify-content: center; gap: 10px; margin-top: 6px; }
+.cs__ctl button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; font-size: 20px; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+.cs__ctl button:hover { background: var(--deep); color: var(--canvas); }
+@media (max-width: 800px) {
+  .cs__slide { grid-template-columns: 1fr; justify-items: start; gap: 16px; min-height: 0; }
+  .cs__pic { width: 140px; }
+  .cs__years button { font-size: 0; padding-bottom: 14px; }
+  .cs__years button.is-on { font-size: 12px; white-space: nowrap; }
+  .cs__body { min-height: 9.5em; }
+}
+
+/* The size of the team, above the board. */
+.people__count { grid-column: 1 / -1; font-family: var(--serif); font-size: clamp(26px, 2.8vw, 42px); line-height: 1.1; letter-spacing: -0.015em; margin-bottom: clamp(8px, 2vh, 20px); }
+.chrono__track[hidden] { display: none; }
