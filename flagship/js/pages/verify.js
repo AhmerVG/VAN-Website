@@ -47,12 +47,12 @@
   /* ---- the 4 answers (BatchVerify.tsx) ---- */
   var wideQ = window.matchMedia('(min-width: 768px)');
   function found(r) {
-    var approved = r.approvedOn ? ', approved on ' + fmtDate(r.approvedOn) : '';
+    var approved = r.approvedOn ? ' was approved on ' + fmtDate(r.approvedOn) + '.' : ' is approved.';
     var seal = el('span', { 'class': 'vf-seal', 'aria-hidden': 'true' });
     seal.innerHTML = '<svg viewBox="57 190 229 193" width="72" height="61" focusable="false"><use href="img/brand/van-mark.svg#surface1"></use></svg>';
     var box = el('div', { 'class': 'k-card vf-ans vf-ans--found' }, [seal,
       el('div', { 'class': 'vf-ans__head' }, [el('span', { 'class': 'lab-mark lab-mark--pass', 'aria-hidden': 'true', text: '✓' }),
-        el('div', { 'class': 'lab-result__title', text: 'Lab report for batch ' + r.batch + approved })]),
+        el('div', { 'class': 'lab-result__title', text: 'The lab report for batch ' + r.batch + approved })]),
       el('div', { 'class': 'lab-actions' }, [el('a', { 'class': 'btn', href: r.reportUrl, target: '_blank', rel: 'noopener noreferrer', text: 'Open the report' })])]);
     var frame = null;
     function wide() {
@@ -70,7 +70,7 @@
     var box = el('div', { 'class': 'k-card vf-ans vf-ans--rust' }, [
       el('div', { 'class': 'vf-ans__head' }, [el('span', { 'class': 'lab-mark lab-mark--fail', 'aria-hidden': 'true', text: '✕' }),
         el('div', { 'class': 'lab-result__title', text: 'This batch number is not in VAN\'s records, or its lab report is not approved yet.' })]),
-      el('p', { 'class': 'k-small' }, [el('b', { text: 'Check the number on the bag.' })]),
+      el('p', { 'class': 'k-small' }, [el('b', { text: 'Check the batch number printed on the bag.' })]),
       el('p', { 'class': 'k-small' }, ['If the number is right, we would like to see the bag, and above all ', el('b', { text: 'where you bought it' }), '.']),
       el('div', { 'class': 'lab-actions' }, [toggle, waButton(waReportBag(batch), 'Send a photo on WhatsApp'),
         el('a', { 'class': 'btn btn--small btn--ghost', href: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Batch number not in records: ' + batch), text: 'or email ' + EMAIL })])]);
@@ -90,11 +90,11 @@
     return box;
   }
   function tooMany() {
-    return el('div', { 'class': 'k-card vf-ans vf-ans--gold' }, [el('div', { 'class': 'lab-result__title', text: 'Too many checks. Please try again in 10 minutes.' })]);
+    return el('div', { 'class': 'k-card vf-ans vf-ans--gold' }, [el('div', { 'class': 'lab-result__title', text: 'Too many checks have been made. Please try again in 10 minutes.' })]);
   }
   function offline(batch) {
     return el('div', { 'class': 'k-card vf-ans vf-ans--gold' }, [
-      el('div', { 'class': 'vf-ans__row' }, [el('div', { 'class': 'lab-result__title', text: 'The live check is not connected yet' }), el('span', { 'class': 'k-tag vf-coming', text: 'coming' })]),
+      el('div', { 'class': 'vf-ans__row' }, [el('div', { 'class': 'lab-result__title', text: 'The lab report cannot be fetched at the moment.' })]),
       el('p', { 'class': 'k-small', text: 'Send the number and someone will look it up in the plant\'s records and answer you today.' }),
       el('div', { 'class': 'lab-actions' }, [waButton(waVerify(batch), 'Send ' + (batch || 'the number') + ' on WhatsApp', true),
         el('a', { 'class': 'btn btn--ghost', href: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Lab report for VAN batch number ' + (batch || '____')), text: 'or email' })])]);

@@ -1,20 +1,14 @@
-/* Landing page behaviour: preloader, hero intro, the soil scene, the dot chart,
-   the 3 problem tabs, the pinned method track and the batch number form.
-   Test hooks: ?problem=2 opens that problem. ?step=4 scrolls the method to that step. ?nopre=1 skips the preloader. */
+/* Landing page behaviour: the hero headline intro, the dot chart, the 3 problem tabs and the photo parallax.
+   The hero field, the soil drawings, the timeline and the batch check are in js/landing-story.js.
+   The preloader and the pinned method track below are switched off (1 Dec 2026) and never run.
+   Test hooks: ?problem=2 opens that problem. ?step=4 scrolls the method to that step. */
 (function () {
   'use strict';
   var S = window.VANSite; if (!S) return;
   var $ = S.$, $$ = S.$$, q = window.location.search;
   var param = function (k) { var m = new RegExp('[?&]' + k + '=([^&]+)').exec(q); return m ? decodeURIComponent(m[1]) : null; };
 
-  /* Soil scene */
-  var wrap = $('#soilScene'), soil = window.VANSoil, hasSoil = false;
-  if (soil && wrap) hasSoil = soil.init({ wrap: wrap, canvas: $('#soilCanvas'), calm: S.calm, labels: $$('[data-label]', wrap) });
-  else if (wrap) wrap.classList.add('no-webgl');
-  if (hasSoil && S.hasGsap) {
-    ScrollTrigger.create({ trigger: '#top', start: 'top top', end: 'bottom 30%', refreshPriority: 60,
-      onUpdate: function (self) { soil.target.grow = 0.55 + self.progress * 0.45; if (soil.ready) soil.setActive(true); } });
-  }
+  // 2 Dec 2026: the hero drawing is now built and moved by js/landing-story.js (an SVG, no WebGL).
 
   /* Preloader and hero intro */
   var pre = $('#preloader'), count = $('#preloaderCount'), done = false;
@@ -25,8 +19,9 @@
     if (S.lenis) S.lenis.start();
     if (!S.animate) return;
     gsap.from(words, { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: 0.05, delay: 0.1 });
-    gsap.from('.hero .eyebrow, .hero__origin, .hero__urdu, .hero__three > div', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.07, delay: 0.5 });
-    gsap.from('#soilScene', { opacity: 0, scale: 0.94, duration: 1.6, ease: 'expo.out', delay: 0.15 });
+    // The 3 chapters are left out: their opacity belongs to the sticky stage (landing-story.css).
+    gsap.from('.hero .eyebrow, .hero__origin, .hero__urdu', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.07, delay: 0.5 });
+    gsap.from('#field .tabs', { y: 30, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.7 });
   }
   // 1 Dec 2026 (design audit 1 and 2): no preloader. The hero and the menu show at once.
   if (true) { if (pre) pre.remove(); intro(); }
@@ -60,7 +55,7 @@
   }
 
   /* The 3 problems: tabs with arrow-key support */
-  var tabs = $$('.pb__tab'), panels = $$('.pb__panel'), soilSvg = $('.pb__soil');
+  var tabs = $$('.pb__tab'), panels = $$('.pb__panel'), soilSvg = $('#pbCmp');
   function pick(n, focus) {
     tabs.forEach(function (t, j) {
       var on = j === n; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
@@ -103,11 +98,7 @@
   var y0 = parseInt(param('y') || '0', 10);
   if (y0 > 0) window.addEventListener('load', function () { setTimeout(function () { if (S.hasGsap) ScrollTrigger.refresh(); window.scrollTo(0, y0); }, 300); });
 
-  /* Batch number: the form opens the live verify page. No result is shown on this page. */
-  var form = $('#verifyForm');
-  if (form) form.addEventListener('submit', function () {
-    var input = $('#batch'); input.value = input.value.trim();
-  });
+  // 3 Dec 2026: the batch check on the card is in js/landing-story.js (section 4).
 })();
 
 /* Slow parallax on the full-width photographs. */

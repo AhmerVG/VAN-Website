@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=7c9fec23">
 <link rel="stylesheet" href="css/landing.css?v=027b12ef">
+<link rel="stylesheet" href="css/landing-story.css?v=ee7c0bee">
 <noscript><style>.preloader{display:none!important}</style></noscript>
 </head>
 <body>
@@ -46,37 +47,75 @@
 <main id="main">
 
   <!-- 1. Hero -->
-  <section class="hero" id="top">
-    <div class="hero__grid">
-      <div class="hero__copy">
+  <section class="hero hero--field" id="top">
+    <!-- 3 Dec 2026 (Tahir chose Concept B): the hero is 1 screen, a drawn Punjab field. 3 slides change its season.
+         js/landing-story.js draws the rows and the wheat and changes the slide. -->
+    <div class="field is-auto" id="field" data-slide="0">
+      <svg class="field__svg" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5E6"/><stop offset="0.62" stop-color="#F8E7BE"/><stop offset="1" stop-color="#F3D48F"/></linearGradient>
+          <linearGradient id="bDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C56E" stop-opacity="0"/><stop offset="1" stop-color="#E9A24A" stop-opacity="0.55"/></linearGradient>
+          <radialGradient id="bSun"><stop offset="0" stop-color="#FFE9A8"/><stop offset="0.55" stop-color="#F6C253"/><stop offset="1" stop-color="#F6C253" stop-opacity="0"/></radialGradient>
+          <linearGradient id="bGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DA85A"/><stop offset="1" stop-color="#3F7F4E"/></linearGradient>
+          <linearGradient id="bGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C873"/><stop offset="1" stop-color="#C2923A"/></linearGradient>
+          <linearGradient id="bSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B08A5E"/><stop offset="1" stop-color="#7E5B3A"/></linearGradient>
+        </defs>
+        <rect x="-400" y="-600" width="2240" height="1180" fill="url(#bSky)"/>
+        <rect id="dusk" x="-400" y="-600" width="2240" height="1180" fill="url(#bDusk)"/>
+        <g id="sun"><circle cx="1090" cy="392" r="150" fill="url(#bSun)"/><circle cx="1090" cy="392" r="54" fill="#F8D272"/></g>
+  
+        <!-- The far edge of the field: village, trees, brick kiln, poles. Drawn as a morning haze. -->
+        <g id="far">
+          <path d="M-400 470v-12c60-8 110 4 170-4s120-10 190-2 130 8 200 0 150-12 230-4 140 10 220 2 150-10 230-4 140 8 220 0 160-10 240-2 150 8 220 2 120-6 280 2v22z" fill="#C7C191" opacity="0.75"/>
+          <g fill="#8C8862">
+            <rect x="176" y="438" width="74" height="34"/><rect x="254" y="448" width="52" height="24"/><rect x="310" y="434" width="46" height="38"/><rect x="186" y="430" width="22" height="10"/>
+            <rect x="398" y="442" width="64" height="30"/><path d="M410 442a20 20 0 0 1 40 0z"/><rect x="429" y="414" width="2" height="10"/>
+            <rect x="390" y="408" width="6" height="64"/><rect x="464" y="408" width="6" height="64"/><circle cx="393" cy="406" r="5"/><circle cx="467" cy="406" r="5"/>
+            <rect x="760" y="446" width="60" height="26"/><rect x="824" y="440" width="40" height="32"/>
+            <path d="M1212 472l6-96h10l6 96z"/>
+          </g>
+          <path d="M1223 374c-6-16 10-22 4-38s12-22 8-40" fill="none" stroke="#B9B48E" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+          <g stroke="#7A765A" stroke-width="2.5" fill="none"><path d="M560 472v-58M548 420h24M700 472v-58M688 420h24M900 472v-58M888 420h24"/><path d="M548 420c50 12 90 12 140 0M712 420c60 14 120 14 176 0" stroke-width="1"/></g>
+          <!-- sheesham and kikar trees, 2 date palms -->
+          <g fill="#5A7A4C"><rect x="116" y="430" width="8" height="42" fill="#6B5237"/><ellipse cx="120" cy="412" rx="50" ry="40"/><ellipse cx="88" cy="426" rx="26" ry="22"/><ellipse cx="152" cy="424" rx="28" ry="22"/>
+            <rect x="637" y="440" width="6" height="32" fill="#6B5237"/><ellipse cx="640" cy="428" rx="34" ry="28"/>
+            <rect x="1106" y="432" width="8" height="40" fill="#6B5237"/><ellipse cx="1110" cy="414" rx="46" ry="36"/><ellipse cx="1146" cy="430" rx="24" ry="18"/></g>
+          <g><path d="M986 472c-2-18 2-26-6-36M986 446c6-8 12-10 20-12" stroke="#6B5237" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="984" cy="428" rx="52" ry="13" fill="#6C8A55"/><ellipse cx="1010" cy="424" rx="28" ry="9" fill="#6C8A55"/></g>
+          <g stroke="#6B5237" stroke-width="5" fill="none" stroke-linecap="round"><path d="M1330 472c2-30-4-52 4-84M1372 472c-2-22 2-40-2-62"/></g>
+          <g stroke="#5A7A4C" stroke-width="4" fill="none" stroke-linecap="round"><path d="M1334 388c-22-14-40-8-50 6M1334 388c-14-24-34-28-46-20M1334 388c2-24 20-34 34-30M1334 388c20-14 40-10 50 2M1334 388c22 0 34 12 38 26M1334 388c-24 2-36 16-38 30"/><path d="M1370 410c-16-10-30-6-36 4M1370 410c-8-18-22-22-32-16M1370 410c4-18 18-24 28-20M1370 410c16-8 28-4 34 6M1370 410c16 2 24 12 26 22"/></g>
+        </g>
+  
+        <!-- The middle of the field: a strip in mustard flower, a green strip, fallow soil, a watercourse and a tube well. -->
+        <path d="M-400 474l2240-6v30l-2240 12z" fill="#DDBB3E"/>
+        <path d="M-400 508l2240-12v32l-2240 18z" fill="#6E9A52"/>
+        <path d="M-400 544l2240-18v60l-2240 10z" fill="#A9825A"/>
+        <path d="M-400 530c500-16 1100-10 2240-26" fill="none" stroke="#AFC9D2" stroke-width="6"/>
+        <g><rect x="300" y="484" width="44" height="30" fill="#9C5A3C"/><path d="M296 484h52" stroke="#6E3C26" stroke-width="4"/><rect x="314" y="496" width="12" height="18" fill="#5E3524"/><rect x="344" y="498" width="26" height="6" fill="#77807F"/><path d="M370 501c10 0 14 8 14 22" stroke="#DCEBF0" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="386" cy="526" rx="20" ry="5" fill="#C9DEE5"/></g>
+  
+        <!-- Slide 1: bare soil in ridges, with water in 2 furrows and a tractor at work. -->
+        <g class="fg fg-0"><path d="M-400 560c300-10 640-14 1120-8s800 2 1120-6v300h-2240z" fill="url(#bSoil)"/><g id="furrows"></g>
+          <g transform="translate(980 512)"><path d="M-70 44h54" stroke="#5E4630" stroke-width="5" stroke-linecap="round"/><path d="M-66 44l-8 12M-50 44l-8 12M-34 44l-8 12" stroke="#5E4630" stroke-width="4" stroke-linecap="round"/><path d="M-12 20h46l26 10v20h-72z" fill="#B5382A"/><path d="M-8 20v-26h30l6 26" fill="none" stroke="#3B2A22" stroke-width="4"/><rect x="42" y="2" width="5" height="26" fill="#3B2A22"/><circle cx="0" cy="44" r="24" fill="#2B2623"/><circle cx="0" cy="44" r="10" fill="#B9A98C"/><circle cx="56" cy="54" r="13" fill="#2B2623"/><circle cx="56" cy="54" r="5" fill="#B9A98C"/></g></g>
+        <!-- Slide 2: green wheat. -->
+        <g class="fg fg-1"><path d="M-400 556c300-10 640-14 1120-8s800 2 1120-6v300h-2240z" fill="url(#bGreen)"/><g id="rowsG"></g><g id="bladesG"></g></g>
+        <!-- Slide 3: ripe wheat. The bags stand in front of it. -->
+        <g class="fg fg-2"><path d="M-400 556c300-10 640-14 1120-8s800 2 1120-6v300h-2240z" fill="url(#bGold)"/><g id="rowsY"></g><g id="bladesY"></g></g>
+      </svg>
+  
+      <div class="field__copy">
         <p class="eyebrow">Vital Agri Nutrients (Pvt) Ltd · Lahore · since 2010</p>
         <h1 class="h-xl hero__title" id="heroTitle">Soil first. Then the crop. Then the bag.</h1>
         <p class="hero__origin">We were in a field before we were a company.</p>
         <!-- Urdu line chosen by Tahir on 22 Nov 2026 and approved by him on 24 Nov 2026. -->
         <p class="urdu hero__urdu" lang="ur" dir="rtl">کمپنی بعد میں بنی، ہم کھیت میں پہلے سے تھے</p>
-        <dl class="hero__three">
-          <div><dt>Soil first</dt><dd>For 24 of our 28 crop plans, the Nutrition creator, a free pilot tool on van.com.pk, changes the amount of each product per acre to suit your soil test.</dd></div>
-          <div><dt>Then the crop</dt><dd>Each harvest takes nutrients out of the soil. The nutrient that is left in shortest supply then limits the growth of the next crop.</dd></div>
-          <div><dt>Then the bag</dt><dd>We put nutrients back with products made for that crop and for the soil it grows in.</dd></div>
-        </dl>
       </div>
-
-      <figure class="hero__scene" id="soilScene">
-        <canvas id="soilCanvas" aria-hidden="true"></canvas>
-        <!-- Drawn fallback, shown when WebGL is not available -->
-        <svg class="hero__fallback" viewBox="0 0 600 520" aria-hidden="true">
-          <rect x="30" y="210" width="540" height="270" rx="14" fill="#B89A76"/>
-          <rect x="30" y="210" width="540" height="26" rx="12" fill="#6E5536"/>
-          <g fill="#F1EBDD"><circle cx="90" cy="300" r="6"/><circle cx="170" cy="400" r="5"/><circle cx="260" cy="330" r="7"/><circle cx="350" cy="430" r="5"/><circle cx="440" cy="310" r="6"/><circle cx="520" cy="390" r="6"/><circle cx="120" cy="440" r="5"/><circle cx="400" cy="370" r="5"/></g>
-          <g fill="#E6BE3C"><circle cx="110" cy="262" r="11"/><circle cx="200" cy="270" r="11"/><circle cx="300" cy="258" r="11"/><circle cx="390" cy="272" r="11"/><circle cx="490" cy="262" r="11"/></g>
-          <g fill="none" stroke="#EFE3C8" stroke-width="3" stroke-linecap="round"><path d="M150 212c-20 70-50 110-70 170M150 212c0 80 10 130 20 200M150 212c30 70 60 100 80 150M300 212c-30 80-40 120-60 190M300 212c10 90 0 140 10 220M300 212c40 60 60 110 90 170M450 212c-20 70-40 110-50 180M450 212c10 80 20 130 30 210M450 212c30 60 50 100 80 150"/></g>
-          <g fill="none" stroke="#3F7F4E" stroke-width="7" stroke-linecap="round"><path d="M150 212c-10-50-30-80-40-120M150 212c0-60 4-100 6-150M150 212c12-50 30-80 44-110M300 212c-10-50-30-80-40-120M300 212c0-60 4-100 6-150M300 212c12-50 30-80 44-110M450 212c-10-50-30-80-40-120M450 212c0-60 4-100 6-150M450 212c12-50 30-80 44-110"/></g>
-        </svg>
-        <span class="scene-label" data-label>Calcareous soil, above pH 8</span>
-        <span class="scene-label" data-label>Sulfur-coated urea granule</span>
-        <span class="scene-label" data-label>Root</span>
-        <figcaption class="hero__cap">The drawing shows calcareous soil in cross-section, with wheat seedlings and sulfur-coated urea granules. The green points are nitrogen moving from a granule to a root. The drawing is not to scale.</figcaption>
-      </figure>
+  
+      <div class="packs" aria-hidden="true"><img src="img/packs/green-phosphate.webp" alt=""><img src="img/packs/vital-urea.webp" alt=""><img src="img/packs/vital-potash.webp" alt=""></div>
+  
+      <div class="tabs" role="group" aria-label="Soil first, then the crop, then the bag">
+        <button type="button" class="tab is-on" aria-pressed="true"><span class="tab__bar"><i></i></span><span class="tab__n">01</span><span class="tab__t">Soil first</span><span class="tab__d">For 24 of our 28 crop plans, the Nutrition creator, a free pilot tool on van.com.pk, changes the amount of each product per acre to suit your soil test.</span></button>
+        <button type="button" class="tab" aria-pressed="false"><span class="tab__bar"><i></i></span><span class="tab__n">02</span><span class="tab__t">Then the crop</span><span class="tab__d">Each harvest takes nutrients out of the soil. The nutrient that is left in shortest supply then limits the growth of the next crop.</span></button>
+        <button type="button" class="tab" aria-pressed="false"><span class="tab__bar"><i></i></span><span class="tab__n">03</span><span class="tab__t">Then the bag</span><span class="tab__d">We put nutrients back with products made for that crop and for the soil it grows in.</span></button>
+      </div>
     </div>
 
     <ul class="doors" aria-label="Choose where to start">
@@ -105,7 +144,7 @@
 
   <!-- Crop plans: a short path to crops.html. The full finder, dial and 28 plans are on crops.html. -->
   <section class="crops" id="crops" aria-labelledby="cropsTitle">
-    <figure class="crops__photo" aria-hidden="true"><img src="img/photos/field-band.webp" alt="" loading="lazy" width="2400" height="1800" data-parallax></figure>
+    <!-- 3 Dec 2026 (Tahir): no photograph behind the wheel. The band is a plain dark surface (landing-story.css, section 6). -->
     <div class="crops__grid">
       <div class="crops__copy">
         <span class="eyebrow eyebrow--light">28 crop plans · per acre · stage by stage · free</span>
@@ -118,7 +157,6 @@
         <figcaption>Choose a month to see its crop plans.</figcaption>
       </figure>
     </div>
-    <p class="crops__credit" id="fieldCredit">A field in flower, Bhakkar, Pakistan. Photograph by Abdul Hameed, from Unsplash.</p>
   </section>
 
   <!-- 2. The national picture -->
@@ -220,36 +258,92 @@
         <button class="pb__tab" role="tab" aria-selected="false" aria-controls="pb-3" id="pbt-3" tabindex="-1" data-cursor="Show"><span class="fig">3</span> Potash</button>
       </div>
 
-      <!-- 1 soil cross-section. The overlay changes with the chosen problem. -->
-      <svg class="pb__soil" viewBox="0 0 720 420" role="img" aria-labelledby="pbSoilTitle" data-problem="1">
-        <title id="pbSoilTitle">A soil cross-section that shows the chosen nutrient problem</title>
-        <rect class="sky" x="0" y="0" width="720" height="170"/>
-        <rect class="ground" x="0" y="170" width="720" height="250"/>
-        <rect class="topsoil" x="0" y="170" width="720" height="22"/>
-        <g class="limes"><circle cx="60" cy="250" r="5"/><circle cx="150" cy="330" r="4"/><circle cx="240" cy="270" r="6"/><circle cx="330" cy="380" r="4"/><circle cx="420" cy="300" r="5"/><circle cx="510" cy="360" r="5"/><circle cx="600" cy="250" r="6"/><circle cx="680" cy="330" r="4"/><circle cx="110" cy="390" r="4"/><circle cx="560" cy="300" r="4"/></g>
-        <g class="plant"><path class="rootp" d="M360 172c-30 60-70 100-90 160M360 172c0 80 6 120 14 190M360 172c36 60 70 90 96 150"/><path class="leafp" d="M360 172c-10-46-34-74-44-112M360 172c0-56 4-96 6-140M360 172c14-46 34-74 48-104"/></g>
-        <text class="ph" x="700" y="408" text-anchor="end">Calcareous soil · pH above 8</text>
+      <!-- 2 Dec 2026: 2 soil drawings side by side. Left: what happens in the soil. Right: the product made for that nutrient.
+           The second drawing shows only what the product is made of (its declared form). js/landing-story.js adds the soil grains. -->
+      <div class="cmp" id="pbCmp" data-problem="1">
+        <figure class="cmp__side">
+          <p class="cmp__k">What happens in the soil</p>
+          <svg class="cmp__svg" viewBox="0 0 360 340" aria-hidden="true">
+            <rect class="c-sky" x="0" y="0" width="360" height="110"/>
+            <rect class="c-ground" x="0" y="110" width="360" height="230"/>
+            <path class="c-top" d="M0 110h360v16c-60 5-120-4-180 0s-120 5-180 0z"/>
+            <path class="c-strata" d="M0 210c60-6 120 6 180 0s120-6 180 2"/>
+            <path class="c-strata" d="M0 285c70 6 130-6 190 0s110 6 170-2"/>
+            <g data-grains="11"></g>
+            <g class="c-plant"><path class="c-root" d="M180 112c-16 40-40 66-52 104M180 112c0 52 4 84 8 128M180 112c18 40 40 60 56 100"/><path class="c-leaf" d="M180 112c-6-30-20-48-26-72M180 112c0-36 2-60 4-88M180 112c8-30 20-48 28-66"/></g>
 
-        <g class="ov ov-1">
-          <g class="gran"><circle cx="150" cy="166" r="9"/><circle cx="250" cy="166" r="9"/><circle cx="470" cy="166" r="9"/><circle cx="580" cy="166" r="9"/></g>
-          <g class="up"><path d="M150 150v-70M250 150v-90M470 150v-80M580 150v-60"/><path class="head" d="M144 88l6-10 6 10M244 68l6-10 6 10M464 78l6-10 6 10M574 98l6-10 6 10"/></g>
-          <g class="down"><path d="M200 200v130M520 200v150"/><path class="head" d="M194 322l6 10 6-10M514 342l6 10 6-10"/></g>
-          <text x="150" y="60" text-anchor="middle">Ammonia lost to the air</text>
-          <text x="200" y="356" text-anchor="middle">Nitrate carried below the roots</text>
-          <text x="520" y="376" text-anchor="middle">Nitrate carried below the roots</text>
-        </g>
-        <g class="ov ov-2">
-          <g class="pgran"><circle cx="230" cy="250" r="12"/><circle cx="500" cy="270" r="12"/></g>
-          <g class="bind"><path d="M242 250l40 8M218 250l-46 2M512 270l40-16M488 270l-56 28"/><circle cx="286" cy="259" r="7"/><circle cx="168" cy="252" r="7"/><circle cx="556" cy="252" r="7"/><circle cx="428" cy="300" r="7"/></g>
-          <text x="230" y="222" text-anchor="middle">Phosphate granule</text>
-          <text x="560" y="232" text-anchor="middle">Calcium binds the phosphate</text>
-        </g>
-        <g class="ov ov-3">
-          <g class="kdots"><circle cx="300" cy="260" r="6"/><circle cx="330" cy="300" r="6"/><circle cx="410" cy="280" r="6"/><circle cx="390" cy="330" r="6"/><circle cx="290" cy="330" r="6"/><circle cx="440" cy="240" r="6"/></g>
-          <g class="pull"><path d="M300 260l34-40M410 280l-30-52M330 300l12-60M390 330l-18-90"/></g>
-          <text x="360" y="396" text-anchor="middle">Potassium taken from what the soil already holds</text>
-        </g>
-      </svg>
+            <g class="ov ov-1">
+              <g class="c-urea"><circle cx="60" cy="104" r="6"/><circle cx="112" cy="104" r="6"/><circle cx="248" cy="104" r="6"/><circle cx="300" cy="104" r="6"/></g>
+              <g class="c-loss"><path d="M60 92V44M112 92V54M248 92V54M300 92V44"/><path class="head" d="M55 51l5-8 5 8M107 61l5-8 5 8M243 61l5-8 5 8M295 51l5-8 5 8"/></g>
+              <g class="c-loss"><path d="M84 134v156M276 134v156"/><path class="head" d="M79 283l5 8 5-8M271 283l5 8 5-8"/></g>
+              <text x="86" y="30" text-anchor="middle">NH₃</text><text x="274" y="30" text-anchor="middle">NH₃</text>
+              <text x="84" y="314" text-anchor="middle">NO₃⁻</text><text x="276" y="314" text-anchor="middle">NO₃⁻</text>
+            </g>
+            <g class="ov ov-2">
+              <g class="c-pgran"><circle cx="96" cy="186" r="11"/><circle cx="262" cy="178" r="11"/></g>
+              <g class="c-bind"><path d="M107 186l30 8M85 186l-34 4M96 197l6 30M273 178l30-10M251 178l-30 16M262 189l-6 32"/><circle cx="141" cy="195" r="6"/><circle cx="47" cy="191" r="6"/><circle cx="103" cy="231" r="6"/><circle cx="307" cy="167" r="6"/><circle cx="217" cy="196" r="6"/><circle cx="255" cy="225" r="6"/></g>
+              <text x="47" y="176" text-anchor="middle">Ca²⁺</text><text x="307" y="152" text-anchor="middle">Ca²⁺</text><text x="103" y="254" text-anchor="middle">Ca²⁺</text>
+            </g>
+            <g class="ov ov-3">
+              <g class="c-kdots"><circle cx="92" cy="170" r="5"/><circle cx="108" cy="232" r="5"/><circle cx="236" cy="246" r="5"/><circle cx="268" cy="176" r="5"/><circle cx="150" cy="262" r="5"/><circle cx="212" cy="150" r="5"/></g>
+              <g class="c-pull"><path d="M97 172l40 12M113 230l24-18M231 244l-40-12M263 178l-46 4M154 258l28-22M208 152l-22 4"/></g>
+              <text x="74" y="174" text-anchor="middle">K</text><text x="286" y="180" text-anchor="middle">K</text><text x="250" y="266" text-anchor="middle">K</text>
+            </g>
+          </svg>
+          <ul class="cmp__key">
+            <li class="ov-1">Ammonia (NH₃) is lost to the air.</li>
+            <li class="ov-1">Nitrate (NO₃⁻) is carried below the roots.</li>
+            <li class="ov-2">Calcium (Ca²⁺) binds most of the applied phosphate.</li>
+            <li class="ov-3">Crops take most of their potassium (K) from what the soil already holds.</li>
+          </ul>
+        </figure>
+
+        <figure class="cmp__side cmp__side--van">
+          <p class="cmp__k">Our product made for this nutrient</p>
+          <svg class="cmp__svg" viewBox="0 0 360 340" aria-hidden="true">
+            <rect class="c-sky" x="0" y="0" width="360" height="110"/>
+            <rect class="c-ground" x="0" y="110" width="360" height="230"/>
+            <path class="c-top" d="M0 110h360v16c-60 5-120-4-180 0s-120 5-180 0z"/>
+            <path class="c-strata" d="M0 210c60-6 120 6 180 0s120-6 180 2"/>
+            <path class="c-strata" d="M0 285c70 6 130-6 190 0s110 6 170-2"/>
+            <g data-grains="29"></g>
+            <g class="c-plant"><path class="c-root" d="M180 112c-16 40-40 66-52 104M180 112c0 52 4 84 8 128M180 112c18 40 40 60 56 100"/><path class="c-leaf" d="M180 112c-6-30-20-48-26-72M180 112c0-36 2-60 4-88M180 112c8-30 20-48 28-66"/></g>
+
+            <g class="ov ov-1">
+              <g class="c-vu"><circle cx="70" cy="142" r="6.5"/><circle cx="124" cy="146" r="6.5"/><circle cx="238" cy="144" r="6.5"/><circle cx="292" cy="142" r="6.5"/></g>
+              <path class="c-lens" d="M292 149l-12 62"/>
+              <circle class="c-inset" cx="272" cy="262" r="52"/>
+              <circle cx="272" cy="262" r="36" fill="#E6BE3C" stroke="#A9821C" stroke-width="1.5"/>
+              <circle cx="272" cy="262" r="27" fill="#FBF9F2" stroke="#CFC6AE" stroke-width="1"/>
+              <path class="c-lead" d="M240 246l-38-18M268 262l-66 18"/>
+              <text x="198" y="226" text-anchor="end">Sulfur</text><text x="198" y="286" text-anchor="end">Urea</text>
+            </g>
+            <g class="ov ov-2">
+              <g class="c-gp"><circle cx="118" cy="176" r="6.5"/><circle cx="244" cy="170" r="6.5"/><circle cx="76" cy="150" r="6.5"/></g>
+              <path class="c-lens" d="M246 177l14 34"/>
+              <circle class="c-inset" cx="272" cy="262" r="52"/>
+              <circle cx="272" cy="262" r="36" fill="#3A2C1E" stroke="#231A11" stroke-width="1.5"/>
+              <circle cx="272" cy="262" r="28" fill="#A7B894" stroke="#7E8F6C" stroke-width="1"/>
+              <path class="c-lead" d="M240 246l-38-18M268 262l-66 18"/>
+              <text x="198" y="226" text-anchor="end">Humic coating</text><text x="198" y="286" text-anchor="end">Acidic granule</text>
+            </g>
+            <g class="ov ov-3">
+              <!-- 3 Dec 2026 (fact check): Vital Potash is applied by fertigation, so no granules are drawn in the soil. -->
+              <circle class="c-inset" cx="272" cy="262" r="52"/>
+              <circle cx="272" cy="262" r="36" fill="#5F7F96" stroke="#3F5A6E" stroke-width="1.5"/>
+              <circle cx="272" cy="262" r="30" fill="#F1DDC9" stroke="#D2B79C" stroke-width="1"/>
+              <path class="c-lead" d="M239 248l-37-20M268 262l-66 18"/>
+              <text x="198" y="226" text-anchor="end">Boron coating</text><text x="198" y="280" text-anchor="end"><tspan x="198">Fully water-soluble</tspan><tspan x="198" dy="16">granule</tspan></text>
+            </g>
+          </svg>
+          <ul class="cmp__key">
+            <li class="ov-1">Vital Urea is urea coated with sulfur.</li>
+            <li class="ov-2">Green Phosphate is a phosphate fertiliser with acidic granules coated with humic material.</li>
+            <li class="ov-3">Vital Potash is a fully water-soluble potash fertiliser. Each granule is coated with boron in 2 forms.</li>
+          </ul>
+        </figure>
+        <p class="note cmp__note">The drawing of the granule cut in half shows what the product is made of. It does not show a measured result. The drawings are not to scale.</p>
+      </div>
 
       <div class="pb__panels">
         <article class="pb__panel is-on" role="tabpanel" id="pb-1" aria-labelledby="pbt-1">
@@ -328,9 +422,17 @@
         <p class="stamp__line fig">VAN · TESTED BEFORE IT LEAVES THE PLANT</p>
         <p class="stamp__batch"><span class="stamp__k">BATCH No.</span><span class="stamp__code" aria-label="VU25186"><i aria-hidden="true">V</i><i aria-hidden="true">U</i><i aria-hidden="true">2</i><i aria-hidden="true">5</i><i aria-hidden="true">1</i><i aria-hidden="true">8</i><i aria-hidden="true">6</i></span><span class="stamp__bars" aria-hidden="true"></span></p>
         <p class="note">The batch number above is an example of the format printed on a bag.</p>
-        <a class="btn btn--amber magnetic" href="verify.html" target="_blank" rel="noopener" data-cursor="Open"><span>Check a batch on van.com.pk</span></a>
+        <!-- 3 Dec 2026 (Tahir): the batch check runs in this page. It asks the same batch service as the Verify page and uses
+             that page's wording. The lab report it shows is the approved report held by the service. No figure is stored here. -->
+        <form class="stamp__form" id="batchForm" novalidate>
+          <label class="stamp__label" for="batchInput">Batch number, printed on the bag</label>
+          <div class="stamp__row"><input class="stamp__input" id="batchInput" placeholder="e.g. VU25186" autocomplete="off" inputmode="text" spellcheck="false"><button class="btn stamp__go" type="submit" disabled><span>Get the lab report</span></button></div>
+        </form>
+        <div class="stamp__result" id="batchResult" aria-live="polite"></div>
+        <!-- 3 Dec 2026 (Tahir, one action per card): the "Check a batch on van.com.pk" button is removed. The box above is the card's 1 action. -->
         <p class="stamp__line fig">PNAC ACCREDITED · LAB 336 · ISO/IEC 17025:2017</p>
-        <p class="note">Type the batch number on the verify page to get the lab report. You do not need to sign in or give a phone number. You need only the bag.</p>
+        <!-- First sentence ruled by Tahir on 3 Dec 2026 (the editor's wording, after the Level 1 review). -->
+        <p class="note">Type the batch number from your bag in the box above to get the lab report. You do not need to sign in or give a phone number. You need only the bag.</p>
       </div>
     </div>
     <span class="rule rule--light" data-reveal></span>
@@ -371,10 +473,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/site.js?v=c735a2d2"></script>
-<script src="js/landing-scene.js?v=c017991d"></script>
-<script src="js/landing.js?v=8635565c"></script>
+<script src="js/landing.js?v=e5d50485"></script>
+<script src="js/landing-story.js?v=b4592aaf"></script>
 <script src="data/crop-calendar.js?v=dff70b55"></script>
 <script src="js/crops.js?v=a06dfb8e"></script>
 </body>
