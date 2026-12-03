@@ -299,3 +299,76 @@ section[id] { scroll-margin-top: 110px; }
   .tl__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 4vw, 64px); }
   .tl__item { max-width: none; }
 }
+
+/* ---- 3 Dec 2026 (Tahir): Research page rework: proof figures, where we test, what we measure, crop research, research today, partners and patent ---- */
+#evidence .soilx { margin-top: 0; padding-top: 0; border-top: 0; }
+.rx-proof { list-style: none; margin: clamp(22px, 4vh, 40px) 0 0; padding: clamp(18px, 3vh, 28px) 0 0; border-top: 1px solid var(--hair-light); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 32px); max-width: 620px; }
+.rx-proof b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 46px); line-height: 1; color: var(--amber-lit); }
+.rx-proof span { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.4; color: var(--on-deep-soft); }
+.rx-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(18px, 3vh, 28px); max-width: 640px; }
+.rx-jump a { padding: 8px 14px; border: 1px solid var(--hair-light); border-radius: 999px; font-size: 13.5px; text-decoration: none; color: var(--on-deep); }
+.rx-jump a:hover { border-color: var(--amber-lit); }
+.rx-fold { border: 1px solid var(--hair); border-radius: 20px; background: rgba(247, 244, 238, 0.66); }
+.rx-fold > summary { cursor: pointer; list-style: none; padding: 20px 26px; font-family: var(--serif); font-size: clamp(20px, 1.7vw, 26px); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.rx-fold > summary::-webkit-details-marker { display: none; }
+.rx-fold > summary::after { content: "+"; font-size: 24px; flex: none; }
+.rx-fold[open] > summary::after { content: "−"; }
+.rx-fold__in { padding: 0 26px 24px; display: grid; gap: 12px; }
+.rc-p { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.6; color: var(--ink-soft); max-width: 58ch; }
+.rc-todo { font-style: italic; color: var(--amber-deep); font-size: 14.5px; }
+/* where we test */
+.rc-where { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: center; margin-top: clamp(20px, 4vh, 40px); }
+.rc-map { width: 100%; max-width: 520px; height: auto; background: var(--clay); border-radius: 24px; }
+.rc-map__t { font-family: var(--sans, "Public Sans", sans-serif); font-size: 13px; fill: #171A16; }
+.rc-map__t--b { font-weight: 700; }
+.rc-map__ax { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; fill: #171A16; opacity: .55; }
+.rc-map__prov { font-size: 12px; letter-spacing: .22em; fill: #171A16; opacity: .32; font-weight: 600; }
+.rc-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+.rc-key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.rc-why { list-style: none; margin: clamp(18px, 3vh, 28px) 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; border-top: 1px solid var(--hair); }
+.rc-why li { padding: 14px 0; border-bottom: 1px solid var(--hair); font-family: var(--serif); font-size: clamp(19px, 1.5vw, 23px); display: flex; gap: 12px; align-items: baseline; }
+.rc-why .n { font-family: var(--mono); font-size: 12px; color: var(--amber-deep); }
+.rc-text { display: grid; gap: 14px; }
+/* what we measure */
+.rc-meas { list-style: none; margin: clamp(24px, 4vh, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 48px); border-top: 1px solid var(--hair); }
+.rc-meas li { padding: clamp(14px, 2.2vh, 22px) 0; border-bottom: 1px solid var(--hair); display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 8px; }
+.rc-meas .n { grid-row: span 2; font-family: var(--mono); font-size: 12px; color: var(--amber-deep); padding-top: 6px; }
+.rc-meas h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.2; }
+.rc-meas p { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+/* crop-specific research */
+.rc-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(20px, 4vh, 40px); }
+.rc-crop { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); align-items: center; margin-top: clamp(18px, 3vh, 30px); padding: clamp(24px, 3.4vw, 48px); border: 1px solid var(--hair); border-radius: 24px; background: rgba(255, 255, 255, 0.5); min-height: 260px; }
+.rc-crop[hidden] { display: none; }
+.rc-crop p.rc-crop__big { font-family: var(--serif); font-size: clamp(44px, 5.6vw, 88px); line-height: 1; color: var(--ink); }
+.rc-crop p.rc-crop__unit { margin-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber-deep); }
+.rc-crop p.rc-crop__aim { font-family: var(--serif); font-size: clamp(30px, 3.2vw, 50px); line-height: 1.05; }
+.rc-crop h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber-deep); font-weight: 600; margin-bottom: 10px; }
+.rc-crop p { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.6; color: var(--ink-soft); }
+.rc-status { display: inline-block; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: var(--deep); color: var(--canvas); font-size: 12.5px; }
+/* researching now */
+.rc-now { list-style: none; margin: clamp(24px, 4vh, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 80px); border-top: 1px solid var(--hair); }
+.rc-now li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; padding: clamp(16px, 2.4vh, 24px) 0; border-bottom: 1px solid var(--hair); }
+.rc-now .n { grid-row: span 2; font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--amber-deep); }
+.rc-now h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 1.6vw, 25px); line-height: 1.15; }
+.rc-now p { font-size: clamp(15px, 1.05vw, 16.5px); line-height: 1.55; color: var(--ink-soft); }
+/* partners and patent */
+.rc-part { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 80px); align-items: start; margin-top: clamp(24px, 4vh, 44px); }
+.rc-unis { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.rc-unis li { padding: clamp(14px, 2.2vh, 22px) 0; border-bottom: 1px solid var(--hair); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px 24px; align-items: baseline; }
+.rc-unis h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.2; }
+.rc-unis p { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.rc-sub { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-deep); font-weight: 600; margin: 0 0 12px; }
+.rc-cert { border-radius: 24px; padding: clamp(24px, 3vw, 40px); background: var(--deep); color: var(--on-deep); }
+.rc-cert .k { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-lit); }
+.rc-cert .no { font-family: var(--serif); font-size: clamp(52px, 5.6vw, 92px); line-height: 1; margin: 14px 0 16px; }
+.rc-cert p { color: var(--on-deep-soft); font-size: 16px; line-height: 1.6; }
+.rc-long { margin-top: clamp(24px, 4vh, 40px); display: grid; gap: 12px; }
+.rc-pub { margin-top: clamp(24px, 4vh, 40px); padding: 22px 24px; border: 1px solid var(--hair); border-radius: 20px; background: rgba(255, 255, 255, 0.5); display: grid; gap: 6px; }
+.rc-pub__t { font-family: var(--serif); font-size: 18px; line-height: 1.3; margin-top: 8px; }
+.rc-pub__c { font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+.rc-pub .link-arrow { margin-top: 12px; justify-self: start; }
+.rx-mile { margin-top: clamp(20px, 3vh, 32px); }
+@media (max-width: 900px) {
+  .rc-where, .rc-crop, .rc-part, .rc-now, .rc-unis li { grid-template-columns: 1fr; }
+  .rc-meas { grid-template-columns: 1fr; } .rx-proof { grid-template-columns: 1fr 1fr; } .rc-why { grid-template-columns: 1fr; }
+}

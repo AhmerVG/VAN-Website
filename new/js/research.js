@@ -1240,3 +1240,11 @@
     })();
   }
 })();
+
+/* 3 Dec 2026 (Tahir): crop picker of the crop-specific research section */
+(function () {
+  var pick = document.getElementById('cropPick'), panels = document.querySelectorAll('#cropPanels .rc-crop'); if (!pick) return;
+  pick.addEventListener('click', function (e) { var b = e.target.closest('button[data-crop]'); if (!b) return;
+    pick.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-crop') !== b.getAttribute('data-crop'); }); });
+})();
