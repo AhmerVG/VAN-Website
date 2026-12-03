@@ -153,8 +153,7 @@
 
 /* Footer details for this page */
 .footer .btn { min-height: 54px; }
-.footer__grid a { display: inline-block; padding: 9px 0; }
-.footer__grid p { margin-bottom: 0; }
+/* 3 Dec 2026: the footer link spacing is now set once, in site.css, for every page. */
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {

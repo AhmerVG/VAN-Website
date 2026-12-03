@@ -258,3 +258,31 @@ section, .footer { position: relative; z-index: 2; }
   .nav__links { gap: 16px; } .nav__links a, .nav .btn--small { white-space: nowrap; font-size: 14px; }
   .nav .btn--small { padding: 0 16px; }
 }
+
+/* ---- 3 Dec 2026 (Tahir): 1 shorter footer for every page ----
+   The build (assemble.js) writes the same 4 blocks into every footer. The 10 page links sit in 2 columns of 5.
+   On a laptop the logo stands beside the 4 blocks, so the footer is about 300 px tall (it was 521 px). */
+.footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.3fr); }
+.footer__grid p { margin-bottom: 4px; }
+.footer__grid a { display: inline; padding: 0; }
+.footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 24px; }
+@media (min-width: 1001px) {
+  .footer { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: clamp(28px, 4vw, 64px); padding-top: 44px; padding-bottom: 22px; }
+  .footer__logo { grid-column: 1; grid-row: 1; margin: 2px 0 0; align-self: start; }
+  .footer__grid { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .footer .rule { grid-column: 1 / -1; grid-row: 2; margin-top: 22px; }
+  .footer__legal { grid-column: 1 / -1; grid-row: 3; margin-top: 14px; }
+}
+@media (max-width: 1000px) {
+  /* Phones: Head office above Plant on the left, Write to us on the right, then the 10 page links in 2 columns. */
+  .footer__grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px 16px; }
+  .footer__grid > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .footer__grid > :nth-child(2) { grid-column: 1; grid-row: 2; }
+  .footer__grid > :nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+  .footer__grid > .footer__pages { grid-column: 1 / -1; grid-row: 3; }
+  .footer__grid a { display: inline-block; padding: 3px 0; }
+  .footer__grid p { margin-bottom: 0; }
+  .footer__h { margin-bottom: 8px; }
+  .footer .rule { margin-top: 20px; }
+  .footer__grid { padding-top: 18px; }
+}
