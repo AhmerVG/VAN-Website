@@ -121,3 +121,15 @@
   .ctile__tag { font-size: 10.5px; letter-spacing: 0.02em; }
 }
 .dial__tip[hidden], .finder__suggest[hidden] { display: none; }
+
+/* 3 Dec 2026 (overnight, for Tahir's review): on phones each group takes the full width and its crops sit 2 in a row.
+   Before, 2 groups of unequal length stood side by side and left empty columns (the plans section was 4.5 phone screens long). */
+@media (max-width: 640px) {
+  .crops__all { grid-template-columns: 1fr; }
+  .cgroup, .cgroup + .cgroup { padding: 18px 0 8px; }
+  .cgroup__list { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cgroup__list li { display: grid; }
+  .cgroup__list li[hidden] { display: none; }
+  .ctile { align-content: start; }
+  .cp-hero { min-height: 76vh; }
+}

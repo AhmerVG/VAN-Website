@@ -8,7 +8,9 @@
 (function () {
   'use strict';
   var art = document.querySelector('article[data-fold]'); if (!art) return;
-  var mq = window.matchMedia ? window.matchMedia('(max-width: 700px)') : { matches: false };
+  // 3 Dec 2026 (overnight, for Tahir's review): a page marked data-fold-wide folds on every screen width, laptops included.
+  var wide = art.hasAttribute('data-fold-wide');
+  var mq = wide ? { matches: true } : (window.matchMedia ? window.matchMedia('(max-width: 700px)') : { matches: false });
   var folds = [];
   // Sections that stay open on phones (Tahir's ruling per page), as ids in data-fold-keep, for example data-fold-keep="k-1 programme".
   var keepOpen = (art.getAttribute('data-fold-keep') || '').split(/\s+/).filter(Boolean);
@@ -23,6 +25,12 @@
   // Runs after the page's own scripts have finished building at DOMContentLoaded: on phones, the crop pages' own script
   // (crop-tools/balance.js, initFolds) moves some sections into closed boxes (<details>); those are already folded and are skipped.
   function init() {
+  // On a data-fold-wide page, a section without an id that comes after the last section kept open gets an id, so it folds too.
+  if (wide) {
+    var kids = Array.prototype.slice.call(art.children), last = -1, auto = 0;
+    kids.forEach(function (s, i) { if (keepOpen.indexOf(s.id) >= 0) last = i; });
+    kids.forEach(function (s, i) { if (i > last && s.tagName === 'SECTION' && !s.id && !/k-sec--end/.test(s.className)) s.id = 'kf-auto-' + (++auto); });
+  }
   Array.prototype.forEach.call(art.children, function (sec) {
     if (sec.tagName !== 'SECTION' || !sec.id || keepOpen.indexOf(sec.id) >= 0) return;
     // The heading: the first h2 or h3, or, in a section with none, its first label (k-upper or k-eyebrow).

@@ -248,3 +248,5 @@ label.cp-st0 .cp-r, label.cp-st1 .cp-r, label.cp-st2 .cp-r, label.cp-st3 .cp-r, 
 .cp-page .cp-cell a.k-sb, .cp-page .k-table a { padding: 12px 0 !important; margin: -12px 0 !important; }
 .cp-page a.k-pull { display: inline-block; padding: 12px 0; margin: -12px 0; }
 .cp-page .sw-chip, .cp-page .sw-input { min-height: 44px !important; }
+/* 3 Dec 2026 (overnight, for Tahir's review): on a wide laptop the plan table (1,120 px) fits without sideways scrolling. */
+@media (min-width: 1300px) { .cp-page .k-layout--wide { max-width: 1300px; } }

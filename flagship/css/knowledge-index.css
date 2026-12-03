@@ -1,0 +1,43 @@
+/* ---- 3 Dec 2026 (overnight, for Tahir's review): the Knowledge index as a library, not a list ----
+   Scope: body.kn-index only (knowledge/index.html). The page's words and links are unchanged.
+   Added to the page by Re-skin tools\knindex.js (run it after kbuild.py). */
+@media (min-width: 901px) {
+  .kn-index .k-layout--wide { max-width: 1260px; }
+  .kn-index .k-article { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-top: 28px; }
+  .kn-index .k-article > .k-sec { grid-column: 1 / -1; border-top: 0; padding: 0; }
+
+  /* the 6 articles: 1 lead article, then 5 in a grid */
+  .kn-index .k-article > .k-sec:first-child > .k-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .kn-index .k-article > .k-sec:first-child a.k-card { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-start; }
+  .kn-index .k-article > .k-sec:first-child a.k-card:nth-child(-n+3) { grid-column: span 3; }
+  .kn-index .k-article > .k-sec:first-child a.k-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) auto; align-items: end; gap: 32px; padding: clamp(28px, 3vw, 44px); background: var(--deep); border-color: var(--deep); }
+  .kn-index .k-article > .k-sec:first-child a.k-card:first-child h3 { color: var(--on-deep); font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; max-width: 30ch; }
+  .kn-index .k-article > .k-sec:first-child a.k-card:first-child .k-eyebrow { color: var(--amber-lit); }
+  .kn-index .k-article > .k-sec:first-child a.k-card:first-child p { color: var(--on-deep-soft); max-width: 70ch; }
+  .kn-index .k-article > .k-sec:first-child a.k-card:first-child .btn { background: var(--amber-lit); color: var(--deep); border-color: var(--amber-lit); align-self: end; }
+  .kn-index .k-article > .k-sec:first-child a.k-card h3 { font-size: clamp(20px, 1.6vw, 25px); line-height: 1.18; }
+  .kn-index .k-article > .k-sec:first-child a.k-card > div { display: grid; gap: 10px; align-content: start; }
+  .kn-index .k-article > .k-sec:first-child a.k-card > div > * { margin-top: 0; }
+  .kn-index .k-article > .k-sec:first-child a.k-card .btn { margin-top: auto; }
+
+  /* data, Soil Atlas and circular economy: 3 cards in 1 row */
+  .kn-index .k-article > #k-1, .kn-index .k-article > #k-2, .kn-index .k-article > #k-3 { grid-column: span 1; background: var(--clay); border-radius: 18px; padding: clamp(20px, 2vw, 28px); display: flex; flex-direction: column; margin-top: 12px; }
+  .kn-index #k-1 .k-h2, .kn-index #k-2 .k-h2, .kn-index #k-3 .k-h2 { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.14; max-width: none; }
+  .kn-index #k-1 .k-lead, .kn-index #k-2 .k-lead, .kn-index #k-3 .k-lead { font-size: 15.5px; line-height: 1.55; }
+  .kn-index #k-1 .k-sec__head, .kn-index #k-2 .k-sec__head, .kn-index #k-3 .k-sec__head { margin-bottom: 16px; }
+  .kn-index #k-1 > .btn, .kn-index #k-3 > .btn { margin-top: auto; align-self: flex-start; }
+  .kn-index #k-2 .k-src { font-size: 12.5px; margin-top: 0; }
+  .kn-index #k-2 .k-row { margin-top: auto; padding-top: 14px; display: grid; gap: 8px; justify-items: start; }
+  .kn-index #k-2 .k-row .btn--ghost { white-space: normal; height: auto; min-height: 0; padding: 8px 14px; border-radius: 14px; line-height: 1.35; text-align: left; font-size: 12.5px; }
+
+  /* the product decks */
+  .kn-index .k-article > #k-4 { margin-top: 28px; padding-top: 36px; border-top: 1px solid var(--hair); }
+  .kn-index #k-4 .k-sec__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 22px; }
+  .kn-index #k-4 .k-sec__head .k-eyebrow { grid-column: 1 / -1; }
+  .kn-index #k-4 .k-sec__head > * { margin-top: 0; }
+  .kn-index #k-4 .k-h2 { font-size: clamp(26px, 2.4vw, 36px); }
+  .kn-index #k-4 .k-grid--tiles { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .kn-index .k-article > .k-sec--end:last-child { margin-top: 20px; }
+}
+/* the section bar is not needed when the whole page fits in 3 screens */
+@media (min-width: 901px) { .kn-index .k-secbar { display: none; } }

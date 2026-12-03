@@ -370,3 +370,10 @@ button.vt:hover { border-color: var(--ink); }
 .sa-sec.sf-folded { padding-bottom: 8px; }
 #sulfur { scroll-margin-top: 150px; }
 @media print { .sf-toggle { display: none !important; } .sf-hide { display: revert !important; } }
+/* 3 Dec 2026 (overnight, for Tahir's review): the 6 lower sections fold on laptops too; a folded section is a compact row. */
+@media (min-width: 701px) {
+  .sa-page .sf-folded { padding-top: 28px; padding-bottom: 28px; }
+  .sa-page .sf-folded .k-sec__head { margin-bottom: 0; }
+  .sa-page .sf-folded .k-h2 { font-size: clamp(22px, 2vw, 30px); max-width: 44ch; }
+  .sa-page .sf-folded .k-lead { font-size: 15.5px; line-height: 1.5; max-width: 86ch; }
+}

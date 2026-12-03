@@ -10,3 +10,11 @@
 .kf-folded { padding-bottom: 8px; }
 article[data-fold] > section[id] { scroll-margin-top: 150px; }
 @media print { .kf-toggle { display: none !important; } }
+/* 3 Dec 2026 (overnight, for Tahir's review): pages marked data-fold-wide fold on laptops too. A folded section is a compact row. */
+@media (min-width: 701px) {
+  article[data-fold-wide] > section.kf-folded { padding-top: 28px; padding-bottom: 28px; }
+  article[data-fold-wide] > section.kf-folded .k-sec__head { margin-bottom: 0; }
+  article[data-fold-wide] > section.kf-folded .k-h2 { font-size: clamp(22px, 2vw, 30px); max-width: 40ch; }
+  article[data-fold-wide] > section.kf-folded .k-lead { font-size: 15.5px; line-height: 1.5; max-width: 86ch; }
+  article[data-fold-wide] > section.kf-folded .kf-toggle { margin-top: 12px; min-height: 40px; }
+}

@@ -6,7 +6,10 @@
 (function () {
   'use strict';
   var IDS = ['soil-districts', 'soil-relations', 'soil-outlook', 'soil-analytes', 'soil-built', 'soil-method'];
-  var mq = window.matchMedia ? window.matchMedia('(max-width: 700px)') : { matches: false };
+  // 3 Dec 2026 (overnight, for Tahir's review): the 6 sections now fold on laptops too (the page was 17 laptop screens long).
+  // To go back to "phones only", set WIDE to false.
+  var WIDE = true;
+  var mq = WIDE ? { matches: true } : (window.matchMedia ? window.matchMedia('(max-width: 700px)') : { matches: false });
   var folds = [];
 
   IDS.forEach(function (id) {
@@ -64,4 +67,7 @@
 
   folds.forEach(function (f) { set(f, false); });
   openHash(location.hash);
+  // A link that the page script scrolls to by itself opens its section first: ?rel= (the relations chart), ?district= (the district table).
+  if (/[?&]rel=/.test(location.search)) openHash('#soil-relations');
+  else if (/[?&]district=/.test(location.search) && !/[?&]from=/.test(location.search)) openHash('#soil-districts');
 })();
