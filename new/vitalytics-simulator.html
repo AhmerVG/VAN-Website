@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Farm discipline simulator · Vitalytics · Vital Agri Nutrients</title>
-<meta name="description" content="You score 10 practices of your season as Bad, OK or Best. The simulator then estimates the yield that those practices would give. It is a pilot for wheat and potato.">
+<meta name="description" content="Choose 1 of 7 crops and enter the practices you used this season. The simulator estimates the yield that those practices could give. It shows which practices cost the most yield.">
 <link rel="canonical" href="https://www.van.com.pk/vitalytics-simulator.html">
 <script>(function(){var q=location.search,c=null;try{c=localStorage.getItem('van-motion')}catch(e){}
 if(/[?&]motion=1/.test(q))c='full';if(/[?&]motion=0/.test(q))c='calm';
@@ -15,10 +15,11 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Public+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=1d70029f">
 <link rel="stylesheet" href="css/tools.css?v=a5401621">
+<link rel="stylesheet" href="css/sim.css?v=36cf202f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vital Agri Nutrients">
 <meta property="og:title" content="Farm discipline simulator · Vitalytics · Vital Agri Nutrients">
-<meta property="og:description" content="You score 10 practices of your season as Bad, OK or Best. The simulator then estimates the yield that those practices would give. It is a pilot for wheat and potato.">
+<meta property="og:description" content="Choose 1 of 7 crops and enter the practices you used this season. The simulator estimates the yield that those practices could give. It shows which practices cost the most yield.">
 <meta property="og:url" content="https://www.van.com.pk/vitalytics-simulator.html">
 <meta property="og:image" content="https://www.van.com.pk/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,48 +39,20 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 
 <main id="main">
 
-  <!-- Tool 3: Farm discipline simulator -->
-  <section class="band t-first band--deep t-sim" id="simulator" aria-labelledby="simTitle">
+  <!-- Tool 3: Farm discipline simulator. Built by simbuild.js (4 Dec 2026); do not edit by hand. -->
+  <section class="band t-first t-sim fs-band" id="simulator" aria-labelledby="simTitle">
     <div class="t-wrap">
       <p class="t-back"><a href="tools.html">← All Vitalytics tools</a></p>
       <div class="band__head">
         <div>
-          <span class="eyebrow eyebrow--light" data-reveal>Vitalytics · Tool 3 · Pilot for wheat and potato</span>
+          <span class="eyebrow" data-reveal>Vitalytics · Tool 3</span>
           <h1 class="h-lg" id="simTitle" data-reveal>Farm discipline simulator</h1>
         </div>
-        <p class="lead" data-reveal>You score 10 practices of your season as Bad, OK or Best. The simulator then estimates the yield that your scores would give. It also shows which practices could add the most yield.</p>
+        <p class="lead" data-reveal>Enter what you did this season, practice by practice. The simulator estimates the yield that those practices could give. It also shows which practices cost the most yield. It covers wheat, potato, basmati rice, cotton, spring maize, sugarcane and canola.</p>
       </div>
-      <span class="rule rule--light" data-reveal></span>
-
-      <div class="sim" id="simApp">
-        <div class="sim__board">
-          <div class="sim__crop" role="radiogroup" aria-label="Crop" id="simCrops"></div>
-          <div class="sim__gauge">
-            <svg id="simGauge" viewBox="0 0 320 180" role="img" aria-labelledby="simGaugeTitle"><title id="simGaugeTitle">Estimated yield gauge</title></svg>
-            <p class="sim__label">Estimated yield from your scores (model estimate)</p>
-            <p class="sim__value"><span class="fig" id="simYield">0</span> <span class="sim__unit">maunds per acre</span></p>
-            <p class="sim__gap" id="simGap" aria-live="polite"></p>
-          </div>
-          <div class="sim__target">
-            <label for="simTarget">Your yield target, maunds per acre</label>
-            <div class="dual dual--dark">
-              <input type="range" id="simTargetRange" min="0" max="78" step="1" value="60" aria-label="Yield target, slider">
-              <input type="number" id="simTarget" class="tinput fig" inputmode="numeric" min="0" max="78" step="1" value="60" aria-describedby="simTargetNote">
-            </div>
-            <p class="note" id="simTargetNote"></p>
-          </div>
-          <div class="sim__loss">
-            <h3 class="sim__h">Where the most yield could be gained (model estimates, not trial results)</h3>
-            <ol class="sim__bars" id="simBars" aria-live="polite"></ol>
-          </div>
-        </div>
-        <div class="sim__practices">
-          <p class="t-step t-step--light">Score each practice of your season. Every practice starts at OK.</p>
-          <div id="simLevers"></div>
-        </div>
-      </div>
-      <p class="note sim__pilot">This is a pilot model built from our own agronomy work. It has not yet been checked against a full season’s field results. Use the estimated yield as a rough guide to which practices matter most. It is not a forecast for your field.</p>
-      <p class="sim__more"><a class="link-arrow" href="simulator.html" data-cursor="Open">Open the page “Farm discipline simulator: the next version”</a></p>
+      <span class="rule" data-reveal></span>
+      <div class="fs" id="fsApp"></div>
+      <noscript><p class="note">The simulator needs JavaScript. Turn on JavaScript in your browser to use it.</p></noscript>
     </div>
   </section>
 
@@ -91,15 +64,19 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
           <span class="eyebrow" data-reveal>Read this before you act</span>
           <h2 class="h-lg" id="methodTitle" data-reveal>About the figures on this page</h2>
         </div>
-        <div class="lead" data-reveal><p>The simulator on this page uses the data and rules of the page “Farm discipline simulator: the next version”, with 1 difference.</p><p>The simulator on this page lists every estimated yield gain above 0.2 maunds per acre. The simulator on that page lists the 3 largest estimated yield gains.</p></div>
+        <div class="lead" data-reveal><p>Every figure on this page is an indicative estimate. It is not a forecast for your field.</p></div>
       </div>
       <span class="rule" data-reveal></span>
       <dl class="method">
-        <div data-reveal><dt>Estimated yield</dt><dd>The estimated yield in the simulator is a model estimate. The model is a pilot.</dd></div>
+        <div data-reveal><dt>Ceiling</dt><dd>The ceiling is the yield that a good progressive farmer can get when every practice is at its best. The simulator uses these ceilings, in maunds per acre: wheat 60, potato 300, basmati rice 65 (paddy), cotton 40 (phutti), spring maize 100, sugarcane 1,200 (spring cane) and canola 25.</dd></div>
+        <div data-reveal><dt>Losses</dt><dd>Most losses come from published research, mostly from Pakistan. Some come from a VAN ruling. Where the research gives a range, the simulator shows a range. Where an answer costs yield on some fields and not on others, the range starts at 0. For some practices, the simulator gives advice only. The table marks these practices “Advice only”.</dd></div>
+        <div data-reveal><dt>Water</dt><dd>For wheat, cotton, spring maize and sugarcane, the simulator works out the water in the soil day by day. It uses the method of the Food and Agriculture Organization of the United Nations (FAO). It uses the weather normals of the weather station nearest to your district. Weather normals are the average weather of 1991 to 2020. The simulator takes it that the soil was wet at sowing from a pre-sowing irrigation (rauni). It takes it that each irrigation adds up to about 75 mm of water to the soil.</dd></div>
+        <div data-reveal><dt>Threshold</dt><dd>A threshold is the number of pests at which control pays for its cost.</dd></div>
+        <div data-reveal><dt>How losses combine</dt><dd>The losses are applied 1 after another. Each loss is applied to the yield left after the losses before it. For this reason, the losses do not simply add up.</dd></div>
+        <div data-reveal><dt>Checks</dt><dd>The simulator has not yet been checked against a full season of field results. For this reason, use it to see which practices matter most on your farm.</dd></div>
       </dl>
     </div>
   </section>
-
 
 </main>
 
@@ -122,8 +99,11 @@ document.documentElement.className=(c?c==='calm':os)?'calm':'full';})();</script
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/site.js?v=c735a2d2"></script>
+<script src="js/crop-tools/balance-data.js?v=5cb291ca"></script>
 <script src="data/crop-plans.js?v=0787f510"></script>
-<script src="data/simulator-text.js?v=4bbb9577"></script>
-<script src="js/tools.js?v=caed1a94"></script>
+<script src="data/sim-model.js?v=8fe2436d"></script>
+<script src="data/salt-tehsil.js?v=c7130e6c"></script>
+<script src="js/sim-engine.js?v=7fdaa19f"></script>
+<script src="js/sim-app.js?v=6bfbca57"></script>
 </body>
 </html>
