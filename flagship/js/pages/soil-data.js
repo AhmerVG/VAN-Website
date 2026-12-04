@@ -5668,7 +5668,7 @@ const ABOUT = {
     // Tahir 7 Nov 2026 (KN-11): the recovered material is called potassium. Was: title 'Potash recovered from crop residue ash', text '... first commercial batch of potash recovered ...'.
     { year: '2023', title: 'Potassium recovered from crop residue ash', text: 'We made our first commercial batch of potassium recovered from crop residue ash.' },
     { year: '2024', title: 'Laboratory accreditation', text: 'Our laboratory was accredited by the Pakistan National Accreditation Council (PNAC) to ISO/IEC 17025:2017, under accreditation number LAB 336.' },
-    { year: '2026', title: 'Patent, biological laboratory and a planned NP line', text: 'Pakistan Patent 144684 was granted for Vital Urea, our sulfur coated urea. We set up our first biological laboratory. A new granulation line for nitrogen and phosphorus (NP) fertilisers is planned for the plant site.' },
+    { year: '2026', title: 'Patent and biological laboratory', text: 'Pakistan Patent 144684 was granted for Vital Urea, our sulfur coated urea. We set up our first biological laboratory.' },
     // Tahir 7 Nov 2026 (CO-19): "make" changed to capacity wording.
     { year: 'Today', title: 'Where we are in 2026', text: 'More than 150 people work at VAN. Our plant can make about 50,000 tonnes of product a year. We make products under 23 registered brands of our own and for 14 other companies. We hold 34 licences from the Pakistan Standards and Quality Control Authority (PSQCA). Of these licences, 22 are on our own brands and 12 are on registered formulations that any partner company can take and sell under its own brand. We have been a full member of CropLife Pakistan since 2024.' },  // D-316: CropLife membership added
   ],
