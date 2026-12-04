@@ -787,7 +787,7 @@ const SOIL_READINGS                = [
     share: { field: 'om_lt086', words: 'of samples had less than 0.86% organic matter, which Punjab’s working thresholds rate as low' },
     crop: 'Organic matter holds nutrients against leaching, buffers pH, feeds soil organisms and improves soil structure and water retention. Where organic matter is below 1%, very little of that buffering remains.',
     groundLabel: 'Why Punjab’s soil is short of organic matter',
-    ground: 'Summers above 45 °C speed up decomposition, and crop residue is usually burned or fed to livestock rather than returned to the soil, so the soil’s carbon is used up faster than it is put back.',
+    ground: 'High summer temperatures speed up decomposition, and much crop residue is burned or fed to livestock rather than returned to the soil, so the soil’s carbon is used up faster than it is put back.',
   },
   {
     key: 'caco3', name: 'Calcium carbonate',
