@@ -156,7 +156,7 @@
     bar.style.width = (pos(Y1) - pos(TRIALS)) + '%';
     var barLabel = div('tl__bar-label');
     barLabel.style.left = pos(TRIALS) + '%';
-    barLabel.textContent = 'Trials on our research farms';
+    barLabel.textContent = 'Trials on our research farm';
     var marker = div('tl__marker');
     marker.setAttribute('aria-hidden', 'true');
 

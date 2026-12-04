@@ -615,9 +615,9 @@ const SOIL_RELATIONS                                                            
 // Mechanism sentences — VAN's own published copy (live site), the only mechanism claims the demos may make
 const SOIL_MECHANISMS = [
   { nutrient: 'Nitrogen', condition: 'pH above 8, 69.1% of samples', copy: 'Above pH 8, part of the nitrogen from urea left on the soil surface is lost to the air as ammonia before the crop can use it. Nitrogen that dissolves can be carried down by the irrigation water and lost to water.', from: 'VAN’s explanation', products: ['vital-urea'] },
-  { nutrient: 'Phosphate', condition: 'Calcareous soil: mean CaCO₃ 6.53%, rising with pH', copy: 'Punjab’s soil is calcareous. Calcareous soil is rich in calcium carbonate, also called lime. In calcareous soil, free calcium binds most of the phosphate applied as fertiliser before the roots can take it up.', from: 'VAN’s explanation', products: ['green-phosphate', 'np-range', 'v-phosphate', 'fusion-phosphate'] },
+  { nutrient: 'Phosphate', condition: 'Calcareous soil: mean CaCO₃ 6.53%, rising with pH', copy: 'Punjab’s soil is calcareous. Calcareous soil is rich in calcium carbonate, also called lime. In calcareous soil, calcium reacts with a large part of the applied phosphate. Over time, the reaction turns the phosphate into forms that dissolve very slowly. The root can then take up very little of it. These forms dissolve least at the high pH of calcareous soil.', from: 'VAN’s explanation', products: ['green-phosphate', 'np-range', 'v-phosphate', 'fusion-phosphate'] },
 // Tahir 7 Nov 2026 (CO-20): potash as K₂O, and the reason for the conclusion added.
-  { nutrient: 'Potassium', condition: '87.8% below 180 ppm; lowest on sandy loam', copy: 'In 2023, Pakistan applied 83 kg of nitrogen for every 1 kg of potash (as K₂O). Crops remove far more potassium each year than this potash supplies. They therefore take most of their potassium from the potassium already in the soil.', from: 'VAN’s explanation, from FAO national data', products: ['vital-potash', 'fusion-potash', 'sop', 'vl-potash-liquid', 'v-potash-plus'] },
+  { nutrient: 'Potassium', condition: '87.8% below 180 ppm; lowest on sandy loam', copy: 'In 2023, Pakistan applied 83 kg of nitrogen for every 1 kg of potash (as K₂O). Crops remove far more potassium each year than this potash supplies. They therefore take a large part of their potassium from the potassium already in the soil.', from: 'VAN’s explanation, from FAO national data', products: ['vital-potash', 'fusion-potash', 'sop', 'vl-potash-liquid', 'v-potash-plus'] },
   // 28 Sep 2026: copy trimmed to match the wheat page's actual wording (crops/wheat.html) — it
   // never named Zn²⁺-phosphate or calcium-carbonate adsorption, chemistry this site had no source for.
   { nutrient: 'Zinc', condition: '59.0% below 1.0 ppm; falls as pH rises', copy: 'In Punjab’s alkaline soils, zinc is held in chemical forms that roots cannot take up, even when the total zinc in the soil is adequate.', from: 'VAN’s explanation', products: ['v-transform', 'v-zinc', 'vl-micro-mix'] },
@@ -750,7 +750,7 @@ const SOIL_READINGS                = [
     share: { field: 'p_lt15', words: 'of samples had less than 15 ppm of available phosphorus, the lowest level that Punjab’s working thresholds rate as adequate' },
     crop: 'Inside the plant, phosphorus is used to move energy. The plant also needs phosphorus to grow roots. It affects how fast a seedling puts down roots, how many tillers wheat makes, and how well the crop sets and fills its grain. A phosphorus shortage harms the crop most in its first weeks. Phosphorus applied later cannot undo that harm.',
     groundLabel: 'What happens to phosphate in Punjab’s soil',
-    ground: 'Punjab’s soil is calcareous. Calcareous soil is rich in calcium carbonate, also called lime. In calcareous soil, free calcium binds most of the phosphate applied as fertiliser before the roots can take it up.',
+    ground: 'Punjab’s soil is calcareous. Calcareous soil is rich in calcium carbonate, also called lime. In calcareous soil, calcium reacts with a large part of the applied phosphate. Over time, the reaction turns the phosphate into forms that dissolve very slowly. The root can then take up very little of it. These forms dissolve least at the high pH of calcareous soil.',
   },
   {
     key: 'k', name: 'Potassium',
@@ -758,7 +758,7 @@ const SOIL_READINGS                = [
     crop: 'Potassium controls the movement of water and sugar in the plant: it moves sugar from the leaf to the grain, tuber or fruit. It affects crop quality, grain weight and tolerance of stress. When potassium is short, stems are weak, the crop lodges and grain is light.',
     groundLabel: 'Why Punjab’s soil is short of potassium',
 // Tahir 7 Nov 2026 (CO-20): potash as K₂O, as on the Soil Atlas card.
-    ground: 'In 2023, Pakistan applied 83 kg of nitrogen for every 1 kg of potash (as K₂O). Crops remove far more potassium each year than this potash supplies. They therefore take most of their potassium from the potassium already in the soil. In the survey, sandy loam had the least available potassium.',
+    ground: 'In 2023, Pakistan applied 83 kg of nitrogen for every 1 kg of potash (as K₂O). Crops remove far more potassium each year than this potash supplies. They therefore take a large part of their potassium from the potassium already in the soil. In the survey, sandy loam had the least available potassium.',
   },
   {
     key: 'zn', name: 'Zinc',
@@ -5589,9 +5589,9 @@ const HOME_SLIDES = [
 const LOSSES = [
   // L2 fact check 9 Nov 2026 (fix report N2): "part of the nitrogen", as the nitrogen panel says. Was 'nitrogen from urea left on the soil surface is lost to the air ...'.
   { n: 1, nutrient: 'Nitrogen', kicker: 'Nitrogen · problem 1 of 3', title: 'Nitrogen lost to the air and to water', text: 'In soil with a pH above 8, part of the nitrogen from urea left on the soil surface is lost to the air as ammonia before the crop can use it. Irrigation water also carries nitrate down below the roots. The nitrogen in that nitrate is lost to water.', product: 'Vital Urea', slug: 'vital-urea', analysis: 'Sulfur coated urea · N 32% min · S 13% min', colour: '#2E7D4F' },
-  { n: 2, nutrient: 'Phosphate', kicker: 'Phosphate · problem 2 of 3', title: 'Phosphate bound by calcium', text: 'In calcareous soil, free calcium binds most of the applied phosphate before the root reaches it.', product: 'Green Phosphate', slug: 'green-phosphate', analysis: 'P₂O₅ 32% · N 6%', colour: '#1B4A6B' },
+  { n: 2, nutrient: 'Phosphate', kicker: 'Phosphate · problem 2 of 3', title: 'Phosphate bound by calcium', text: 'In calcareous soil, calcium reacts with a large part of the applied phosphate. Over time, the reaction turns the phosphate into forms that dissolve very slowly. The root can then take up very little of it. These forms dissolve least at the high pH of calcareous soil.', product: 'Green Phosphate', slug: 'green-phosphate', analysis: 'P₂O₅ 32% · N 6%', colour: '#1B4A6B' },
   // Tahir 7 Nov 2026 (CO-20): potash as K₂O, nitrogen as N.
-  { n: 3, nutrient: 'Potash', kicker: 'Potash · problem 3 of 3', title: 'Too little potash applied', text: 'In 2023, Pakistan applied 83 kg of nitrogen (N) for every 1 kg of potash (K₂O). With so little potash applied, crops take most of their potassium from what the soil already holds.', product: 'Vital Potash', slug: 'vital-potash', analysis: 'N 11% · K₂O 44% · boron-coated', colour: '#B97F1C' },
+  { n: 3, nutrient: 'Potash', kicker: 'Potash · problem 3 of 3', title: 'Too little potash applied', text: 'In 2023, Pakistan applied 83 kg of nitrogen (N) for every 1 kg of potash (K₂O). With so little potash applied, crops take a large part of their potassium from what the soil already holds.', product: 'Vital Potash', slug: 'vital-potash', analysis: 'N 11% · K₂O 44% · boron-coated', colour: '#B97F1C' },
 ]
 
 const HOME_COPY = {

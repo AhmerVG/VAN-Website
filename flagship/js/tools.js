@@ -309,8 +309,8 @@
     ];
     var EXPLAIN = {
       Nitrogen: 'Above pH 8, part of the nitrogen from urea left on the soil surface is lost to the air as ammonia before the crop can use it.',
-      Phosphate: 'Punjab’s soil is calcareous. Calcareous soil is rich in calcium carbonate. In calcareous soil, free calcium binds most of the phosphate applied as fertiliser before the roots can take it up.',
-      Potassium: 'In 2023, Pakistan applied 83 kg of nitrogen (N) for every 1 kg of potash (K₂O). The ratio is our calculation from FAOSTAT figures. Crops therefore take most of their potassium from the potassium already in the soil.',
+      Phosphate: 'Punjab’s soil is calcareous. Calcareous soil is rich in calcium carbonate. In calcareous soil, calcium reacts with a large part of the applied phosphate. Over time, the reaction turns the phosphate into forms that dissolve very slowly. The root can then take up very little of it. These forms dissolve least at the high pH of calcareous soil.',
+      Potassium: 'In 2023, Pakistan applied 83 kg of nitrogen (N) for every 1 kg of potash (K₂O). The ratio is our calculation from FAOSTAT figures. Crops therefore take a large part of their potassium from the potassium already in the soil.',
       Zinc: 'In Punjab’s alkaline soils, zinc is held in chemical forms that roots cannot take up.',
       'Organic matter': 'Organic matter holds nutrients and water in the soil. Our humate products are made for soils with less than 1% organic matter.',
       Boron: 'The margin between enough boron and too much boron is small. The boron dose therefore has to be measured carefully.'
@@ -679,7 +679,7 @@
 
       /* 2. Nutrients */
       h += '<section class="lsec"><h4 class="lsec__h"><span class="fig">B</span> Nutrients applied on ' + acresText + '</h4>';
-      if (state.readings.pH > 8) h += '<p class="warn"><b>Soil pH above 8.</b> In calcareous soil with a pH above 8, free calcium binds most of the phosphate applied as fertiliser before the roots can take it up.</p>';
+      if (state.readings.pH > 8) h += '<p class="warn"><b>Soil pH above 8.</b> In calcareous soil, calcium reacts with a large part of the applied phosphate. Over time, the reaction turns the phosphate into forms that dissolve very slowly. The root can then take up very little of it. These forms dissolve least at the high pH of calcareous soil.</p>';
       h += '<dl class="nut">' + res.nutrients.map(function (n) { return '<div><dt>' + n.label + '</dt><dd class="fig">' + group(n.text) + '</dd></div>'; }).join('') + '</dl>';
       if (P.rangeSentence) h += '<p class="lnote">The bag totals come from the Nutrition creator on the crop pages. The timeline comes from our published crop plan. For ' + P.inline + ', the bag totals and the timeline do not contain exactly the same products. ' + P.rangeSentence.replace(/ below is a range/g, ' above is a range') + '</p>';
       h += '</section>';

@@ -69,7 +69,7 @@
         head: 'Phosphate bound by calcium',
         text: ['The drawing compares Green Phosphate with diammonium phosphate (DAP). The soil around a DAP granule stays alkaline.',
           'In soil above pH 8 that contains free lime, phosphate dissolving from a granule meets calcium within a few centimetres.',
-          'In calcareous soil, free calcium binds most of the phosphate applied as fertiliser before the roots can take it up.'],
+          'In calcareous soil, calcium reacts with a large part of the applied phosphate. Over time, the reaction turns the phosphate into forms that dissolve very slowly. The root can then take up very little of it. These forms dissolve least at the high pH of calcareous soil.'],
         cap: 'The drawing shows a DAP granule in the soil. Phosphate that dissolves from the granule meets calcium within a few centimetres.'
       },
       van: {
@@ -87,7 +87,7 @@
         head: 'Too little potash applied',
         text: ['Potash is the fertiliser that supplies potassium.',
           'In 2023, Pakistan applied 83 kg of nitrogen (N) for every 1 kg of potash (K₂O), according to FAOSTAT.',
-          'With so little potash applied, crops take most of their potassium from what the soil already holds.'],
+          'With so little potash applied, crops take a large part of their potassium from what the soil already holds.'],
         cap: 'The grid above the soil has 84 squares. 83 squares stand for nitrogen (N). The 1 square marked K stands for potash (K₂O). In the soil, potassium (K⁺) moves to the roots from what the soil already holds.'
       },
       van: {
