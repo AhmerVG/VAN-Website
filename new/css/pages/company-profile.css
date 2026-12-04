@@ -22,7 +22,7 @@
 .ns-u { font-size: .36em; color: var(--ink-soft); margin-left: 5px; letter-spacing: 0; font-family: var(--sans); }
 .ns-c { margin-top: 10px; font-size: 15px; line-height: 1.45; max-width: 34ch; }
 .ns-soil { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 22px 24px; }
-.ns-soil-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ns-soil-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .ns-sn { display: block; font-family: var(--serif); font-size: clamp(24px, 2.6vw, 34px); line-height: 1; color: var(--soil); }
 .ns-sl { display: block; font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); margin-top: 5px; }
 .ns-soil-say p { font-size: 15px; line-height: 1.5; margin: 0; }
@@ -98,7 +98,7 @@
   .k-card, .pf-card, .cp-doors > div, .cp-tools > a { box-shadow: none !important; }
   .ns-n { font-size: 36px; }
   .ns-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; }
-  .ns-soil-figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ns-soil-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cp-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cp-families { columns: 3; }
   .sc-svg { width: 100% !important; }
