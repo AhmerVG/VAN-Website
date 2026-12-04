@@ -10,7 +10,7 @@
   /* 1. Lenses */
   var lenses = document.querySelectorAll('.k-lens');
   if (lenses.length && window.d3 && window.mountLens) {
-    fetch(new URL('../data/lenses.json', base).href)
+    fetch(new URL('../data/lenses.json?v=2', base).href)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (D) {
         lenses.forEach(function (el) {
