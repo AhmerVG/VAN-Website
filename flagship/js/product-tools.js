@@ -49,16 +49,23 @@
 
   /* ---------- Vital Potash ---------- */
   function vitalPotash(box) {
-    var crops = D.vp || [];
+    /* Mango is left out because its plan gives a dose per tree, and date palm is shown for trees of 9 years and over
+       only, so that every crop in the list has 1 rate per acre (Tahir, 5 Dec 2026). */
+    var crops = (D.vp || []).filter(function (c) { return c.slug !== 'mango'; }).map(function (c) {
+      if (c.slug !== 'date-palm') return c;
+      var o = {}; Object.keys(c).forEach(function (k) { o[k] = c[k]; });
+      o.name = 'Date Palm, 9 years and over'; o.stages = c.stages.slice(-1); o.rates = c.rates.slice(-1);
+      return o;
+    });
     var crop = crops.some(function (c) { return c.slug === 'wheat'; }) ? 'wheat' : (crops[0] || {}).slug;
     var maunds = 40;
     /* The bags open at the selected crop's own plan rate for the season (the sum of its Vital Potash applications), and change
        when the crop changes (Tahir, 30 Nov 2026). A rate in kg of Vital Potash counts as bags of 20 kg (onion: 10 kg + 10 kg =
        1 bag). Where a rate is per plant (mango, "0.7 kg dose") or the stages are years of a tree's age (date palm), the bags
-       open at 2 as before. */
+       open at 2 as before. Date palm now has 1 stage here, so its bags open at that stage's rate. */
     function planBags(c) {
       var rates = (c && c.rates) || [], st = (c && c.stages) || [], sum = 0, ok = rates.length > 0;
-      if (st.some(function (s) { return /Year/.test(s); })) return 2;
+      if (st.length > 1 && st.some(function (s) { return /Year/.test(s); })) return 2;
       rates.forEach(function (r) {
         var m = r.match(/(\d+\/\d+|\d+(?:\.\d+)?|[½¼¾])\s*bags?\b/g);
         if (!m) {
@@ -107,7 +114,7 @@
       } else {
         h += '<p class="pt-cap pt-mt-s">There is no published figure for the K₂O taken out by ' + esc(name) + ', so only the K₂O in your bags is shown.</p>';
       }
-      h += '<p class="pt-cap pt-mt-s">Across Pakistan, far less potash is applied than nitrogen. In 2023, Pakistan applied 83 kg of nitrogen for every 1 kg of potash (K₂O) (FAOSTAT). In the fiscal year 2024-25, potash (K₂O) was 1% of the fertiliser nutrients applied in Pakistan (NFDC Fertilizer Review 2024-25). Both figures are printed on VAN’s Crop Force bag.</p>';
+      h += '<p class="pt-cap pt-mt-s">Across Pakistan, far less potash is applied than nitrogen. In 2023, Pakistan applied 83 kg of nitrogen for every 1 kg of potash (K₂O) (FAOSTAT). In the fiscal year 2024-25, potash (K₂O) was 1% of the fertiliser nutrients applied in Pakistan (NFDC Fertilizer Review 2024-25).</p>';
       q('bars').innerHTML = h;
     }
     box.querySelector('#fs-vp-crop').addEventListener('change', function (e) {

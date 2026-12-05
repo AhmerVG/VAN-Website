@@ -770,7 +770,7 @@ const SOIL_READINGS                = [
   {
     key: 'b', name: 'Boron',
     share: { field: 'b_lt05', words: 'of samples had less than 0.5 ppm of boron, which Punjab’s working thresholds rate as low' },
-    crop: 'Boron builds the cell wall together with calcium and carries sugar to the flower. It affects pollination, seed set and fruit set. When a cotton boll, a sunflower head or a rice panicle sets badly, boron shortage is often the cause.',
+    crop: 'Boron builds the cell wall together with calcium. Boron is needed for pollen to grow and for flowers to set seed and fruit. When a cotton boll, a sunflower head or a rice panicle sets badly, boron shortage can be the cause.',
     groundLabel: 'Why boron is dosed carefully',
     ground: 'The difference between enough boron and too much boron is small, which is why VAN coats boron onto its potash granules rather than relying only on a separate loose dose.',
   },
