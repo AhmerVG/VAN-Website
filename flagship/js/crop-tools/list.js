@@ -408,7 +408,7 @@
       })
       if (R.sprayBasis) h += '<p class="k-cap k-card k-card--soft">The spray rates in this plan are published <b>per 200 litres of water</b>. The list assumes 1 tank of 200 litres per acre. Larger trees need more spray to cover them, and so more product. Tell VAN your tree size and spray volume. VAN will then adjust the quantities.</p>'
       if (R.plantDoses.length > 0) {
-        h += '<div class="k-card cp-panel lt-dashed"><span class="k-eyebrow cp-navy">Per-plant doses, not counted above</span><p class="k-small k-muted">These doses are published <b>per plant</b>, not per acre, so they cannot be converted into bags until the number of trees per acre is known. Send your tree count and row spacing, and <b>Vital Green will calculate the quantities for your own orchard</b>.</p><ul class="k-plain k-grid k-grid--1">' +
+        h += '<div class="k-card cp-panel lt-dashed"><span class="k-eyebrow cp-navy">Per-plant doses, not counted above</span><p class="k-small k-muted">These doses are published <b>per plant</b>, not per acre, so they cannot be converted into bags until the number of trees per acre is known. Send your tree count and row spacing, and <b>VAN will calculate the quantities for your own orchard</b>.</p><ul class="k-plain k-grid k-grid--1">' +
           R.plantDoses.map(function (d) { return '<li class="k-step"><div class="k-stack"><span class="k-b">' + esc(d.product) + '</span><span class="k-fig">' + esc(d.rate.replace(/dose/i, '').trim().replace(/(\d)(kg|g|ml|L)\b/g, '$1 $2')) + ' per plant</span><span class="k-cap">' + esc(d.stage + ' · ' + d.method) + '</span></div></li>' }).join('') +
           '</ul></div>' // 2 Dec 2026 (Tahir): one WhatsApp button per crop page; 'Send my orchard details' removed
       }
@@ -419,7 +419,7 @@
           '<div class="lt-lines">' + c.priced.map(function (x) { return '<div class="lt-line k-small"><span>' + esc(x.product) + ' <span class="k-cap">× ' + fmtUnits(x.units) + '</span></span><span class="k-fig">' + Math.round(x.line).toLocaleString() + '</span></div>' }).join('') + '</div>' +
           '<p class="k-cap" data-price-note>This cost is for the amount used on the field. Where the plan says half a bag, 1 bag covers 2 acres.</p>'
         if (c.unpriced.length > 0) h += '<div class="lt-unpriced"><div class="k-cap k-b k-upper">Not in that total</div>' + c.unpriced.map(function (u) { return '<div class="k-cap">' + esc(u.product + '. ' + u.why) + '</div>' }).join('') + '</div>'
-        h += '<p class="k-cap">Prices as at ' + esc(D.price.source.window) + '. ' + esc(D.price.source.note) + '</p></div>'
+        h += '<p class="k-cap">Prices are valid from ' + esc(D.price.source.window) + '. ' + esc(D.price.source.note) + '</p></div>'
       }
       // 2 Dec 2026 (Tahir): one PDF button (in the hero) and one WhatsApp button per page; the row now holds only the cost button.
       if (!showCost) h += '<div class="k-row"><button class="btn btn--small btn--ghost cp-btnlg" data-act="cost" data-focus="cost">What will this cost me? →</button></div>'

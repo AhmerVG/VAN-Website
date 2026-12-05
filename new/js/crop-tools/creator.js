@@ -451,7 +451,7 @@
           unpriced.forEach(function (u) { h += '<div class="k-cap">' + esc(shownName(u.product)) + '. ' + esc(u.why) + '</div>' })
           h += '</div>'
         }
-        h += '<p class="k-cap">Prices as at ' + esc(D.priceSource.window) + '. ' + esc(D.priceSource.note) + '</p></div>'
+        h += '<p class="k-cap">Prices are valid from ' + esc(D.priceSource.window) + '. ' + esc(D.priceSource.note) + '</p></div>'
       }
       h += '</div>'
       // 2 Dec 2026 (Tahir): one WhatsApp button per crop page; this list's own button and its note are removed.

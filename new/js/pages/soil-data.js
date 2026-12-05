@@ -4235,7 +4235,7 @@ const SOIL_ADVISORIES                 = [
     // exclusion in cropSoilMap.ts, which is what stops the 0.3 kg being offered.
     parameter: 'K2O', bands: ['critical', 'weak', 'moderate'], crops: ['mango'],
     headline: 'Mango potash is worked out per tree, not per acre.',
-    body: 'A low potash reading on a mango orchard is answered with Vital Potash, which VAN publishes per tree rather than per acre. Turning that into a quantity needs your own tree count and spacing. Vital Green calculates the dose for your orchard. The foliar potash in the plan is a top-up and does not correct a soil deficiency.',
+    body: 'A low potash reading on a mango orchard is answered with Vital Potash, which VAN publishes per tree rather than per acre. Turning that into a quantity needs your own tree count and spacing. VAN calculates the dose for your orchard. The foliar potash in the plan is a top-up and does not correct a soil deficiency.',
   },
 ]
 

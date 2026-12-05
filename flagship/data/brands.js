@@ -140,7 +140,7 @@ window.VAN_BRANDS = [
     form: '',
     packs: ['25 kg'],
     methods: ['Soil application', 'Fertigation'], filters: ['fertigation'],
-    stages: ['Grand growth'],
+    stages: ['Early growth'],
     about: ['SOP is sulfate of potash.'],
     guidance: ['When SOP is applied by fertigation, follow the method and rate in the crop plan.'],
     wheat: [],
