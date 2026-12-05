@@ -11,18 +11,18 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   /* NATIONAL, from source/src/data/site.ts */
-  var BAL = { pakistan: { N: 3808775, P: 994885, K: 45735, shareN: 78.5, shareP: 20.5, shareK: 0.94 },
-              india: { N: 20456400, P: 8306600, K: 1878600, shareN: 66.8, shareP: 27.1, shareK: 6.13 } };
-  var PROD = { n: { label: 'Nutrient applied per acre of arable land, 1999-2000 → 2023-24', from: 38.6, to: 64.9, unit: 'kg/acre', pct: '+68%' },
-               w: { label: 'Wheat yield over the same period', from: 25.2, to: 33, unit: 'maunds/acre', pct: '+31%' } };
+  var BAL = { pakistan: { N: 3808775, P: 994884, K: 45734, shareN: 78.5, shareP: 20.5, shareK: 0.94 },
+              india: { N: 20456370, P: 8306650, K: 1878560, shareN: 66.8, shareP: 27.1, shareK: 6.13 } };
+  var PROD = { n: { label: 'Nutrient applied per acre of arable land, 1999-2000 → 2023-24', from: 38.6, to: 64.9, unit: 'kg per acre', pct: '+68%' },
+               w: { label: 'Wheat yield over the same period', from: 25.2, to: 33.1, unit: 'maunds per acre', pct: '+31%' } };
   /* RICE_ROWS, from source/src/components/Charts.tsx */
   var RICE = [
-    { c: 'Bangladesh', n: '37.2 kg/acre', y: '52.7 maunds/acre', per: 56.8 },
-    { c: 'Vietnam', n: '51.6 kg/acre', y: '61.8 maunds/acre', per: 47.9 },
-    { c: 'China', n: '71.9 kg/acre', y: '72.2 maunds/acre', per: 40.2 },
-    { c: 'Pakistan', n: '48.8 kg/acre', y: '41.2 maunds/acre', per: 33.7 },
-    { c: 'Thailand', n: '37.4 kg/acre', y: '30.3 maunds/acre', per: 32.3 },
-    { c: 'India', n: '54.8 kg/acre', y: '43.6 maunds/acre', per: 31.8 }];
+    { c: 'Bangladesh', n: '37.2 kg per acre', y: '52.7 maunds per acre', per: 56.8 },
+    { c: 'Vietnam', n: '51.6 kg per acre', y: '61.8 maunds per acre', per: 47.9 },
+    { c: 'China', n: '71.9 kg per acre', y: '72.2 maunds per acre', per: 40.2 },
+    { c: 'Pakistan', n: '48.8 kg per acre', y: '41.2 maunds per acre', per: 33.7 },
+    { c: 'Thailand', n: '37.4 kg per acre', y: '30.3 maunds per acre', per: 32.3 },
+    { c: 'India', n: '54.8 kg per acre', y: '43.6 maunds per acre', per: 31.8 }];
 
   /* the hover box, shared by every chart on the page */
   function tipFor(fig) {

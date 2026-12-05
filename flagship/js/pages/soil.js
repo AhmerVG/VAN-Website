@@ -384,7 +384,7 @@
       h += '<div class="k-card sa-route"><div class="sa-row"><span class="k-eyebrow">Suggested order of sections</span><button type="button" class="btn btn--small btn--ghost" data-a="lensclose">Close this guide</button></div><ol class="sa-beats">';
       active.beats.forEach(function (b, i) { h += '<li><a href="' + b.to + '"><span class="sa-beatn k-fig">' + (i + 1) + '</span><span><b>' + esc(b.title) + '</b><span class="k-cap sa-block">' + esc(b.why) + '</span></span></a></li>'; });
       h += '</ol><p class="k-small">' + esc(active.close) + '</p>';
-      if (active.key === 'condition') h += '<a class="btn btn--small" href="' + real('#/knowledge/why-pakistan-must-shift') + '">The national figures and their sources →</a>';
+      if (active.key === 'condition') h += '<a class="btn btn--small" href="' + real('#/knowledge/why-pakistan-must-shift') + '">Why Pakistan must shift from more nitrogen to balanced nutrition →</a>';
       if (active.key === 'ground') h += '<a class="btn btn--small" href="' + real('#/lab') + '">Have your own field tested →</a>';
       if (active.key === 'gap') h += '<a class="btn btn--small" href="' + real('#/partner') + '">Develop a product with VAN →</a>';
       h += '</div>';
