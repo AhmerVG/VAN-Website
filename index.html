@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="flagship/css/site.css?v=1d70029f">
 <link rel="stylesheet" href="flagship/css/landing.css?v=027b12ef">
 <link rel="stylesheet" href="flagship/css/landing-story.css?v=ee7c0bee">
+<link rel="stylesheet" href="flagship/css/landing-alive.css?v=1157d3b3">
 <noscript><style>.preloader{display:none!important}</style></noscript>
 </head>
 <body>
@@ -100,6 +101,8 @@
         <!-- Slide 3: ripe wheat. The bags stand in front of it. -->
         <g class="fg fg-2"><path d="M-400 556c300-10 640-14 1120-8s800 2 1120-6v300h-2240z" fill="url(#bGold)"/><g id="rowsY"></g><g id="bladesY"></g></g>
       </svg>
+      <!-- 6 Dec 2026 (Tahir): the living drawn field. js/landing-field.js draws it on this canvas. The drawing above stays as the fallback. -->
+      <div class="cine" aria-hidden="true"><canvas class="scene" id="scene"></canvas><div class="cine__top"></div><div class="cine__loam"></div></div>
   
       <div class="field__copy">
         <p class="eyebrow">Vital Agri Nutrients (Pvt) Ltd · Lahore · since 2010</p>
@@ -144,7 +147,7 @@
 
   <!-- Crop plans: a short path to crops.html. The full finder, dial and 28 plans are on crops.html. -->
   <section class="crops" id="crops" aria-labelledby="cropsTitle">
-    <!-- 3 Dec 2026 (Tahir): no photograph behind the wheel. The band is a plain dark surface (landing-story.css, section 6). -->
+    <!-- 6 Dec 2026 (Tahir): no photograph behind the wheel. js/landing-alive.js draws the village at night behind it. Without the script the band is the plain dark surface of 3 Dec 2026 (landing-story.css, section 6). -->
     <div class="crops__grid">
       <div class="crops__copy">
         <span class="eyebrow eyebrow--light">28 crop plans · per acre · stage by stage · free</span>
@@ -220,11 +223,8 @@
     <p class="note national__src" data-reveal>Sources: Our World in Data and FAO; FAOSTAT, including the Cropland Nutrient Balance (December 2025 release); World Bank indicator AG.CON.FERT.ZS; the Pakistan Economic Survey. FAO's figures for fertiliser nutrients applied in 2023 are 156 kg per hectare for Pakistan and 121 kg per hectare for the world. We divided these figures by 2.471 to give kg per acre.</p>
   </section>
 
-  <!-- Photo break: a free-licence field photograph, with its credit only (Tahir, 26 Nov 2026: no old photos) -->
-  <figure class="pbreak pbreak--quiet">
-    <img src="flagship/img/photos/field-golden.webp" alt="Ripe wheat under a cloudy sky" loading="lazy" width="2400" height="1200" data-parallax>
-    <figcaption class="pbreak__copy"><p class="pbreak__cap">Wheat field, Gujrat, Pakistan. Photograph by Salar Arif, from Unsplash.</p></figcaption>
-  </figure>
+  <!-- Wheat band (Tahir, 6 Dec 2026): a moving drawn wheat field, not a photograph, and no credit line. js/landing-alive.js draws it. -->
+  <div class="pbreak pbreak--quiet" aria-hidden="true"></div>
 
   <!-- 3. Nitrogen, phosphate and potash -->
   <section class="band problems" id="problems">
@@ -287,14 +287,21 @@
             <g class="ov ov-3">
               <g class="c-kdots"><circle cx="92" cy="170" r="5"/><circle cx="108" cy="232" r="5"/><circle cx="236" cy="246" r="5"/><circle cx="268" cy="176" r="5"/><circle cx="150" cy="262" r="5"/><circle cx="212" cy="150" r="5"/></g>
               <g class="c-pull"><path d="M97 172l40 12M113 230l24-18M231 244l-40-12M263 178l-46 4M154 258l28-22M208 152l-22 4"/></g>
-              <text x="74" y="174" text-anchor="middle">K</text><text x="286" y="180" text-anchor="middle">K</text><text x="250" y="266" text-anchor="middle">K</text>
+              <text x="74" y="174" text-anchor="middle">K⁺</text><text x="286" y="180" text-anchor="middle">K⁺</text><text x="250" y="266" text-anchor="middle">K⁺</text>
             </g>
           </svg>
           <ul class="cmp__key">
             <li class="ov-1">Ammonia (NH₃) is lost to the air.</li>
             <li class="ov-1">Nitrate (NO₃⁻) is carried below the roots.</li>
             <li class="ov-2">Calcium (Ca²⁺) binds a large part of the applied phosphate.</li>
-            <li class="ov-3">Crops take a large part of their potassium (K) from what the soil already holds.</li>
+            <!-- 6 Dec 2026: the drawing label is K⁺. Key wording by the independent editor, fact checked, chosen by Tahir. -->
+            <li class="ov-3">Crops take a large part of their potassium (K) from what the soil already holds. The drawing shows this potassium as K⁺.</li>
+            <!-- 6 Dec 2026: the potash case (no potash applied against potash applied). Level 1 editor, Level 2 fact check and Tahir's rulings:
+                 Audits 1 Dec 2026/Soil drawing labels 6 Dec 2026. js/landing-soil.js draws the clay, the plant, the ear and the gauge. -->
+            <li class="ov-3">Crops in Pakistan are estimated to remove far more potash (K₂O) from the soil than is applied as fertiliser.</li>
+            <li class="ov-3">Available soil potassium is the part of the soil's potassium that a crop can take up readily. Soil laboratories measure it with a standard test and give it in parts per million (ppm).</li>
+            <li class="ov-3">The gauge shows a projection of Punjab's average available soil potassium. The projection comes from the model in VAN's report Soil Poverty: Punjab's Potash. It is not a measurement. The model projects that this average will fall below 100 ppm between the crop years 2026-27 and 2043-44 if the use of potash fertiliser in Punjab does not rise. The dashed line at 100 ppm is a warning line chosen for that report. The plant in the drawing does not show a crop at any level on the gauge.</li>
+            <li class="ov-3">In a crop that is short of potassium, the older leaves scorch along the edges. The grain is also light in weight.</li>
           </ul>
         </figure>
 
@@ -310,6 +317,7 @@
             <g class="c-plant"><path class="c-root" d="M180 112c-16 40-40 66-52 104M180 112c0 52 4 84 8 128M180 112c18 40 40 60 56 100"/><path class="c-leaf" d="M180 112c-6-30-20-48-26-72M180 112c0-36 2-60 4-88M180 112c8-30 20-48 28-66"/></g>
 
             <g class="ov ov-1">
+              <!-- 6 Dec 2026 (Tahir): the granules stay in the top of the soil. VAN advises drilling Vital Urea; broadcasting is the last option (brands/vital-urea.html). -->
               <g class="c-vu"><circle cx="70" cy="142" r="6.5"/><circle cx="124" cy="146" r="6.5"/><circle cx="238" cy="144" r="6.5"/><circle cx="292" cy="142" r="6.5"/></g>
               <path class="c-lens" d="M292 149l-12 62"/>
               <circle class="c-inset" cx="272" cy="262" r="52"/>
@@ -333,6 +341,7 @@
               <circle cx="272" cy="262" r="36" fill="#5F7F96" stroke="#3F5A6E" stroke-width="1.5"/>
               <circle cx="272" cy="262" r="30" fill="#F1DDC9" stroke="#D2B79C" stroke-width="1"/>
               <path class="c-lead" d="M239 248l-37-20M268 262l-66 18"/>
+              <text x="64" y="146" text-anchor="middle">K⁺</text>
               <text x="198" y="226" text-anchor="end">Boron coating</text><text x="198" y="280" text-anchor="end"><tspan x="198">Fully water-soluble</tspan><tspan x="198" dy="16">granule</tspan></text>
             </g>
           </svg>
@@ -341,6 +350,8 @@
             <!-- 3 Dec 2026: the editor's rewrite, accepted by Tahir. By his ruling the caption does not say which sources VAN itself processes. -->
             <li class="ov-2">Green Phosphate is a phosphate fertiliser. Its granules are acidic. We coat each granule with a humic coating material that we make. Humic material is dark organic matter. It comes from 2 sources. The first source is plant remains that have broken down. The second source is a soft brown coal called leonardite. We process humic material and convert it into the humic coating material.</li>
             <li class="ov-3">Vital Potash is a fully water-soluble potash fertiliser. Each granule is coated with boron in 2 forms.</li>
+            <li class="ov-3">Potash dissolved in irrigation water raises the amount of potassium in the soil water. The crop then takes up more potassium.</li>
+            <li class="ov-3">The 2 drawings on this tab show a crop that is short of potassium and the same crop with potash applied. They show the general effect of potassium. The effect depends on the soil and on the amount of potash applied. The drawings are not a result of Vital Potash.</li>
           </ul>
         </figure>
         <p class="note cmp__note">Each drawing of a granule cut in half shows what the product is made of. It does not show a measured result. The drawings are not to scale.</p>
@@ -477,6 +488,9 @@
 <script src="flagship/js/site.js?v=c735a2d2"></script>
 <script src="flagship/js/landing.js?v=e5d50485"></script>
 <script src="flagship/js/landing-story.js?v=75df7fc4"></script>
+<script src="flagship/js/landing-field.js?v=36bfc180"></script>
+<script src="flagship/js/landing-alive.js?v=2516089b"></script>
+<script src="flagship/js/landing-soil.js?v=8449e692"></script>
 <script src="flagship/data/crop-calendar.js?v=dff70b55"></script>
 <script src="flagship/js/crops.js?v=a06dfb8e"></script>
 <script src="/flagship/js/search-index.js?v=7e02c30d" defer></script>
