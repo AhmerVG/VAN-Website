@@ -318,8 +318,8 @@
     { key: 'ph', title: 'pH', shareField: 'ph_gt75', shareLabel: 'above pH 7.5' },
     { key: 'om', title: 'Organic matter', shareField: 'om_lt086', shareLabel: 'below 0.86%', line: '0.86%, which Punjab’s working thresholds rate as low' },
     { key: 'p', title: 'Phosphorus', shareField: 'p_lt15', shareLabel: 'below adequate, 15 ppm', line: '15 ppm, the lowest level that Punjab’s working thresholds rate as adequate' },
-    { key: 'k', title: 'Potassium', shareField: 'k_lt180', shareLabel: 'below 180 ppm', line: '180 ppm, which Punjab’s working thresholds rate as low' },
-    { key: 'zn', title: 'Zinc', shareField: 'zn_lt10', shareLabel: 'below 1.0 ppm', line: '1.0 ppm, which Punjab’s working thresholds rate as low' },
+    { key: 'k', title: 'Potassium', shareField: 'k_lt180', shareLabel: 'below 180 ppm', line: '180 ppm, the lowest level that Punjab’s soil laboratories rate as adequate' },
+    { key: 'zn', title: 'Zinc', shareField: 'zn_lt10', shareLabel: 'below 1.0 ppm', line: '1.0 ppm, Punjab’s working threshold for zinc', why: 'On VAN’s scale, the Moderate band for zinc runs from 0.8 ppm up to 1.0 ppm.' },
     { key: 'sulfur', title: 'Sulfur', shareLabel: 'samples tested for sulfur' }];
   function unitOf(c) { return c.unit === '%' ? '%' : c.unit ? ' ' + c.unit : ''; }
   function vitalsHtml() {
@@ -340,10 +340,10 @@
         + '<span class="vt-s">' + esc(t.shareLabel) + '</span>'
         + '<span class="vt-m k-fig">median ' + SV.fmt(k, median) + unitOf(c) + ' · mean ' + SV.fmt(k, mean) + unitOf(c) + (d && pShare != null ? '<span class="vt-p"> · Punjab ' + pShare.toFixed(1) + '%</span>' : '') + '</span>'
         + (band ? '<span class="vt-b" style="background:' + SOIL_BAND_COLOR[band] + '22;color:' + BAND_TEXT[band] + ';border:1px solid ' + SOIL_BAND_COLOR[band] + '">VAN band ' + (SOIL_BAND_ORDER.indexOf(band) + 1) + ' of 5: ' + SOIL_BAND_LABEL[band] + '</span>' : '')
-        + (meanHidesIt && t.line ? '<span class="vt-w">The median, ' + SV.fmt(k, median) + unitOf(c) + ', is in the ' + SOIL_BAND_LABEL[band] + ' band of VAN’s 5-band scale but below ' + esc(t.line) + '. The 2 scales draw their lines at different levels.</span>' : '')
+        + (meanHidesIt && t.line ? '<span class="vt-w">The median, ' + SV.fmt(k, median) + unitOf(c) + ', is in the ' + SOIL_BAND_LABEL[band] + ' band of VAN’s 5-band soil-test scale but below ' + esc(t.line) + '. ' + esc(t.why || 'The 2 scales draw their lines at different levels.') + '</span>' : '')
         + '</button>';
     });
-    h += '</div><p class="k-cap sa-wide">The large percentage is the share of samples below Punjab’s working threshold for that soil test. For pH, it is the share above pH 7.5. For phosphorus, the tile uses the adequate level of 15 ppm. The share below the low level of 7 ppm is ' + (s.p_lt7 == null ? 'not determined' : s.p_lt7.toFixed(1) + '%') + '. Punjab’s working thresholds are the cut-offs used by Punjab’s soil laboratories to rate a result as low or adequate. The band underneath is the band in which the' + (d ? ' district' : ' province') + ' median falls on VAN’s 5-band soil-test scale, the scale used on a VAN soil report. The mean is shown beside the median. A few samples with very high values raise the mean. The percentage and the band can disagree for 2 reasons. First, the percentage counts individual samples, while the band describes only the median. Second, VAN’s bands are set at different levels from Punjab’s working thresholds.</p>';
+    h += '</div><p class="k-cap sa-wide">The large percentage is the share of samples below Punjab’s working threshold for that soil test. For pH, it is the share above pH 7.5. For phosphorus, the tile uses the adequate level of 15 ppm. The share below the low level of 7 ppm is ' + (s.p_lt7 == null ? 'not determined' : s.p_lt7.toFixed(1) + '%') + '. Punjab’s working thresholds are the cut-offs this Atlas uses to rate a soil test result. For organic matter, phosphorus and potassium, they are the classes that Punjab’s soil laboratories use. For zinc and boron, they are levels that soil studies in Pakistan use to mark a likely shortage. The band underneath is the band in which the' + (d ? ' district' : ' province') + ' median falls on VAN’s 5-band soil-test scale, the scale used on a VAN soil report. The mean is shown beside the median. A few samples with very high values raise the mean. The percentage and the band can disagree for 2 reasons. First, the percentage counts individual samples, while the band describes only the median. Second, VAN’s bands are not Punjab’s working thresholds.</p>';
     return h;
   }
 
@@ -511,7 +511,7 @@
     tex.forEach(function (t, i) { h += '<div title="' + at(t.label + ': ' + thousands(t.n) + ' (' + t.share.toFixed(1) + '%)') + '" style="width:' + t.share + '%;background:' + TEX_COL[i % 7] + '"></div>'; });
     h += '</div><div class="sa-texkey k-cap">';
     tex.forEach(function (t, i) { h += '<div><i style="background:' + TEX_COL[i % 7] + '"></i><span>' + esc(t.label) + '</span><span class="k-fig">' + t.share.toFixed(1) + '% · ' + thousands(t.n) + '</span></div>'; });
-    h += '</div></div></div><p class="k-src"><b>Source ·</b> ' + esc(SOIL_SOURCE.short) + '. Thresholds: ' + esc(SOIL.meta.thresholds) + '</p></div>';
+    h += '</div></div></div><p class="k-src"><b>Source ·</b> ' + esc(SOIL_SOURCE.short) + '. ' + esc(SOIL.meta.thresholds) + '</p></div>';
     return h;
   }
 
@@ -1416,7 +1416,7 @@
       var kv = {}; VAL_KEYS.forEach(function (k) { kv[k] = radius.vals[k] == null ? null : radius.vals[k]; });
       h += khataHtml(kv, undefined, GC.cardText)
         + (VAL_KEYS.some(function (k) { return radius.vals[k] == null; }) ? '<p class="tk-en">A row with no reading has fewer than 20 valid survey values inside the circle' + (card.district === 'JHELUM' ? ' (the survey has no valid zinc reading in Jhelum)' : '') + '.</p>' : '')
-        + '<p class="tk-en">The words are VAN’s soil-test bands. Punjab’s survey calls boron low below 0.5 ppm, zinc below 1.0 and potash below 180.</p>';
+        + '<p class="tk-en">The rating words on this card are VAN’s soil-test bands. VAN’s bands are not Punjab’s working thresholds. Punjab’s working thresholds are 0.5 ppm for boron and 1.0 ppm for zinc. For available potassium, 180 ppm is the lowest level that Punjab’s soil laboratories rate as adequate.</p>';
       if (square) {
         h += '<div class="gps-square"><p class="tk-en">The survey square your land falls in, about ' + thousands(Math.round(squareAcres(pin ? pin.lat : card.lat) / 100) * 100) + ' acres (the dashed square on the map): ' + thousands(square.n) + ' samples.</p>'
           + '<button type="button" class="sa-chip" data-g="sqtoggle" aria-expanded="' + this.showSquare + '">' + (this.showSquare ? 'Hide the square’s readings' : 'Show the square’s readings') + '</button>'

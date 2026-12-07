@@ -1,0 +1,111 @@
+/* Research page (research.html), section 07 "4R in practice". Approved by Tahir on 7 Dec 2026 (draft 6).
+   The 4 rights are tabs over a table with 3 drawn scenes: the field, the research farm and the plant (js/pages/soil-position.js). Calm mode: nothing moves.
+   Made from concepts/research-4r.css, the test page style Tahir saw. */
+
+.r4 { background: var(--canvas); }
+.r4 .r4-origin { margin-top: 12px; }
+.r4-hint { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-deep); }
+
+/* the 4 rights */
+.r4-rights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.r4-right { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-content: start; text-align: left; cursor: pointer;
+  background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 16px 16px 18px; font: inherit; color: var(--ink);
+  transition: background 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease), transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.r4-right:hover { transform: translateY(-2px); border-color: rgba(23, 26, 22, 0.3); box-shadow: 0 14px 30px -22px rgba(23, 26, 22, 0.5); }
+.r4-right__k { grid-row: span 2; font-family: var(--serif); font-size: 40px; line-height: 0.9; color: var(--amber-deep); }
+.r4-right__t { font-family: var(--serif); font-size: clamp(20px, 1.6vw, 24px); line-height: 1.15; }
+.r4-right__d { font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.r4-right.is-on { background: var(--deep); border-color: var(--deep); color: var(--on-deep); }
+.r4-right.is-on .r4-right__k { color: var(--amber-lit); }
+.r4-right.is-on .r4-right__d { color: var(--on-deep-soft); }
+.r4-right.is-on::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 16px; height: 16px; background: var(--deep); transform: translateX(-50%) rotate(45deg); border-radius: 3px; }
+
+/* the table: field, farm, plant */
+.r4-wrap { margin: 0 -12px; }
+.r4-table { width: 100%; border-collapse: separate; border-spacing: 12px 12px; table-layout: fixed; }
+.r4-table thead th { vertical-align: bottom; text-align: left; padding: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-deep); }
+.r4-table thead th:first-child { width: 13%; }
+.r4-scene { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px; border: 1px solid var(--hair); }
+.r4-table tbody th { vertical-align: top; text-align: left; padding: 18px 0; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; }
+.r4-table td { vertical-align: top; background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 18px 20px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+
+/* with the script: 1 right at a time, the row header hidden (the tab names it) */
+.r4[data-pick] .r4-table tbody tr:not(.is-on) { display: none; }
+.r4[data-pick] .r4-table thead th:first-child, .r4[data-pick] .r4-table tbody th { display: none; }
+.r4[data-pick] .r4-table td { border-color: rgba(23, 26, 22, 0.22); }
+.full .r4-table tbody tr.is-on td { animation: r4in 0.65s var(--ease) both; }
+.full .r4-table tbody tr.is-on td:nth-of-type(2) { animation-delay: 0.08s; }
+.full .r4-table tbody tr.is-on td:nth-of-type(3) { animation-delay: 0.16s; }
+@keyframes r4in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* the drawn scenes move a little */
+.r4-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: r4sway 3.6s ease-in-out infinite alternate; }
+@keyframes r4sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.r4-water { animation: r4flow 2.4s linear infinite; }
+@keyframes r4flow { to { stroke-dashoffset: -48; } }
+.r4-gran { animation: r4blink 2.8s ease-in-out infinite; }
+@keyframes r4blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.r4-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: r4grow 4.5s var(--ease) infinite alternate; }
+@keyframes r4grow { from { transform: scaleY(0.6); } to { transform: scaleY(1); } }
+.r4-probe { animation: r4probe 3.2s var(--ease) infinite; }
+@keyframes r4probe { 0%, 20% { transform: translateY(0); } 50%, 70% { transform: translateY(46px); } 100% { transform: translateY(0); } }
+.r4-spin { animation: r4spin 7s linear infinite; }
+@keyframes r4spin { to { transform: rotate(360deg); } }
+.r4-steam { animation: r4steam 3s ease-out infinite; }
+@keyframes r4steam { from { transform: translateY(0) scale(0.7); opacity: 0.9; } to { transform: translateY(-20px) scale(1.4); opacity: 0; } }
+.r4-belt { animation: r4belt 2.2s linear infinite; }
+@keyframes r4belt { from { transform: translateX(0); opacity: 1; } 85% { opacity: 1; } to { transform: translateX(40px); opacity: 0; } }
+
+.r4-after { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.r4-after p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); }
+.r4-after .link-arrow { display: inline-block; margin-top: 8px; color: var(--ink); }
+
+/* trial results */
+.r4-trials { margin-top: clamp(32px, 5vh, 56px); padding: clamp(20px, 3vw, 36px); border-radius: 22px; background: var(--clay); }
+.r4-trials > p { margin: 8px 0 0; max-width: 60ch; color: var(--ink-soft); }
+.r4-trials .h-md { margin: 0; }
+.r4-ttable { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.r4-ttable th, .r4-ttable td { text-align: left; vertical-align: top; padding: 14px 12px; border-top: 1px solid rgba(23, 26, 22, 0.14); }
+.r4-ttable thead th { border-top: 0; padding-top: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-deep); }
+.r4-ttable tbody th { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.2; }
+.r4-ttable td b { color: var(--ink); }
+.r4-tag { display: inline-block; margin: 0 4px 4px 0; padding: 3px 9px; border-radius: 999px; background: var(--deep); color: var(--on-deep); font-size: 12px; font-weight: 700; }
+.r4-trials .note { margin-top: 10px; }
+.r4-close { margin-top: 20px; }
+.r4-close .link-arrow { margin-left: 6px; color: var(--ink); }
+
+.calm .r4-right, .calm .r4-table td { transition: none !important; animation: none !important; }
+.calm .r4-sway, .calm .r4-water, .calm .r4-gran, .calm .r4-grow, .calm .r4-probe, .calm .r4-spin, .calm .r4-steam, .calm .r4-belt { animation: none !important; }
+.calm .r4-gran { opacity: 1; }
+.calm .r4-belt { opacity: 0; }
+.calm .r4-belt:first-child { opacity: 1; transform: translateX(20px); }
+
+@media (max-width: 1000px) {
+  .r4-rights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r4-right.is-on::after { display: none; }
+  .r4-after { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .r4-wrap { margin: 0; }
+  .r4-table, .r4-table tbody, .r4-table tr, .r4-table td { display: block; width: 100%; }
+  .r4-table tbody th { display: block; padding: 18px 0 8px; }
+  .r4-table tr { display: grid; gap: 10px; margin-bottom: 10px; }
+  /* phone: the 3 drawn scenes stay, small, in a row above the cards */
+  .r4-table thead { display: block; }
+  .r4-table thead tr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 4px; }
+  .r4-table thead th { display: block; font-size: 10px; letter-spacing: 0.06em; line-height: 1.3; }
+  .r4-table thead th:first-child { display: none; }
+  .r4-scene { border-radius: 10px; margin-bottom: 6px; }
+  .r4-table td { padding: 16px; }
+  .r4-table td::before { content: attr(data-label); display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-deep); }
+  .r4-ttable thead { display: none; }
+  .r4-ttable, .r4-ttable tbody, .r4-ttable tr, .r4-ttable th, .r4-ttable td { display: block; width: 100%; }
+  .r4-ttable tr { padding: 12px 0; border-top: 1px solid rgba(23, 26, 22, 0.14); }
+  .r4-ttable th, .r4-ttable td { border-top: 0; padding: 4px 0; }
+  .r4-ttable td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-deep); }
+}
+@media (max-width: 480px) {
+  .r4-right { padding: 12px; gap: 2px 8px; }
+  .r4-right__k { font-size: 30px; }
+  .r4-right__d { font-size: 13px; }
+}
