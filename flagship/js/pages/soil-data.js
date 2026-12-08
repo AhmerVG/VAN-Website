@@ -427,8 +427,8 @@ const SOIL_PARAMETER_UNIT                                = {
  *   - Cu: VAN's Healthy floor is exactly 0.2 — Lindsay & Norvell's Cu critical level.
  *   - Mn: VAN's Healthy floor is exactly 1.0 — their (tentative) Mn critical level.
  *   - Fe: their 4.5 falls inside VAN's Moderate band (4-5), i.e. just below Healthy.
- *   - Zn: their 0.8 is VAN's Moderate floor; VAN's Healthy floor of 1.0 matches the Punjab soil
- *     testing programme's own working threshold ("Zn low < 1.0 ppm").
+ *   - Zn: their 0.8 is VAN's Moderate floor; VAN's Healthy floor of 1.0 matches Punjab's working
+ *     threshold for zinc (1.0 ppm), a level that soil studies in Pakistan use to mark a likely shortage.
  * So the table is not arbitrary and the Cu cutoff in particular is the internationally standard
  * figure, also the one Pakistani soil-test interpretation uses (cited in Pakistani work via
  * Martens & Lindsay 1990 / Zia et al. 2004). Note it is Cu and Mn — the two rows whose critical
@@ -630,7 +630,7 @@ const SOIL_MECHANISMS = [
 const PRODUCT_SOIL                                                                      = {
   N: { figure: '69.1% of samples above pH 8', line: 'In soil above pH 8, part of the nitrogen in urea left on the soil surface is lost to the air as ammonia', relation: 'caco3-ph' },
   P: { figure: '97.9% of samples below 15 ppm available phosphorus, the adequate level · mean calcium carbonate (lime) 6.53%', line: 'Punjab’s soil is calcareous, and its carbonate content is higher where the pH is higher. VAN’s phosphate range is designed for calcareous soil', relation: 'caco3-ph' },
-  K: { figure: '87.8% of samples below 180 ppm available potassium, the level Punjab soil laboratories treat as adequate', line: 'Soil texture determines how much potassium a soil can hold. Of the soil textures tested, sandy loam had the lowest mean available potassium, 102 ppm', relation: 'k-texture' },
+  K: { figure: '87.8% of samples below 180 ppm available potassium, the lowest level that Punjab’s soil laboratories rate as adequate', line: 'Soil texture determines how much potassium a soil can hold. Of the soil textures tested, sandy loam had the lowest mean available potassium, 102 ppm', relation: 'k-texture' },
   NPK: { figure: '87.8% of samples below 180 ppm available potassium · 97.9% below 15 ppm available phosphorus', line: 'Most samples were below the adequate level for both available phosphorus and available potassium, 2 of the 3 major plant nutrients', relation: 'k-texture' },
   MICRO: { figure: '59.0% of samples below 1.0 ppm available zinc · 51.7% below 0.5 ppm available boron', line: 'Available zinc falls as soil pH rises: mean available zinc was 1.45 ppm in samples at pH 7.0 to 7.5 and 1.20 ppm in samples at pH 8.5 and above', /* L1 7 Nov 2026 (Q9): bands named from the zn-ph series above; was '... in the lowest pH band and 1.20 ppm in the highest' */ relation: 'zn-ph' },
   SEC: { figure: 'Sulfur: not tested in any of the 770,160 samples', line: 'The Punjab soil testing programme did not test for sulfur, so its results cannot show whether soils are deficient in sulfur' },
