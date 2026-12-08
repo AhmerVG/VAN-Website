@@ -1,4 +1,6 @@
 /* About page, 8 Dec 2026 (Tahir approved, by panel). Made from the test file about-chrono.js in the concepts folder.
+   Second approval, later on 8 Dec 2026 (by panel): the shop sign "Vital Agri Center", the real VAN packs, no Vital Urea in the
+   2017 shop, "Patent No. 144684", "VAN" on the 2023 gate and "LAB 336" on the 2025 seal.
    Concept B: the chronology of the About page as 1 drawn landscape that grows from 2009 to 2026.
    Tahir (6 Dec 2026) on version 1: Concept B is better, but it needs more power; the journey from 2009 to 2026 is weak;
    the full view does not show when one presses a year; it should move by itself from 2009 to 2026 and look like a powerful journey.
@@ -11,7 +13,10 @@
       and the sky turns from dawn to full day. At 2026 the camera rises and flies back over everything that was built,
       and the journey starts again. Pressing a year jumps there; the journey waits 12 seconds and then goes on.
       The middle button pauses and plays the journey.
-   3. The drawing has no words. The words of the 10 milestones are read from the page and are not changed.
+   3. The drawing has few words: the shop sign "Vital Agri Center", "VAN" on the yard gate, "LAB 336" on the seal and
+      "Patent No. 144684" on the framed patent (Tahir, 8 Dec 2026). The VAN packs in the drawing are the real pack pictures,
+      on 1 sheet (img/journey/packs.webp, made from img/packs). The words of the 10 milestones are read from the page and
+      are not changed.
    Parts (7 Dec 2026, Tahir: every step needs a better, more powerful drawing that shows the real work, with movement):
    2009 the research farm: trial plots that grow, ripen and are cut each season, water, a researcher, a weather station;
    2010 the company and the land: papers stamped, the land surveyed, pegs going in; 2011 the plant built by a crane, then
@@ -26,6 +31,8 @@
    Test hooks: ?m=N opens milestone N, paused. window.chronoFrame(sec) draws 1 still frame. window.__pnStop stops drawing. */
 (function () {
   'use strict';
+  // the sheet of real VAN pack pictures sits in img/journey, beside this script's own folder (js/ or flagship/js/ or concepts/)
+  var SPR = (function () { var s = document.currentScript && document.currentScript.src; try { return new URL('../img/journey/packs.webp?v=2', s || window.location.href).href; } catch (e) { return 'img/journey/packs.webp?v=2'; } })();
   var sec = document.getElementById('chronology'), stage = document.getElementById('csStage'), slide = document.getElementById('csSlide'), row = document.getElementById('csRow');
   if (!sec || !stage || !slide || !row) return;
   var rowB = [].slice.call(row.querySelectorAll('button'));
@@ -140,18 +147,40 @@
   function stride(m, s) { m.legs.setAttribute('d', 'M' + F(-2 - s) + ' 0 L-2 -20 M' + F(2 + s) + ' 0 L2 -20'); }
   function lean(m, b) { m.up.setAttribute('transform', 'rotate(' + F(b) + ' 0 -20)'); }
   // a lens: a round close-up with a dashed leader to what it shows. Returns the frame and the clipped group for its contents.
+  // gap, if given, is [y0, y1]: the leader is not drawn between those heights, so it passes behind a sign and does not cross its words.
   var LN = 0, LENSES = [];
-  function lens(g, LX, LY, R, tx, ty) {
+  function lens(g, LX, LY, R, tx, ty, gap) {
     var id = 'pnLens' + (LN++), cp = el('clipPath', { id: id }, defs), an = Math.atan2(ty - LY, tx - LX);
     circ(cp, LX, LY, R - 2.5);
     // the outer group fades the close-up near the heading (see draw); the frame itself can be faded in by its part
     var wrap = el('g', {}, g), frame = el('g', {}, wrap);
-    path(frame, 'M' + F(LX + Math.cos(an) * R) + ' ' + F(LY + Math.sin(an) * R) + ' L' + tx + ' ' + ty, null, '#F7F4EE', 0.7).setAttribute('stroke-dasharray', '2 2');
+    var sx = LX + Math.cos(an) * R, sy = LY + Math.sin(an) * R, lead = 'M' + F(sx) + ' ' + F(sy) + ' L' + tx + ' ' + ty;
+    if (gap) { var xa = function (y) { return F(sx + (tx - sx) * (y - sy) / (ty - sy)); };
+      lead = 'M' + F(sx) + ' ' + F(sy) + ' L' + xa(gap[0]) + ' ' + gap[0] + ' M' + xa(gap[1]) + ' ' + gap[1] + ' L' + tx + ' ' + ty; }
+    path(frame, lead, null, '#F7F4EE', 0.7).setAttribute('stroke-dasharray', '2 2');
     circ(frame, LX, LY, R, '#F7F4EE', INK, 1.2);
     var inner = el('g', { 'clip-path': 'url(#' + id + ')' }, frame);
     circ(frame, LX, LY, R - 2.5, 'none', GOLD, 0.8);
     LENSES.push({ x: LX, f: wrap, o: 1 });
     return { frame: frame, g: inner };
+  }
+  // a real VAN pack, cut from the sheet: SP[key] = [x, y, w, h on the sheet, mean colour, core box as fractions].
+  // A block of the pack's own colour sits behind the picture, so the shelf is not empty while the sheet loads.
+  var SW = 741, SH = 568, SP = {"vital-urea":[0,0,172,320,"#D0AB23",0.093,0.0,0.797,0.984],"vital-potash":[176,0,172,320,"#8FABAE",0.093,0.0,0.797,0.984],"humi-grow":[352,0,172,320,"#A08FA5",0.093,0.0,0.797,0.984],"humi-grow-plus":[528,0,213,320,"#9689A9",0.052,0.175,0.892,0.816],"crop-force":[0,324,64,120,"#D8C2AC",0.094,0.0,0.781,0.975],"fusion-phosphate":[68,324,64,120,"#C2C6BB",0.094,0.0,0.781,0.975],"fusion-potash":[136,324,64,120,"#BEC5B1",0.094,0.0,0.781,0.975],"green-phosphate":[204,324,64,120,"#BFC9AE",0.094,0.0,0.781,0.975],"green-sulfur":[272,324,64,120,"#9FA257",0.094,0.0,0.781,0.975],"sop":[340,324,65,120,"#B9C5BB",0.092,0.0,0.785,0.983],"v-compost":[409,324,65,120,"#83A387",0.092,0.0,0.785,0.983],"v-mag-essential":[478,324,64,120,"#78B2B2",0.094,0.0,0.781,0.975],"v-phosphate":[546,324,64,120,"#CCB58B",0.094,0.0,0.781,0.975],"v-potash-plus":[0,448,64,120,"#B1B882",0.094,0.0,0.781,0.975],"v-transform":[68,448,64,120,"#CCCCB6",0.094,0.0,0.781,0.975],"cala-mag-v":[136,448,44,120,"#4A736A",0.068,0.167,0.841,0.8],"tornado":[184,448,44,120,"#4E7187",0.068,0.167,0.841,0.8],"v-boron":[232,448,44,120,"#6C5E52",0.068,0.167,0.841,0.8],"v-zinc":[280,448,44,120,"#646565",0.068,0.167,0.841,0.8],"vl-micro-mix":[328,448,44,120,"#8E624F",0.068,0.167,0.841,0.8],"vl-npk":[376,448,44,120,"#754F4F",0.068,0.167,0.841,0.792],"vl-potash-liquid":[424,448,44,120,"#4F746C",0.068,0.167,0.841,0.8],"v-germinator-pro":[472,448,101,120,"#C9DAE4",0.059,0.208,0.871,0.767]};
+  function pack(g, k, x, y, h) {
+    var s = SP[k], w = h * s[2] / s[3], o = el('g', {}, g);
+    rect(o, { x: F(x + w * s[5]), y: F(y + h * s[6]), width: F(w * s[7]), height: F(h * s[8]), fill: s[4] });
+    var v = el('svg', { x: F(x), y: F(y), width: F(w), height: F(h), viewBox: s[0] + ' ' + s[1] + ' ' + s[2] + ' ' + s[3], preserveAspectRatio: 'none', overflow: 'hidden' }, o);
+    el('image', { width: SW, height: SH, href: SPR, preserveAspectRatio: 'none' }, v);
+    o.w = w; return o;
+  }
+  // a row of packs from x0, standing on the line y with height h and a gap between them; returns the x after the last
+  function packRow(g, keys, x0, y, h, gap) { keys.forEach(function (k) { x0 += pack(g, k, x0, y - h, h).w + gap; }); return x0; }
+  // a short label in the drawing (only the few that Tahir asked for); len fixes its width whatever the font
+  function label(g, s, x, y, size, fill, weight, anchor, len) {
+    var t = el('text', { x: x, y: y, 'font-size': size, 'font-weight': weight || 700, fill: fill, 'text-anchor': anchor || 'middle', 'font-family': 'Public Sans, system-ui, sans-serif' }, g);
+    if (len) { t.setAttribute('textLength', len); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+    t.textContent = s; return t;
   }
 
   // 0. 2009: the research farm. 6 trial plots: 3 treatments, each sown twice in a random order, so the crop stands at 3 heights.
@@ -470,7 +499,8 @@
     path(g, 'M' + (c + 60) + ' 281 V290 M' + (c + 84) + ' 285 V290', null, '#36312B', 1.2);
     path(g, 'M' + (c + 88) + ' 286 L' + (c + 101) + ' 286 L' + (c + 103) + ' 297 Q' + (c + 94.5) + ' 299.5 ' + (c + 86) + ' 297Z', '#FBFAF5', '#8C826E', 0.6);
     rect(g, { x: c + 88, y: 290, width: 13, height: 2.4, fill: '#E9C352' });
-    for (i = 0; i < 2; i++) for (j = 0; j < 2 - i; j++) { rect(g, { x: c + 106 + j * 11 + i * 5.5, y: 289 - i * 8, width: 10.5, height: 8, rx: 2, fill: '#FBFAF5', stroke: '#8C826E', 'stroke-width': 0.5 }); rect(g, { x: c + 106 + j * 11 + i * 5.5, y: 292 - i * 8, width: 10.5, height: 2, fill: '#E9C352' }); }
+    // the filled packs: this product is sold today as Vital Potash, so the real Vital Potash pack stands here (Tahir, 8 Dec 2026)
+    packRow(g, ['vital-potash', 'vital-potash'], c + 105, 297.5, 18, 1.2);
     for (i = 0; i < 7; i++) C.out.push({ c: el('circle', { cx: c + 58 + i * 4, cy: 276 + i * 0.7, r: 1.25, fill: COL[3], stroke: '#5E5446', 'stroke-width': 0.2 }, g), k: i / 7 });
     C.c = c;
     person(g, c - 116, '#3E5C76', null, 0);
@@ -520,9 +550,10 @@
   (function (g, c, n) {
     var A = LIVE.soil = { flag: [], book: [] };
     shadow(g, c - 5, 142);
-    path(g, 'M' + (c - 136) + ' 276 L' + (c - 16) + ' 276 L' + (c - 12) + ' 298 L' + (c - 140) + ' 298Z', '#B39468', '#8D7550', 0.7);
-    for (i = 0; i < 22; i++) path(g, 'M' + F(c - 134 + i * 5.5) + ' ' + (279 + (i % 4) * 5) + ' l0.6 -3', null, '#C9A86A', 0.8);
-    var PTS = [[c - 126, 294], [c - 108, 281], [c - 90, 294], [c - 72, 281], [c - 54, 294], [c - 36, 281]];
+    // the field sits close to the laboratory, so the sampler stays clear of the text panel on a laptop screen (Tahir, 8 Dec 2026)
+    path(g, 'M' + (c - 108) + ' 276 L' + (c + 6) + ' 276 L' + (c + 10) + ' 298 L' + (c - 112) + ' 298Z', '#B39468', '#8D7550', 0.7);
+    for (i = 0; i < 22; i++) path(g, 'M' + F(c - 106 + i * 5.2) + ' ' + (279 + (i % 4) * 5) + ' l0.6 -3', null, '#C9A86A', 0.8);
+    var PTS = [[c - 96, 294], [c - 79, 281], [c - 62, 294], [c - 45, 281], [c - 28, 294], [c - 11, 281]];
     path(g, 'M' + PTS.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L'), null, '#F7F4EE', 0.7).setAttribute('stroke-dasharray', '1.5 2.5');
     PTS.forEach(function (p) { var fg = el('g', {}, g); path(fg, 'M' + p[0] + ' ' + p[1] + ' V' + (p[1] - 9), null, '#5B4630', 0.9); el('path', { d: 'M' + p[0] + ' ' + (p[1] - 9) + ' l5 1.8 l-5 1.8z', fill: '#2E6FA3' }, fg); A.flag.push(fg); });
     // the sampler, his auger and the cloth bag at his side
@@ -587,26 +618,34 @@
     };
   })(P[4], CX[4], 4);
 
-  // 5. 2017: a Vital Agri Center, VAN's own farm shop: a green sign band with a leaf, a striped awning that moves in the breeze,
-  //    a crop plan chart on the wall, shelves of products and the shopkeeper at the counter. A farmer rides up on his motorbike,
-  //    the shop hand carries a bag out and loads it on the carrier, and the farmer rides away. Generic figures.
+  // 5. 2017: a Vital Agri Center, VAN's own farm shop: a green sign band with a leaf and the name "Vital Agri Center", a striped
+  //    awning that moves in the breeze, a crop plan chart on the wall, shelves of the real VAN packs and the shopkeeper at the
+  //    counter. A lens shows 3 packs close up: Humi Grow, Vital Potash and Humi Grow Plus. Vital Urea came in 2019, so it is not
+  //    in this shop (Tahir, 8 Dec 2026). A farmer rides up on his motorbike, the shop hand carries a Vital Potash pack out and loads it on the carrier, and the farmer rides away. Generic figures.
   (function (g, c, n) {
     var A = LIVE.shop = {};
     shadow(g, c, 128);
     rect(g, { x: c - 90, y: 236, width: 150, height: 62, fill: WALL, stroke: INK, 'stroke-width': 1.2 });
     rect(g, { x: c - 93, y: 222, width: 156, height: 14, fill: GREEN, stroke: INK, 'stroke-width': 1 });
-    el('path', { d: 'M' + (c - 22) + ' 233 q3 -8 12 -7 q-2 8 -12 7z', fill: GOLD }, g);
-    path(g, 'M' + (c - 22) + ' 233 q5 -3 9 -5.5', null, GREEN, 0.6);
+    // the shop's name on the sign (Tahir, 8 Dec 2026), with the leaf before it. It is set at its natural width (about 67 units
+    // in Public Sans), not stretched to a fixed width, so its letters stay evenly spaced on a phone; the sign has room to c + 63.
+    el('path', { d: 'M' + (c - 56) + ' 233 q3 -8 12 -7 q-2 8 -12 7z', fill: GOLD }, g);
+    path(g, 'M' + (c - 56) + ' 233 q5 -3 9 -5.5', null, GREEN, 0.6);
+    label(g, 'Vital Agri Center', c - 40, 232.4, 8.4, '#F7F4EE', 700, 'start');
     rect(g, { x: c - 80, y: 250, width: 130, height: 48, fill: '#4A3A2A' });
     // the crop plan chart: a plant, and a coloured mark for each stage
     rect(g, { x: c - 76, y: 254, width: 18, height: 20, fill: '#FBFAF5', stroke: '#8C826E', 'stroke-width': 0.5 });
     path(g, 'M' + (c - 67) + ' 272 V261 M' + (c - 67) + ' 268 q-4 -1 -5 -4 M' + (c - 67) + ' 264.5 q4 -1 5 -4', null, LEAF, 0.9);
     ['#7FA35A', '#E9C352', '#C2604A', '#2E6FA3'].forEach(function (f, k) { circ(g, c - 73 + k * 4, 257, 0.9, f); });
-    for (j = 0; j < 2; j++) { rect(g, { x: c - 54, y: 263 + j * 10, width: 100, height: 1.2, fill: '#8A6B4A' }); for (i = 0; i < 13; i++) rect(g, { x: F(c - 52 + i * 7.6), y: 256 + j * 10, width: 4.6, height: 7, rx: 1, fill: ['#E9C352', '#C9D8C1', '#F1ECDF', '#C2604A', '#7FA35A'][(i + j * 2) % 5] }); }
+    // the shelves: the real VAN packs, bags on the top shelf, bottles and cans below (Tahir, 8 Dec 2026)
+    packRow(g, ['vital-potash', 'humi-grow', 'humi-grow-plus', 'v-phosphate', 'fusion-potash', 'green-sulfur', 'crop-force', 'fusion-phosphate', 'green-phosphate', 'v-potash-plus', 'v-transform', 'sop', 'v-mag-essential', 'v-compost', 'vital-potash', 'humi-grow'], c - 53, 263, 9.4, 1.1);
+    packRow(g, ['cala-mag-v', 'tornado', 'v-boron', 'v-zinc', 'vl-micro-mix', 'vl-npk', 'vl-potash-liquid', 'humi-grow-plus', 'v-germinator-pro', 'cala-mag-v', 'tornado', 'v-boron', 'v-zinc', 'vl-micro-mix', 'vl-npk', 'vl-potash-liquid', 'humi-grow-plus', 'tornado', 'v-zinc'], c - 53, 274, 9.4, 1.1);
+    for (j = 0; j < 2; j++) rect(g, { x: c - 55, y: 263 + j * 11, width: 101, height: 1.3, fill: '#8A6B4A' });
     person(g, c - 18, '#F1ECDF', '#E9E2D2', 0);
     rect(g, { x: c - 44, y: 281, width: 56, height: 17, fill: '#8A6B4A', stroke: INK, 'stroke-width': 0.8 });
     rect(g, { x: c - 46, y: 279, width: 60, height: 3, fill: '#A88660', stroke: INK, 'stroke-width': 0.6 });
-    for (i = 0; i < 2; i++) for (j = 0; j < 3 - i; j++) rect(g, { x: c + 18 + j * 9 + i * 4.5, y: 290 - i * 8, width: 8.6, height: 8, rx: 2, fill: '#FBFAF5', stroke: '#8C826E', 'stroke-width': 0.5 });
+    // Vital Potash packs by the counter, ready to go out. Vital Urea came in 2019, so it is not in the 2017 shop (Tahir, 8 Dec 2026)
+    packRow(g, ['vital-potash', 'vital-potash', 'vital-potash'], c + 17, 298, 14, 0.8);
     // the awning: green and cream stripes, and a scalloped edge that moves
     path(g, 'M' + (c - 84) + ' 238 L' + (c + 54) + ' 238 L' + (c + 60) + ' 248 L' + (c - 90) + ' 248Z', '#F1ECDF', INK, 0.8);
     for (i = 0; i < 8; i++) path(g, 'M' + (c - 80 + i * 17.5) + ' 238 L' + (c - 85 + i * 18.6) + ' 248 L' + (c - 76 + i * 18.6) + ' 248 L' + (c - 71 + i * 17.5) + ' 238Z', GREEN);
@@ -614,7 +653,7 @@
     // the shop hand, who carries the bag out
     var H = A.hand = el('g', {}, g);
     A.hp = person(H, 0, '#E9E2D2', null, 0);
-    A.hbag = rect(H, { x: -2, y: 266.5, width: 9, height: 6, rx: 1.5, fill: '#FBFAF5', stroke: '#8C826E', 'stroke-width': 0.5 });
+    A.hbag = pack(H, 'vital-potash', 1.5, 273, 13);
     at(H, c + 40, 0, 1);
     // the motorbike and its rider (drawn facing right; mirrored to face left)
     var B = A.bike = el('g', {}, g);
@@ -623,13 +662,24 @@
     path(B, 'M-10 -6 L-3 -13 L9 -13 L12 -6 M9 -13 L8 -21 L4 -22', null, '#8B2E2A', 2.2);
     rect(B, { x: -7, y: -16.5, width: 12, height: 3, rx: 1.5, fill: INK });
     rect(B, { x: -17, y: -15.5, width: 9, height: 1.8, fill: '#3A3F3C' });
-    A.load = rect(B, { x: -17, y: -22.5, width: 9, height: 7, rx: 1.5, fill: '#FBFAF5', stroke: '#8C826E', 'stroke-width': 0.5 });
+    // the pack on the carrier; when the bike faces left it is turned back, so its name never reads mirrored
+    A.loadf = el('g', {}, B);
+    A.load = pack(A.loadf, 'vital-potash', -16, -26, 10.5);
     var rd = el('g', {}, B);
     path(rd, 'M-1 -16 L4 -9 L7 -8', null, '#D6CCB4', 2.4);
     path(rd, 'M-5 -16 L-4 -29 Q0 -31 3 -28 L3 -16Z', '#F1ECDF', '#8C826E', 0.5);
     path(rd, 'M1 -26 L7 -21', null, '#F1ECDF', 1.6);
     circ(rd, -0.5, -33, 2.9, '#9C6B48'); el('path', { d: 'M-3.4 -34 Q-0.5 -39 2.4 -34Z', fill: '#E9E2D2' }, rd);
     at(B, c + 96, 298, -1);
+    // the lens: a close-up of the shelf, with 3 packs large enough to read: Humi Grow, Vital Potash, Humi Grow Plus (Tahir, 8 Dec 2026)
+    // its leader passes behind the sign and the awning (from height 221 to 249), so it does not cut the shop's name
+    var LX = c - 24, LY = 178, Z = lens(g, LX, LY, 38, c - 20, 257, [221, 249]);
+    rect(Z.g, { x: LX - 38, y: LY - 38, width: 76, height: 76, fill: '#4A3A2A' });
+    rect(Z.g, { x: LX - 38, y: LY - 22, width: 76, height: 2.2, fill: '#8A6B4A' });
+    rect(Z.g, { x: LX - 38, y: LY + 17.5, width: 76, height: 2.6, fill: '#8A6B4A' });
+    rect(Z.g, { x: LX - 38, y: LY + 20.1, width: 76, height: 18, fill: '#3B2E21' });
+    var LK = ['humi-grow', 'vital-potash', 'humi-grow-plus'], lw = LK.reduce(function (a, k) { return a + SP[k][2] / SP[k][3] * 33; }, 3.2);
+    packRow(Z.g, LK, LX - lw / 2, LY + 17.5, 33, 1.6);
     ANIM[n] = function (t) {
       // 14 seconds: the bike arrives, the bag is loaded, the bike leaves, a pause
       var T = t % 14, bx, face, mv = false, hx = c + 40, carry = false, walk = false, back = false;
@@ -640,6 +690,7 @@
       at(A.bike, bx, 298, face);
       op(A.bike, bx > c + 140 ? clamp(1 - (bx - c - 140) / 40, 0, 1) : 1);
       op(A.load, T > 5.6 && T < 11 ? 1 : 0);
+      A.loadf.setAttribute('transform', face === -1 ? 'matrix(-1 0 0 1 ' + F(-32 + A.load.w) + ' 0)' : '');
       var wa = mv ? t * 12 : 0.6;
       A.spoke.forEach(function (s2) { var ca = Math.cos(wa) * 5.2, sa = Math.sin(wa) * 5.2; s2.p.setAttribute('d', 'M' + F(s2.x - ca) + ' ' + F(-6 - sa) + ' L' + F(s2.x + ca) + ' ' + F(-6 + sa) + ' M' + F(s2.x + sa) + ' ' + F(-6 - ca) + ' L' + F(s2.x - sa) + ' ' + F(-6 + ca)); });
       if (T > 2.8 && T < 5) { hx = mix(c + 40, c + 118, ease((T - 2.8) / 2.2)); carry = true; walk = true; }
@@ -709,9 +760,11 @@
     path(g, 'M' + (c - 19) + ' 287 L' + (c - 7) + ' 287 L' + (c - 6) + ' 297 Q' + (c - 13) + ' 299 ' + (c - 20) + ' 297Z', '#FBFAF5', '#8C826E', 0.6);
     rect(g, { x: c - 19, y: 291, width: 12, height: 2.2, fill: '#E9C352' });
     rect(g, { x: c + 2, y: 284, width: 120, height: 14, fill: '#A1906F', stroke: INK, 'stroke-width': 0.8 });
-    for (var r = 0; r < 4; r++) for (i = 0; i < 6 - r; i++) { var sx = c + 6 + i * 18 + r * 9, sy = 274 - r * 10; rect(g, { x: sx, y: sy, width: 17, height: 10, rx: 2.5, fill: '#FBFAF5', stroke: '#8C826E', 'stroke-width': 0.6 }); rect(g, { x: sx, y: sy + 4, width: 17, height: 2.4, fill: '#E9C352' }); }
+    // the filled Vital Urea packs: a stack lying behind, and a row of the real Vital Urea pack standing in front (Tahir, 8 Dec 2026)
+    for (var r = 0; r < 3; r++) for (i = 0; i < 6 - r; i++) { var sx = c + 6 + i * 18 + r * 9, sy = 274 - r * 10; rect(g, { x: sx, y: sy, width: 17, height: 10, rx: 2.5, fill: '#E7B826', stroke: '#8C6A1A', 'stroke-width': 0.6 }); rect(g, { x: sx, y: sy + 6.4, width: 17, height: 2, fill: '#3E8E41' }); }
+    packRow(g, ['vital-urea', 'vital-urea', 'vital-urea', 'vital-urea', 'vital-urea'], c + 9, 284, 24, 9.5);
     // the lens: 1 coated granule in the soil after the first irrigation
-    var LX = c + 62, LY = 202, GX = LX, GYc = LY + 6, Z = lens(g, LX, LY, 24, c + 60, 244);
+    var LX = c + 62, LY = 202, GX = LX, GYc = LY + 6, Z = lens(g, LX, LY, 24, c + 60, 253);
     A.sky = rect(Z.g, { x: LX - 24, y: LY - 24, width: 48, height: 15, fill: '#A4C7D8' });
     A.sun = circ(Z.g, LX, LY - 16, 2.4, '#FFF1C9');
     A.soilc = rect(Z.g, { x: LX - 24, y: LY - 9, width: 48, height: 33, fill: '#9A7A52' });
@@ -767,8 +820,10 @@
     for (i = 0; i < 6; i++) LIVE.smoke.push({ c: circ(sm, c - 100, 194 - i * 8, 3 + i, '#9E9A92'), k: i / 6, x: c - 100, y: 194 });
     for (j = 0; j < 2; j++) for (i = 0; i < 3 - j; i++) rect(g, { x: c - 160 + i * 9 + j * 4.5, y: 291 - j * 7, width: 8.6, height: 7, rx: 1.2, fill: '#D4B35E', stroke: '#8C7236', 'stroke-width': 0.5 });
     path(g, 'M' + (c - 90) + ' 298 Q' + (c - 80) + ' 280 ' + (c - 70) + ' 298Z', '#76726B', '#4E4B46', 0.7);
-    // VAN's gate post: from here the yard is VAN's
-    rect(g, { x: c - 58, y: 262, width: 6, height: 36, fill: '#F4F0E6', stroke: INK, 'stroke-width': 0.7 }); rect(g, { x: c - 58, y: 262, width: 6, height: 4, fill: GREEN });
+    // VAN's gate: 2 pillars and a green board with "VAN" (Tahir, 8 Dec 2026); the tractor passes it on its way to the yard
+    [c - 71, c - 51].forEach(function (x0) { rect(g, { x: x0, y: 262, width: 4.5, height: 36, fill: '#F4F0E6', stroke: INK, 'stroke-width': 0.7 }); });
+    rect(g, { x: c - 73, y: 252.5, width: 28.5, height: 9.5, rx: 1, fill: GREEN, stroke: INK, 'stroke-width': 0.7 });
+    label(g, 'VAN', c - 58.75, 260.1, 6.6, '#F7F4EE', 800, 'middle');
     // the intake heap, the conveyor and the extraction vessel with its motor and gauge
     path(g, 'M' + (c - 52) + ' 298 Q' + (c - 39) + ' 278 ' + (c - 26) + ' 298Z', '#76726B', '#4E4B46', 0.7);
     path(g, 'M' + (c - 6) + ' 276 V298 M' + (c + 8) + ' 260 V298', null, '#36312B', 1.2);
@@ -876,11 +931,14 @@
     }
     // the door and the accreditation seal
     rect(g, { x: c + 58, y: 262, width: 20, height: 36, fill: '#6B7D80', stroke: INK, 'stroke-width': 0.8 });
-    var seal = A.seal = el('g', { transform: 'translate(' + (c + 89) + ' 250)' }, g);
-    path(seal, 'M-5 6 L-8 20 L-2 16 L1 22 L3 7Z', GREEN); path(seal, 'M5 6 L8 20 L2 16 L-1 22 L-3 7Z', '#A8721C');
-    circ(seal, 0, 0, 9, '#E9C352', '#8C6A1A', 1); circ(seal, 0, 0, 5.5, 'none', '#8C6A1A', 0.8);
+    // the seal carries the accreditation number, LAB 336 (Tahir, 8 Dec 2026)
+    var seal = A.seal = el('g', { transform: 'translate(' + (c + 88) + ' 250)' }, g);
+    path(seal, 'M-5 7 L-8 22 L-2 18 L1 24 L3 8Z', GREEN); path(seal, 'M5 7 L8 22 L2 18 L-1 24 L-3 8Z', '#A8721C');
+    circ(seal, 0, 0, 10.5, '#E9C352', '#8C6A1A', 1); circ(seal, 0, 0, 7.6, '#F2D57A', '#8C6A1A', 0.7);
+    label(seal, 'LAB', 0, -0.4, 3.3, '#5C4410', 800, 'middle');
+    label(seal, '336', 0, 4.4, 4.8, '#5C4410', 800, 'middle');
     ANIM[n] = function (t) {
-      A.seal.setAttribute('transform', 'translate(' + (c + 89) + ' 250) rotate(' + F(Math.sin(t * 1.4) * 4) + ')');
+      A.seal.setAttribute('transform', 'translate(' + (c + 88) + ' 250) rotate(' + F(Math.sin(t * 1.4) * 4) + ')');
       var f = 1 + Math.sin(t * 17) * 0.18 + Math.sin(t * 7) * 0.1;
       A.flame.setAttribute('d', 'M' + (c - 81.5) + ' 275 Q' + (c - 78.5) + ' ' + F(275 - 6 * f) + ' ' + (c - 75.5) + ' 275Z');
       A.fl2.setAttribute('d', 'M' + (c - 80) + ' 275 Q' + (c - 78.5) + ' ' + F(275 - 3.4 * f) + ' ' + (c - 77) + ' 275Z');
@@ -908,9 +966,11 @@
     path(g, 'M' + (c - 120) + ' 262 L' + (c - 132) + ' 298 M' + (c - 120) + ' 262 L' + (c - 108) + ' 298 M' + (c - 120) + ' 258 L' + (c - 119) + ' 298', null, '#5B4630', 1.3);
     rect(g, { x: c - 140, y: 232, width: 40, height: 32, fill: '#C9A24A', stroke: INK, 'stroke-width': 0.8 });
     rect(g, { x: c - 137, y: 235, width: 34, height: 26, fill: '#FBFAF5' });
-    circ(g, c - 128, 246, 6, '#E2C84A', '#8A6A1E', 0.5); circ(g, c - 128, 246, 6.6, 'none', '#8A5A2B', 0.6); circ(g, c - 128, 246, 4.2, '#F4F1E8', '#BDB6A6', 0.4);
-    for (i = 0; i < 5; i++) path(g, 'M' + (c - 119) + ' ' + F(240 + i * 3.6) + ' H' + (c - 106 - (i % 2) * 3), null, '#B9B3A6', 0.8);
-    path(g, 'M' + (c - 135) + ' 256 H' + (c - 121), null, '#B9B3A6', 0.8);
+    // the patent number across the top (Tahir, 8 Dec 2026), then the coated granule and lines of text
+    label(g, 'Patent No. 144684', c - 120, 240.9, 3.9, INK, 700, 'middle', 29);
+    path(g, 'M' + (c - 134) + ' 243.2 H' + (c - 106), null, '#C9A24A', 0.5);
+    circ(g, c - 128, 252, 5, '#E2C84A', '#8A6A1E', 0.5); circ(g, c - 128, 252, 5.6, 'none', '#8A5A2B', 0.6); circ(g, c - 128, 252, 3.5, '#F4F1E8', '#BDB6A6', 0.4);
+    for (i = 0; i < 4; i++) path(g, 'M' + (c - 119) + ' ' + F(247.5 + i * 3.2) + ' H' + (c - 109 - (i % 2) * 3), null, '#B9B3A6', 0.8);
     var cpP = el('clipPath', { id: 'pnPat' }, defs); rect(cpP, { x: c - 137, y: 235, width: 34, height: 26 });
     A.glint = el('path', { fill: '#FFFFFF', opacity: 0.55, 'clip-path': 'url(#pnPat)' }, g);
     A.rib = el('g', { transform: 'translate(' + (c - 106) + ' 258)' }, g);
@@ -975,7 +1035,8 @@
   var truck = el('g', { opacity: 0 }, land);
   (function (g) {
     rect(g, { x: -46, y: -26, width: 62, height: 20, fill: '#7E6A52', stroke: INK, 'stroke-width': 1 });
-    for (var r = 0; r < 2; r++) for (i = 0; i < 4; i++) { rect(g, { x: -44 + i * 15, y: -34 - r * 7, width: 14, height: 8, rx: 2, fill: '#FBFAF5', stroke: '#8C826E', 'stroke-width': 0.5 }); rect(g, { x: -44 + i * 15, y: -31 - r * 7, width: 14, height: 2, fill: '#E9C352' }); }
+    // the truck runs from 2019 on and carries Vital Urea: yellow packs with the green band
+    for (var r = 0; r < 2; r++) for (i = 0; i < 4; i++) { rect(g, { x: -44 + i * 15, y: -34 - r * 7, width: 14, height: 8, rx: 2, fill: '#E7B826', stroke: '#8C6A1A', 'stroke-width': 0.5 }); rect(g, { x: -44 + i * 15, y: -29 - r * 7, width: 14, height: 1.8, fill: '#3E8E41' }); }
     path(g, 'M16 -6 L16 -28 L32 -28 L40 -16 L40 -6Z', '#2E5E8A', INK, 1); rect(g, { x: 22, y: -25, width: 11, height: 8, fill: '#BFD6DE' });
     [-32, -8, 30].forEach(function (wx) { el('circle', { cx: wx, cy: -5, r: 6, fill: INK }, g); el('circle', { cx: wx, cy: -5, r: 2.4, fill: '#9A9488' }, g); });
   })(truck);
@@ -984,7 +1045,9 @@
   var dust = el('g', {}, land), PUFF = [];
   for (i = 0; i < 18; i++) PUFF.push({ c: el('circle', { r: 0, fill: '#E3D3B0', opacity: 0 }, dust), t: -9 });
   // birds over the land
-  var flock = el('g', { fill: 'none', stroke: '#3B3428', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, svg), BIRDS = [];
+  // the birds fly behind the land, so they pass behind a close-up, not across it (8 Dec 2026)
+  var flock = el('g', { fill: 'none', stroke: '#3B3428', 'stroke-width': 1.6, 'stroke-linecap': 'round' }), BIRDS = [];
+  svg.insertBefore(flock, land);
   for (i = 0; i < 5; i++) BIRDS.push({ p: el('path', {}, flock), o: [-i * 16, (i % 2 ? 1 : -1) * i * 5], ph: i });
 
   // ---------- Camera ----------
