@@ -22,6 +22,18 @@
     if (text !== undefined) n.textContent = text;
     return n;
   }
+  /* A text that holds [words](address) gets those words as a link (9 Dec 2026, links of the Products text review).
+     Text nodes only, so no markup in the data can reach the page. */
+  function rich(tag, cls, text) {
+    var n = el(tag, cls), re = /\[([^\]]+)\]\(([^)\s]+)\)/g, at = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > at) n.appendChild(document.createTextNode(text.slice(at, m.index)));
+      var a = el('a', '', m[1]); a.href = m[2]; n.appendChild(a);
+      at = re.lastIndex;
+    }
+    if (at < text.length) n.appendChild(document.createTextNode(text.slice(at)));
+    return n;
+  }
   function svgEl(tag, attrs) {
     var n = document.createElementNS(SVGNS, tag);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -47,7 +59,7 @@
   /* ---------- 2. Soil cross-section ---------- */
   var SOIL = {
     n: {
-      tab: 'tab-n', kicker: 'Nitrogen · nutrient 1 of 3', stdName: 'Urea', vanName: 'Vital Urea', slug: 'vital-urea',
+      tab: 'tab-n', kicker: 'Nitrogen · nutrient 1 of 3', stdName: 'Nitrogen loss from urea', vanName: 'Vital Urea', slug: 'vital-urea',
       std: {
         head: 'Nitrogen lost to the air and to water',
         text: ['In soil with a pH above 8, part of the nitrogen from urea left on the soil surface is lost to the air as ammonia before the crop can use it.',
@@ -56,29 +68,27 @@
       },
       van: {
         head: 'Vital Urea is urea coated with sulfur', spec: 'N 32% min · S 13% min',
-        text: ['Volatilisation is the loss of nitrogen to the air as ammonia. The coating reduces how much nitrogen is exposed to volatilisation at any one time. The coating does not stop volatilisation.',
+        text: ['Volatilisation is the loss of nitrogen to the air as ammonia. A coating reduces how much nitrogen is open to volatilisation at any one time. The coating of Vital Urea does not stop volatilisation.',
           'In our field observation, the nitrogen is released over several days after the first irrigation.',
           'The sulfur stays where the granule was placed and oxidises there. In the soil, bacteria oxidise the elemental sulfur to sulfate. Sulfate is the form of sulfur that roots take up.',
           'Pakistan Patent 144684 covers the coating of Vital Urea. The patent was granted in 2026.'],
-        cap: 'The drawing shows Vital Urea granules in the same place as the urea granules. In our field observation, nitrogen leaves each granule over several days. Some nitrogen is still lost to the air and to water. The coating does not stop volatilisation.'
+        cap: 'The drawing shows Vital Urea granules in the same place as the urea granules. In our field observation, nitrogen is released from each granule over several days. Some nitrogen is still lost to the air and to water. The coating does not stop volatilisation.'
       }
     },
     p: {
-      tab: 'tab-p', kicker: 'Phosphate · nutrient 2 of 3', stdName: 'DAP', vanName: 'Green Phosphate', slug: 'green-phosphate',
+      tab: 'tab-p', kicker: 'Phosphate · nutrient 2 of 3', stdName: 'Phosphate bound by calcium', vanName: 'Green Phosphate', slug: 'green-phosphate',
       std: {
         head: 'Phosphate bound by calcium',
-        text: ['The drawing compares Green Phosphate with diammonium phosphate (DAP). The soil around a DAP granule stays alkaline.',
-          'In soil above pH 8 that contains free lime, phosphate dissolving from a granule meets calcium within a few centimetres.',
+        text: ['The drawing compares Green Phosphate with diammonium phosphate (DAP).',
+          'In calcareous soil, phosphate dissolving from a granule meets calcium within a few centimetres.',
           'In calcareous soil, calcium reacts with a large part of the applied phosphate. Over time, the reaction turns the phosphate into forms that dissolve very slowly. The root can then take up very little of it. These forms dissolve least at the high pH of calcareous soil.'],
         cap: 'The drawing shows a DAP granule in the soil. Phosphate that dissolves from the granule meets calcium within a few centimetres.'
       },
       van: {
-        head: 'Green Phosphate has acidic, humic-coated granules', spec: 'N 6% · P₂O₅ 32%',
-        text: ['Green Phosphate is granulated in an acidic mix and coated with humic material.',
-          'The soil around each Green Phosphate granule is acidic at first. This acidic zone is a few centimetres wide.',
-          'Green Phosphate is designed so that the acidic zone slows the reaction of phosphate with calcium during the weeks a root needs to reach the granule.',
-          'The acidic zone does not change the result of a soil test.'],
-        cap: 'The drawing shows a Green Phosphate granule with its black humic coating. The dashed ring marks the acidic zone around the granule. Some phosphate is still bound by calcium, later than in the drawing of DAP.'
+        head: 'Green Phosphate has humic-coated granules', spec: 'N 6% · P₂O₅ 32%',
+        text: ['Green Phosphate granules are coated with humic acid.',
+          'The humic coating binds calcium in the soil around each granule. As a result, less of the phosphate from Green Phosphate is bound by calcium.'],
+        cap: 'The drawing shows a Green Phosphate granule with its black humic coating. Calcium still binds some of the phosphate.'
       }
     },
     k: {
@@ -92,8 +102,8 @@
       },
       van: {
         head: 'Vital Potash is potash coated with boron', spec: 'N 11% · K₂O 44%',
-        text: ['Vital Potash is a fully water-soluble potash fertiliser. It is applied through irrigation water. This method is called fertigation.',
-          'Apply Vital Potash at the stages your crop plan gives.',
+        text: ['Vital Potash is a water-soluble potash fertiliser. In every crop plan except date palm, it is applied through irrigation water. This method is called fertigation.',
+          'Apply Vital Potash at the stages given in [our crop plan for your crop](crops.html).',
           'Each granule carries boron in 2 forms. Sodium borate releases boron quickly. Calcium borate releases boron slowly.'],
         cap: 'The drawing shows Vital Potash granules in irrigation water. The granule at the top left shows the 2 forms of boron.'
       }
@@ -118,7 +128,7 @@
     ],
     'p-van': [
       { kind: 'p', dur: 8, per: 2, paths: [[[272, 318], [282, 320], [292, 325]], [[270, 330], [280, 334], [294, 328]], [[262, 304], [278, 308], [292, 322]]] },
-      { kind: 'p', dur: 14, per: 1, stick: true, paths: [[[262, 322], [236, 300], [212, 280]], [[262, 322], [292, 350], [318, 374]]] }
+      { kind: 'p', dur: 5, per: 1, stick: true, paths: [[[262, 322], [236, 300], [212, 280]], [[262, 322], [292, 350], [318, 374]]] }
     ],
     'k-std': [
       { kind: 'k', dur: 9, per: 1, paths: [[[150, 330], [240, 350], [338, 332]], [[330, 450], [390, 440], [440, 420]], [[610, 420], [570, 440], [520, 440]], [[650, 360], [620, 350], [580, 340]], [[380, 250], [400, 280], [400, 300]], [[690, 250], [650, 258], [600, 262]]] }
@@ -228,7 +238,7 @@
       spec.hidden = !van; spec.textContent = van ? 'Declared analysis: ' + c.spec : '';
       var text = $('#soilText');
       while (text.firstChild) text.removeChild(text.firstChild);
-      c.text.forEach(function (p) { text.appendChild(el('p', '', p)); });
+      c.text.forEach(function (p) { text.appendChild(rich('p', '', p)); });
       $('#soilCap').textContent = c.cap;
       var prod = $('#soilProduct');
       prod.hidden = !van;
@@ -266,7 +276,8 @@
   // Nutrient family colours from the brand master (N, P, K, NPK, micronutrients, biologicals). The brand master gives none for
   // secondary nutrients; ochre is used for them until Tahir sets one.
   var FAM = { N: '#2F7D3F', P: '#00598E', K: '#0F7A72', NPK: '#D2751A', MICRO: '#6E4A8E', SEC: '#A8791C', BIO: '#7A5230' };
-  var METHODS = [['broadcast', 'Broadcast'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar']];
+  // 9 Dec 2026 (Tahir's answers 28 and 55): "Foliar spray", and a fourth choice for side-dressing or band placement.
+  var METHODS = [['broadcast', 'Broadcast'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar spray'], ['sideband', 'Side-dressing or band placement']];
   function methodsOf(b) { return b.filters; }
   var MARK = { N: ['N', '#E6BE3C', '#FFFFFF'], P: ['P', '#1F1B18', '#7A5638'], K: ['K', '#8D979C', '#EFE2BF'], NPK: ['NPK', '#2D5A3C', '#EFE2BF'], MICRO: ['Zn', '#855610', '#EDE6D3'], SEC: ['S', '#C88A2E', '#F7EDCF'], BIO: ['OM', '#3A2A1A', '#8A6B4A'] };
   function markSvg(cat, cls) {
@@ -376,7 +387,9 @@
       body.appendChild(el('span', 'card__name', b.name));
       body.appendChild(el('span', 'card__analysis', b.analysis));
       var tags = el('span', 'card__tags');
-      if (b.filters.length) METHODS.forEach(function (m) { if (b.filters.indexOf(m[0]) > -1) tags.appendChild(el('span', 'tag', m[1])); });
+      // A card with its own tag list (data field tags) shows it, in the order of its Application row (Part 2.5 of the proposal).
+      if (b.tags) b.tags.forEach(function (m) { tags.appendChild(el('span', 'tag', m)); });
+      else if (b.filters.length) METHODS.forEach(function (m) { if (b.filters.indexOf(m[0]) > -1) tags.appendChild(el('span', 'tag', m[1])); });
       else b.methods.forEach(function (m) { tags.appendChild(el('span', 'tag', m)); });
       body.appendChild(tags);
       body.appendChild(el('span', 'card__more', 'Technical details'));
@@ -397,7 +410,7 @@
       gridEl.appendChild(li);
       if (V.observe) V.observe(li, i);
     });
-    if (params.method && /^(broadcast|fertigation|foliar)$/.test(params.method)) filter.method = params.method;
+    if (params.method && /^(broadcast|fertigation|foliar|sideband)$/.test(params.method)) filter.method = params.method;
     if (params.cat && catLabel(params.cat) !== params.cat) filter.cat = params.cat;
     applyFilter();
   }
@@ -408,11 +421,11 @@
     s.appendChild(el('h3', 'd__h', title));
     return s;
   }
-  function nutrientTable(rows, unit, caption) {
+  function nutrientTable(rows, unit, caption, colHead) {
     var wrap = el('div', 'd__scroll'), t = el('table', 'd__table');
     if (caption) t.appendChild(el('caption', '', caption));
     var th = el('thead'), tr = el('tr');
-    tr.appendChild(el('th', '', 'Nutrient'));
+    tr.appendChild(el('th', '', colHead || 'Nutrient'));
     var h2 = el('th', 'num', 'Declared, ' + unit); tr.appendChild(h2); th.appendChild(tr); t.appendChild(th);
     var tb = el('tbody');
     rows.forEach(function (r) {
@@ -440,22 +453,32 @@
     top.appendChild(tt); dBody.appendChild(top);
 
     var about = el('div', 'd__about');
-    b.about.forEach(function (p) { about.appendChild(el('p', '', p)); });
+    b.about.forEach(function (p) { about.appendChild(rich('p', '', p)); });
     dBody.appendChild(about);
 
-    var s1 = section('Declared analysis by nutrient');
-    if (b.grades) b.grades.forEach(function (g) { s1.appendChild(nutrientTable(g.nutrients, b.unit, g.name)); });
-    else s1.appendChild(nutrientTable(b.nutrients, b.unit));
-    s1.appendChild(el('p', 'note', 'The percentages are as declared on the bag or in the library.'));
+    // 9 Dec 2026, row 47: the 4 drawers of soil health and biologicals declare ingredients as well as nutrients.
+    var bio = b.cat === 'BIO';
+    var s1 = section(bio ? 'Declared analysis' : 'Declared analysis by nutrient');
+    var colHead = bio ? 'Nutrient or ingredient' : 'Nutrient';
+    if (b.grades) b.grades.forEach(function (g) { s1.appendChild(nutrientTable(g.nutrients, b.unit, g.name, colHead)); });
+    else s1.appendChild(nutrientTable(b.nutrients, b.unit, '', colHead));
+    s1.appendChild(el('p', 'note', 'The percentages are those that we declare for this product.'));
+    if (b.analysisNote) s1.appendChild(el('p', 'note', b.analysisNote));   // nutrients named with no amount declared (rows 53, 60, 70)
     dBody.appendChild(s1);
 
     var s2 = section('Form, packs and method');
     var dl = el('dl', 'd__dl');
-    function row(k, v) { if (!v) return; dl.appendChild(el('dt', '', k)); dl.appendChild(el('dd', '', v)); }
-    row('Physical form', b.form);
+    function row(k, v, extra) {
+      if (!v) return;
+      dl.appendChild(el('dt', '', k));
+      var dd = el('dd', '', v);
+      if (extra) dd.appendChild(el('p', 'note', extra));   // a definition directly under the row (rows 106 and 107)
+      dl.appendChild(dd);
+    }
+    row(b.formLabel || 'Physical form', b.form);
     row('Pack sizes', b.packs.join(' · '));
-    row('Application', b.methods.join(b.methods.length && /\.$/.test(b.methods[0]) ? ' ' : ' · '));
-    row('Crop stages on the product card', b.stages.join(' · '));
+    row('Application', b.methods.join(b.methods.length && /\.$/.test(b.methods[0]) ? ' ' : ' · '), b.methodsNote);
+    row('Crop stages in our crop plans', b.stages.join(' · '));   // an empty list leaves the row out (row 93)
     s2.appendChild(dl); dBody.appendChild(s2);
 
     if (b.stageList || b.guidance.length || b.wheat.length) {
@@ -469,15 +492,14 @@
       }
       if (b.guidance.length) {
         var gp = el('div', 'd__p');
-        b.guidance.forEach(function (x) { gp.appendChild(el('p', '', x)); });
+        b.guidance.forEach(function (x) { gp.appendChild(rich('p', '', x)); });
         s3.appendChild(gp);
       }
       if (b.wheat.length) {
-        s3.appendChild(el('p', 'note d__between', 'The product card and the wheat plan can give different crop stages. The wheat plan lists every crop stage at which the plan uses this product.'));
         var wrap = el('div', 'd__scroll'), t = el('table', 'd__table');
         t.appendChild(el('caption', '', 'Stages in the wheat plan'));
         var th = el('thead'), tr = el('tr');
-        ['Stage', 'Rate per acre', 'Method', 'Pack'].forEach(function (x) { tr.appendChild(el('th', '', x)); });
+        ['Stage', 'Dose per acre', 'Method', 'Pack'].forEach(function (x) { tr.appendChild(el('th', '', x)); });
         th.appendChild(tr); t.appendChild(th);
         var tb = el('tbody');
         b.wheat.forEach(function (w) { var r = el('tr'); w.forEach(function (x) { r.appendChild(el('td', '', x)); }); tb.appendChild(r); });
@@ -510,7 +532,7 @@
     /* White label: Tahir ruled on 24 Nov 2026 that every one of our own formulations can be made under a partner's brand. */
     var wl = el('p', 'd__wl note');
     wl.appendChild(document.createTextNode(b.slug === 'sop' ? 'This product can also be supplied under your brand. ' : 'This formulation can also be made under your brand. '));
-    var wla = el('a', '', 'See how we make products for partner brands.');
+    var wla = el('a', '', b.slug === 'sop' ? 'See how we work with partner brands.' : 'See how we make products for partner brands.');
     wla.href = 'partner/index.html#library';
     wl.appendChild(wla); act.appendChild(wl);
     dBody.appendChild(act);

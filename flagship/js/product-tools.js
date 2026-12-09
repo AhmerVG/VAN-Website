@@ -107,14 +107,19 @@
       var strawK = c.resK != null ? c.resK * tonnes : null;
       var h = bar('K₂O in the bags you apply', k, Math.max(k, grainK == null ? 1 : grainK, (grainK || 0) + (strawK || 0)), '#2D5A3C');
       h += '<p class="pt-cap pt-mt-s">The bags you apply also carry ' + fmt(n) + ' kg of nitrogen.</p>';
+      /* PP rows VK9 and B11 (9 Dec 2026): the note names both figures; the 2 wheat sentences are true of the wheat plan only. */
+      h += '<p class="pt-cap pt-mt-s">The K₂O and the nitrogen shown above are the amounts in Vital Potash only.' +
+        (crop === 'wheat' ? ' Under VAN’s wheat plan, you also apply Fusion Potash at land preparation and sowing. You also apply VL-Potash Liquid as a foliar spray.' : '') + '</p>';
       if (grainK !== null) {
         h += bar('Estimated K₂O taken out in the harvested ' + esc(name) + ', at ' + fmt(maunds) + ' maunds per acre', grainK, Math.max(k, grainK, grainK + (strawK || 0)), '#C88A2E');
-        if (strawK !== null) h += bar('Estimated K₂O taken out if the ' + esc(c.resLabel.toLowerCase()) + ' is also removed', grainK + strawK, Math.max(k, grainK + strawK), '#7A5A43');
+        /* PP row VK10: wheat straw (bhoosa) "is"; maize and sunflower stalks (stover) "are". */
+        var stalks = c.resLabel && /stalks/i.test(c.resLabel);
+        if (strawK !== null) h += bar('Estimated K₂O taken out in the harvested ' + esc(name) + ' and the ' + (stalks ? 'stalks' : 'straw') + ' together, if the ' + esc(c.resLabel.toLowerCase()) + (stalks ? ' are' : ' is') + ' also removed', grainK + strawK, Math.max(k, grainK + strawK), '#7A5A43');
         h += '<p class="pt-cap pt-mt-s">K₂O taken out is estimated from published values per tonne of harvest from the International Plant Nutrition Institute (IPNI). These are reference values, not measurements from Pakistani fields.</p>';
       } else {
         h += '<p class="pt-cap pt-mt-s">There is no published figure for the K₂O taken out by ' + esc(name) + ', so only the K₂O in your bags is shown.</p>';
       }
-      h += '<p class="pt-cap pt-mt-s">Across Pakistan, far less potash is applied than nitrogen. In 2023, Pakistan applied 83 kg of nitrogen for every 1 kg of potash (K₂O) (FAOSTAT). In the fiscal year 2024-25, potash (K₂O) was 1% of the fertiliser nutrients applied in Pakistan (NFDC Fertilizer Review 2024-25).</p>';
+      h += '<p class="pt-cap pt-mt-s">Across Pakistan, far less potash is applied than nitrogen. In 2023, Pakistan applied 83 kg of nitrogen for every 1 kg of K₂O (FAOSTAT). In the fiscal year 2024-25, K₂O was 1% of the fertiliser nutrients applied in Pakistan (NFDC Fertilizer Review 2024-25).</p>';
       q('bars').innerHTML = h;
     }
     box.querySelector('#fs-vp-crop').addEventListener('change', function (e) {
@@ -147,20 +152,25 @@
         q('soil').classList.remove('pt-muted');
         q('soil').innerHTML = 'In ' + esc(d.name) + ', the median soil pH in the Punjab soil testing programme was <b>' + ph.toFixed(2) + '</b>' +
           (d.pBand ? ', and available phosphorus was rated <b>' + esc(d.pBand) + '</b>' : '') + ', from ' + d.n.toLocaleString('en-PK') + ' samples.' +
-          (ph !== undefined && ph >= 7.5 ? ' Above pH 7.5, in soil with free lime, phosphate dissolving from a granule meets calcium within a few centimetres and drops out of solution before a root reaches it. This is where the phosphate from a bag of DAP goes.' : ' At this pH, calcium fixation is slower, but the acidic zone around the granule still matters on soil that contains lime.') +
+          /* PP rows T3, T4 and D2 (9 Dec 2026): 1 text for every district, with no pH test. */
+          ' Punjab’s soil is calcareous. In calcareous soil, calcium reacts with a large part of the applied phosphate. Over time, the reaction turns the phosphate into forms that dissolve very slowly. The root can then take up very little of it.' +
           ' <a href="' + pre + 'soil.html">See the full district figures in the Soil Atlas.</a>';
       } else {
         q('soil').classList.add('pt-muted');
         q('soil').textContent = 'Choose your district to see its median soil pH and phosphorus rating from the Punjab soil testing programme. A district median does not describe any single field.';
       }
       box.querySelectorAll('[data-bag]').forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-bag')) === bag); });
-      q('carry').innerHTML = 'By its declared analysis (6:32:0), a ' + bag + ' kg bag of Green Phosphate carries <b class="fig">' + fmt(bag * 0.32) + ' kg of P₂O₅</b> and <b class="fig">' + fmt(bag * 0.06) + ' kg of nitrogen</b>. A 50 kg bag of Fusion Phosphate (TSP) carries 23 kg of P₂O₅, no nitrogen and no coating. On each crop’s plan page you can switch between Green Phosphate and Fusion Phosphate.';
-      q('svg').innerHTML = '<svg viewBox="0 0 320 120" class="pt-svg" role="img" aria-label="1 granule with an acidic zone around it in alkaline soil">' +
+      /* PP row B13 (answer 64): the P₂O₅ figure of this sentence only takes 1 decimal place, with ".0" dropped (50 kg: 16; 35 kg: 11.2).
+         The shared fmt above does not change. */
+      var p2o5 = String(Math.round(bag * 0.32 * 10) / 10);
+      q('carry').innerHTML = 'By its declared analysis (6:32:0), a ' + bag + ' kg bag of Green Phosphate carries <b class="fig">' + p2o5 + ' kg of P₂O₅</b> and <b class="fig">' + fmt(bag * 0.06) + ' kg of nitrogen</b>. A 50 kg bag of Fusion Phosphate (TSP) carries 23 kg of P₂O₅ and no nitrogen. Fusion Phosphate granules are not coated. On each crop’s plan page you can switch between Green Phosphate and Fusion Phosphate.';
+      /* PP rows D1, T9 to T12: the pale circle of radius 42 and its label leave the drawing; the ring is labelled "Humic coating". */
+      q('svg').innerHTML = '<svg viewBox="0 0 320 120" class="pt-svg" role="img" aria-label="1 Green Phosphate granule with its humic coating, in calcareous soil">' +
         '<rect width="320" height="120" fill="#EFE6DA"/>' +
-        '<text x="10" y="18" font-size="11" fill="#7A5A43" ' + F + '>calcareous soil' + (ph ? ', pH ' + ph.toFixed(1) : ', above pH 8') + '</text>' +
-        '<circle cx="160" cy="66" r="42" fill="#F3E6CC" opacity=".9"/><circle cx="160" cy="66" r="14" fill="#7A5A43"/>' +
+        '<text x="10" y="18" font-size="11" fill="#7A5A43" ' + F + '>Calcareous soil</text>' +
+        '<circle cx="160" cy="66" r="14" fill="#7A5A43"/>' +
         '<circle cx="160" cy="66" r="18" fill="none" stroke="#2D5A3C" stroke-width="3"/>' +
-        '<text x="160" y="118" font-size="10.5" fill="#6B6A62" text-anchor="middle" ' + F + '>acidic zone, only a few centimetres around the granule</text></svg>';
+        '<text x="160" y="118" font-size="10.5" fill="#6B6A62" text-anchor="middle" ' + F + '>Humic coating</text></svg>';
     }
     box.querySelector('#fs-gp-district').addEventListener('change', function (e) { district = e.target.value; draw(); });
     box.querySelectorAll('[data-bag]').forEach(function (b) { b.addEventListener('click', function () { bag = Number(b.getAttribute('data-bag')); draw(); }); });
