@@ -226,7 +226,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var M = [].slice.call(list.querySelectorAll('.chrono__item')).map(function (li) {
     var g = li.querySelector('.chrono__glyph');
-    return { glyph: g ? g.outerHTML : '', year: li.querySelector('.chrono__year').textContent.trim(), title: li.querySelector('.chrono__title').textContent.trim(), body: li.querySelector('.chrono__body').textContent.trim() };
+    return { glyph: g ? g.outerHTML : '', year: li.querySelector('.chrono__year').textContent.trim(), title: li.querySelector('.chrono__title').textContent.trim(), body: li.querySelector('.chrono__body').textContent.trim(), html: li.querySelector('.chrono__body').innerHTML.trim() };
   });
   if (!M.length) return;
   var row = $('csRow'), years = $('csYears'), slide = $('csSlide');
@@ -240,7 +240,7 @@
   function show(n) {
     cur = (n + M.length) % M.length; var m = M[cur];
     $('csPic').innerHTML = m.glyph; $('csYear').textContent = m.year; $('csYear').classList.toggle('is-long', m.year.length > 4);
-    $('csTitle').textContent = m.title; $('csBody').textContent = m.body;
+    $('csTitle').textContent = m.title; $('csBody').innerHTML = m.html;
     [rowB, yearB].forEach(function (set) { set.forEach(function (b, i) { b.classList.toggle('is-done', i <= cur); b.classList.toggle('is-on', i === cur); }); });
     $('csFill').style.width = (cur / (M.length - 1) * 100) + '%';
     slide.classList.remove('is-in'); void slide.offsetWidth; slide.classList.add('is-in');

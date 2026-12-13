@@ -1,4 +1,5 @@
-/* About page, 8 Dec 2026 (Tahir approved, by panel). Made from the test file about-chrono.js in the concepts folder.
+/* About page, 13 Dec 2026: the 2016 to 2018 soil testing card is replaced by 2018 Vital Green, after the 2017 card (Tahir, by panel).
+   About page, 8 Dec 2026 (Tahir approved, by panel). Made from the test file about-chrono.js in the concepts folder.
    Second approval, later on 8 Dec 2026 (by panel): the shop sign "Vital Agri Center", the real VAN packs, no Vital Urea in the
    2017 shop, "Patent No. 144684", "VAN" on the 2023 gate and "LAB 336" on the 2025 seal.
    Concept B: the chronology of the About page as 1 drawn landscape that grows from 2009 to 2026.
@@ -21,8 +22,8 @@
    2009 the research farm: trial plots that grow, ripen and are cut each season, water, a researcher, a weather station;
    2010 the company and the land: papers stamped, the land surveyed, pegs going in; 2011 the plant built by a crane, then
    the first blend made (loader, elevator, mixing drum, bag) with a lens on the blend; 2014 the coating drum with a lens on
-   1 granule; about 2016 to 2018 the soil testing programme: sampling with an auger, 36 district workbooks, a pH lens;
-   2017 a Vital Agri Center with a farmer on a motorbike; 2019 Vital Urea: the sulfur coating, and a lens on its release in
+   1 granule; 2017 a Vital Agri Center with a farmer on a motorbike; 2018 Vital Green, the farmer service arm: a field
+   adviser and farmers in tomato rows, crates stacking under a green shade (13 Dec 2026, replaces the soil testing programme); 2019 Vital Urea: the sulfur coating, and a lens on its release in
    the soil; 2023 potassium from the ash of a supplier's boiler, 10 grains of ash in for 1 of potassium out; 2025 the
    accredited laboratory with 21 tubes, 8 with gold caps; 2026 the patent and the biological laboratory with a microscope lens.
    Each part moves only while it is built and on screen (ANIM). Parts 1 and 2 are built in front of the reader when the
@@ -41,7 +42,7 @@
   function el(n, a, host) { var e = document.createElementNS(NS, n), k; for (k in a) e.setAttribute(k, a[k]); if (host) host.appendChild(e); return e; }
   var INK = '#171A16', CREAM = '#F7F4EE', WALL = '#EDE6D3', ROOF = '#8A6B4A', GREEN = '#2D5A3C', LEAF = '#3F7F4E', GOLD = '#D9AE5C', SOIL = '#BCA279';
   var W = 3200, H = 360, GY = 300, CX = [230, 540, 840, 1150, 1450, 1760, 2060, 2370, 2680, 2990];
-  var NUM = [2009, 2010, 2011, 2014, 2016, 2017, 2019, 2023, 2025, 2026];
+  var NUM = [2009, 2010, 2011, 2014, 2017, 2018, 2019, 2023, 2025, 2026];
   var WORDS = [].slice.call(document.querySelectorAll('#csList .chrono__body')).map(function (b) { return b.textContent.trim().split(/\s+/).length; });
   var i, j, x;
 
@@ -543,82 +544,7 @@
     C3.lens.setAttribute('opacity', (ph > 0.92 ? 1 - (ph - 0.92) / 0.08 : 1).toFixed(2));
   };
 
-  // 4. About 2016 to 2018: the Punjab soil testing programme. In a field, a sampler drives a soil auger at points along a zigzag;
-  //    a flag marks each point, and each core goes into a cloth bag. At the soil testing laboratory, the results are written up
-  //    in the district workbooks: 36 workbooks on the shelves fill 1 after another. Crates of sample bags stand under the window.
-  //    The lens shows a soil pH meter whose needle settles on the alkaline side, as it did for most of the samples. No numbers.
-  (function (g, c, n) {
-    var A = LIVE.soil = { flag: [], book: [] };
-    shadow(g, c - 5, 142);
-    // the field sits close to the laboratory, so the sampler stays clear of the text panel on a laptop screen (Tahir, 8 Dec 2026)
-    path(g, 'M' + (c - 108) + ' 276 L' + (c + 6) + ' 276 L' + (c + 10) + ' 298 L' + (c - 112) + ' 298Z', '#B39468', '#8D7550', 0.7);
-    for (i = 0; i < 22; i++) path(g, 'M' + F(c - 106 + i * 5.2) + ' ' + (279 + (i % 4) * 5) + ' l0.6 -3', null, '#C9A86A', 0.8);
-    var PTS = [[c - 96, 294], [c - 79, 281], [c - 62, 294], [c - 45, 281], [c - 28, 294], [c - 11, 281]];
-    path(g, 'M' + PTS.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L'), null, '#F7F4EE', 0.7).setAttribute('stroke-dasharray', '1.5 2.5');
-    PTS.forEach(function (p) { var fg = el('g', {}, g); path(fg, 'M' + p[0] + ' ' + p[1] + ' V' + (p[1] - 9), null, '#5B4630', 0.9); el('path', { d: 'M' + p[0] + ' ' + (p[1] - 9) + ' l5 1.8 l-5 1.8z', fill: '#2E6FA3' }, fg); A.flag.push(fg); });
-    // the sampler, his auger and the cloth bag at his side
-    var S = A.man = el('g', {}, g);
-    path(S, 'M-9 297 L-11 289 Q-8 286 -5 289 L-6 297Z', '#EFE6D2', '#8C826E', 0.5);
-    A.aug = el('g', {}, S);
-    path(A.aug, 'M6 298 V276', null, '#5B6360', 1.3);
-    A.core = rect(A.aug, { x: 5.1, y: 293, width: 1.8, height: 5, fill: '#7A5534', opacity: 0 });
-    A.bar = path(A.aug, 'M1 276 H11', null, '#3A3F3C', 1.6);
-    A.p = person(S, 0, '#C8B88E', '#E9E2D2', 10);
-    at(S, PTS[2][0] - 6, PTS[2][1] - 298, 1);
-    // the soil testing laboratory: shelves of district workbooks behind the window; crates of sample bags under it
-    rect(g, { x: c + 2, y: 238, width: 128, height: 60, fill: WALL, stroke: INK, 'stroke-width': 1.2 });
-    rect(g, { x: c - 2, y: 232, width: 136, height: 7, fill: '#9AA9AB', stroke: INK, 'stroke-width': 1 });
-    rect(g, { x: c + 12, y: 245, width: 82, height: 39, fill: '#5A4E40', stroke: INK, 'stroke-width': 0.8 });
-    var BC = ['#2D5A3C', '#8A3F2E', '#2E5E8A'];
-    for (j = 0; j < 3; j++) {
-      rect(g, { x: c + 14, y: 257 + j * 12, width: 78, height: 1.4, fill: '#8A6B4A' });
-      for (i = 0; i < 12; i++) A.book.push({ c: rect(g, { x: F(c + 16 + i * 6.3), y: 248 + j * 12, width: 4.6, height: 9, fill: BC[(i + j) % 3], stroke: '#2A2621', 'stroke-width': 0.3 }), f: BC[(i + j) % 3], on: true });
-    }
-    rect(g, { x: c + 104, y: 262, width: 18, height: 36, fill: '#6B5A48', stroke: INK, 'stroke-width': 0.8 });
-    for (i = 0; i < 3; i++) {
-      var cx0 = c + 16 + i * 27;
-      for (j = 0; j < 4; j++) path(g, 'M' + F(cx0 + 2 + j * 5.5) + ' 291 L' + F(cx0 + 2.6 + j * 5.5) + ' 286 Q' + F(cx0 + 4.6 + j * 5.5) + ' 284 ' + F(cx0 + 6.6 + j * 5.5) + ' 286 L' + F(cx0 + 7.2 + j * 5.5) + ' 291Z', ['#EFE6D2', '#E5D8BC', '#F3ECDD'][j % 3], '#8C826E', 0.4);
-      rect(g, { x: cx0, y: 289, width: 25, height: 9, fill: '#A1825A', stroke: INK, 'stroke-width': 0.6 });
-    }
-    // the lens: a soil pH meter. Its scale runs from acid (red) through neutral (green) to alkaline (blue and purple).
-    var LX = c + 64, LY = 205, GY2 = LY + 5, Z = lens(g, LX, LY, 22, c + 50, 252);
-    rect(Z.g, { x: LX - 15, y: LY - 12, width: 30, height: 22, rx: 4, fill: '#DCE3E2', stroke: '#5B6360', 'stroke-width': 0.6 });
-    ['#C0392B', '#E08A3C', '#5C9A57', '#2E6FA3', '#6A4C93'].forEach(function (col, k) {
-      var a0 = Math.PI + k * Math.PI / 5, a1 = a0 + Math.PI / 5;
-      path(Z.g, 'M' + F(LX + Math.cos(a0) * 11) + ' ' + F(GY2 + Math.sin(a0) * 11) + ' A11 11 0 0 1 ' + F(LX + Math.cos(a1) * 11) + ' ' + F(GY2 + Math.sin(a1) * 11), null, col, 3);
-    });
-    A.needle = path(Z.g, '', null, INK, 0.9);
-    circ(Z.g, LX, GY2, 1.4, INK);
-    // the meter's probe stands in a cup of soil below it
-    path(Z.g, 'M' + (LX - 5) + ' ' + (LY + 11.5) + ' L' + (LX + 5) + ' ' + (LY + 11.5) + ' L' + (LX + 4) + ' ' + (LY + 17) + ' L' + (LX - 4) + ' ' + (LY + 17) + 'Z', '#8A6A48', '#5B6360', 0.5);
-    path(Z.g, 'M' + (LX + 1.5) + ' ' + (LY + 10) + ' V' + (LY + 15), null, '#3A3F3C', 0.9);
-    ANIM[n] = function (t) {
-      // the sampler: 3 seconds at each of the 6 points (walk, drive the auger, lift the core, drop it in the bag), then back
-      var T = t % 20, k = -1, u = 0, x2, y2, walk = false, dir = 1, v = -1;
-      if (T >= 18) { u = (T - 18) / 2; x2 = mix(PTS[5][0], PTS[0][0], ease(u)); y2 = mix(PTS[5][1], PTS[0][1], ease(u)); walk = true; dir = -1; }
-      else {
-        k = Math.floor(T / 3); u = (T % 3) / 3;
-        if (k > 0 && u < 0.3) { var w = ease(u / 0.3); x2 = mix(PTS[k - 1][0], PTS[k][0], w); y2 = mix(PTS[k - 1][1], PTS[k][1], w); walk = true; }
-        else { x2 = PTS[k][0]; y2 = PTS[k][1]; v = k === 0 ? u : (u - 0.3) / 0.7; }
-      }
-      at(A.man, x2 - 6 * dir, y2 - 298 - (walk ? Math.abs(Math.sin(t * 9)) * 0.5 : 0), dir);
-      stride(A.p, walk ? Math.sin(t * 9) * 2.4 : 0);
-      var top = 276, hw = 5, lift = 0;
-      if (v >= 0) { if (v < 0.6) { top = 276 + 6 * (v / 0.6); hw = 5 * Math.abs(Math.cos(t * 7)); } else if (v < 0.85) { top = 282 - 12 * ((v - 0.6) / 0.25); lift = 1; } else { top = 270; lift = 1 - (v - 0.85) / 0.15; } }
-      lean(A.p, walk ? 4 : v >= 0 && v < 0.6 ? 16 : 8);
-      A.aug.setAttribute('transform', 'translate(0 ' + F(top - 276) + ')');
-      A.bar.setAttribute('d', 'M' + F(6 - hw) + ' 276 H' + F(6 + hw));
-      op(A.core, lift);
-      A.flag.forEach(function (fg, z) { op(fg, T >= 18 ? 1 - u : (z < k || (z === k && v > 0.75)) ? 1 : 0); });
-      // the workbooks fill 1 after another over 9 seconds, stay full for 4, then the round starts again
-      var lit = Math.min(36, Math.floor(((t % 14) / 9) * 37));
-      A.book.forEach(function (b, z) { var on = z < lit; if (on !== b.on) { b.on = on; b.c.setAttribute('fill', on ? b.f : '#7E8C89'); } });
-      var tau = t % 6, tg = Math.PI * (1 + 4.3 / 6), an = tg + (Math.PI - tg) * Math.exp(-2.2 * tau) * Math.cos(5 * tau);
-      A.needle.setAttribute('d', 'M' + LX + ' ' + GY2 + ' L' + F(LX + Math.cos(an) * 9) + ' ' + F(GY2 + Math.sin(an) * 9));
-    };
-  })(P[4], CX[4], 4);
-
-  // 5. 2017: a Vital Agri Center, VAN's own farm shop: a green sign band with a leaf and the name "Vital Agri Center", a striped
+  // 4. 2017: a Vital Agri Center, VAN's own farm shop: a green sign band with a leaf and the name "Vital Agri Center", a striped
   //    awning that moves in the breeze, a crop plan chart on the wall, shelves of the real VAN packs and the shopkeeper at the
   //    counter. A lens shows 3 packs close up: Humi Grow, Vital Potash and Humi Grow Plus. Vital Urea came in 2019, so it is not
   //    in this shop (Tahir, 8 Dec 2026). A farmer rides up on his motorbike, the shop hand carries a Vital Potash pack out and loads it on the carrier, and the farmer rides away. Generic figures.
@@ -702,6 +628,79 @@
       var d = 'M' + (c - 90) + ' 248';
       for (var z = 0; z < 10; z++) d += ' q7.5 ' + F(4 + 1.3 * Math.sin(t * 3 + z * 0.9)) + ' 15 0';
       A.edge.setAttribute('d', d + 'Z');
+    };
+  })(P[4], CX[4], 4);
+
+  // 5. 2018: Vital Green, VAN's farmer service arm (Tahir, 13 Dec 2026). A field of tomato rows with a green shade at its edge.
+  //    A field adviser in a green kameez walks along the rows with a farmer, bends to look at a plant, and notes it on a board.
+  //    A second farmer carries a crate of picked tomatoes to the shade, where the stack of crates grows. The lens shows 1 crate
+  //    of red tomatoes close up. No words in the drawing. Generic figures.
+  (function (g, c, n) {
+    var A = LIVE.vgreen = { fruit: [], crate: [] };
+    shadow(g, c - 10, 140);
+    // the field: 4 rows of tomato plants
+    path(g, 'M' + (c - 128) + ' 272 L' + (c + 2) + ' 272 L' + (c + 8) + ' 298 L' + (c - 134) + ' 298Z', '#9C8456', '#7E6A44', 0.7);
+    for (j = 0; j < 4; j++) {
+      var ry = 277 + j * 6.2;
+      path(g, 'M' + (c - 128 - j * 1.5) + ' ' + F(ry + 2) + ' H' + (c + 2 + j * 1.5), null, '#7E6A44', 0.6);
+      for (i = 0; i < 9; i++) {
+        var px = c - 122 - j * 1.2 + i * 14.6, py = ry + 1.5;
+        path(g, 'M' + F(px) + ' ' + F(py) + ' l0 -6', null, '#3F7F4E', 1);
+        el('ellipse', { cx: F(px), cy: F(py - 6.5), rx: 4.6, ry: 3.4, fill: (i + j) % 2 ? '#3F7F4E' : '#4C8C57' }, g);
+        A.fruit.push(circ(g, F(px + 1.8), F(py - 5), 1.1, '#C8452F'));
+      }
+    }
+    // the shade: 4 posts and a green roof with the leaf of the card glyph; crates stack under it
+    rect(g, { x: c + 22, y: 246, width: 2.4, height: 52, fill: '#5B4630' });
+    rect(g, { x: c + 120, y: 246, width: 2.4, height: 52, fill: '#5B4630' });
+    path(g, 'M' + (c + 14) + ' 248 L' + (c + 130) + ' 248 L' + (c + 122) + ' 236 L' + (c + 22) + ' 236Z', GREEN, INK, 1);
+    el('path', { d: 'M' + (c + 66) + ' 245 q3 -8 12 -7 q-2 8 -12 7z', fill: GOLD }, g);
+    for (j = 0; j < 3; j++) for (i = 0; i < 4; i++) {
+      var cg = el('g', {}, g), x0 = c + 34 + i * 20, y0 = 287 - j * 11;
+      rect(cg, { x: x0, y: y0, width: 18, height: 10, fill: '#B9935E', stroke: INK, 'stroke-width': 0.6 });
+      for (var q = 0; q < 4; q++) circ(cg, x0 + 3 + q * 4, y0 + 2.2, 1.7, '#C8452F');
+      A.crate.push(cg);
+    }
+    // the adviser (green kameez, with a board) and the farmer who walks with him
+    A.adv = el('g', {}, g); A.ap = person(A.adv, 0, GREEN, null, 0);
+    A.board = rect(A.adv, { x: 3.5, y: 273, width: 5, height: 6.5, fill: '#F7F4EE', stroke: '#5B4630', 'stroke-width': 0.5 });
+    A.far = el('g', {}, g); A.fp = person(A.far, 0, '#EFE6D2', '#E9E2D2', 0);
+    // the second farmer, who carries a crate to the shade
+    A.car = el('g', {}, g); A.cp = person(A.car, 0, '#D9CDB0', '#E9E2D2', 0);
+    A.cc = el('g', {}, A.car); rect(A.cc, { x: -7, y: 262, width: 14, height: 7, fill: '#B9935E', stroke: INK, 'stroke-width': 0.5 });
+    for (i = 0; i < 3; i++) circ(A.cc, -4 + i * 4, 264, 1.5, '#C8452F');
+    // the lens: 1 crate of tomatoes
+    var LX = c + 80, LY = 186, Z = lens(g, LX, LY, 30, c + 76, 262);
+    rect(Z.g, { x: LX - 30, y: LY - 30, width: 60, height: 60, fill: '#E9DFC6' });
+    rect(Z.g, { x: LX - 24, y: LY - 4, width: 48, height: 24, fill: '#B9935E', stroke: INK, 'stroke-width': 0.9 });
+    for (i = 0; i < 3; i++) path(Z.g, 'M' + (LX - 24) + ' ' + (LY + 4 + i * 6) + ' H' + (LX + 24), null, '#8A6B4A', 0.6);
+    for (j = 0; j < 2; j++) for (i = 0; i < 5; i++) {
+      var tx = LX - 19 + i * 9.5 + (j % 2) * 4.5, ty = LY - 6 - j * 6;
+      circ(Z.g, tx, ty, 4.6, j ? '#D5553A' : '#C8452F', '#8E2E1E', 0.5);
+      path(Z.g, 'M' + F(tx - 1.6) + ' ' + F(ty - 4) + ' l1.6 1.2 l1.6 -1.2', null, '#3F7F4E', 0.9);
+    }
+    ANIM[n] = function (t) {
+      // 16 seconds: the adviser and the farmer walk along the rows, stop, the adviser bends to a plant and notes it, they walk back
+      var T = t % 16, ax, walk = false, dir = 1, bend = 0;
+      if (T < 4) { ax = mix(c - 120, c - 60, ease(T / 4)); walk = true; }
+      else if (T < 9) { ax = c - 60; bend = T < 7 ? 18 : 4; }
+      else if (T < 13) { ax = mix(c - 60, c - 120, ease((T - 9) / 4)); walk = true; dir = -1; }
+      else { ax = c - 120; }
+      at(A.adv, ax, walk ? -Math.abs(Math.sin(t * 9)) * 0.5 : 0, dir);
+      stride(A.ap, walk ? Math.sin(t * 9) * 2.4 : 0); lean(A.ap, bend);
+      op(A.board, T >= 7 && T < 9 ? 1 : 0.85);
+      at(A.far, ax - 12 * dir, walk ? -Math.abs(Math.sin(t * 9 + 1)) * 0.5 : 0, dir);
+      stride(A.fp, walk ? Math.sin(t * 9 + 1) * 2.4 : 0);
+      // the carrier: from the field to the shade with a crate, then back without it, every 8 seconds
+      var U = t % 8, cx2, back = false, carry = true;
+      if (U < 4) cx2 = mix(c - 4, c + 30, ease(U / 4)); else if (U < 4.6) { cx2 = c + 30; carry = U < 4.3; } else { cx2 = mix(c + 30, c - 4, ease((U - 4.6) / 3.4)); back = true; carry = false; }
+      at(A.car, cx2, -Math.abs(Math.sin(t * 8)) * 0.5, back ? -1 : 1);
+      stride(A.cp, Math.sin(t * 8) * 2.4); op(A.cc, carry ? 1 : 0);
+      // the stack under the shade grows crate by crate, then starts again
+      var shown = 4 + Math.floor((t % 24) / 2);
+      A.crate.forEach(function (cg, z) { op(cg, z < shown ? 1 : 0); });
+      // the fruit on the plants ripens and is picked in turn
+      A.fruit.forEach(function (f, z) { op(f, ((t * 2 + z * 1.7) % 12) < 9 ? 1 : 0.15); });
     };
   })(P[5], CX[5], 5);
 
