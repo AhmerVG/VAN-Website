@@ -34,3 +34,4 @@
 .ss-bar__v { text-align: right; font-size: 14px; }
 .ss-bar.on .ss-bar__n { font-weight: 700; }
 @media (max-width: 600px) { .ss-bar { grid-template-columns: 110px minmax(0, 1fr) 44px; font-size: 13px; } .ss-map .ss-n { display: none; } .ss-map .ss-v { font-size: 17px; } .ss-map .ss-pl { font-size: 22px; } }
+.ss-tabletitle { margin: 6px 0 12px; }
