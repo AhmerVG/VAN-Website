@@ -299,8 +299,8 @@
     var dm = d ? (medianStats(d.summary, d.key)[r.key] == null ? null : medianStats(d.summary, d.key)[r.key]) : null;
     var dShare = d && r.share ? d.summary[r.share.field] : null;
     var h = '<div class="k-card sa-reading" aria-live="polite"><span class="k-eyebrow">About this soil test · <span' + (/[a-z]H\b|pH/.test(r.name) ? ' class="sa-nocase"' : '') + '>' + esc(r.name) + '</span></span>'
-      + '<h3>' + esc(noStop(headline)) + '</h3><dl class="rd-list">'
-      + '<dt>Colour scale and median</dt><dd>' + esc(A.note.charAt(0).toUpperCase() + A.note.slice(1)) + '.' + (r.noMedianLine ? '' : ' The median was ' + esc(medP) + '. Half of Punjab’s samples were below this value.') + (r.extra ? ' ' + esc(r.extra) : '') + '</dd>'
+      + '<h3>' + (headline ? 'Punjab: ' : '') + esc(noStop(headline)) + '</h3><dl class="rd-list">'
+      + '<dt>Colour scale and median</dt><dd>' + esc(A.note.charAt(0).toUpperCase() + A.note.slice(1)) + '.' + (r.noMedianLine ? '' : ' Punjab’s median was ' + esc(medP) + '. Half of Punjab’s samples were below this value.') + (r.extra ? ' ' + esc(r.extra) : '') + '</dd>'
       + '<dt>Why it matters for the crop</dt><dd>' + esc(r.crop) + '</dd>'
       + '<dt>' + esc(r.groundLabel) + '</dt><dd>' + esc(r.ground) + '</dd>';
     if (d) h += '<dt>In ' + esc(d.name) + '</dt><dd>Median ' + esc(fmtValP(r.key, dm)) + (dShare != null && r.share ? '; ' + dShare.toFixed(1) + '% ' + esc(r.share.words) : '') + '. Punjab: ' + esc(medP) + (share != null && r.share ? ', ' + share.toFixed(1) + '%' : '') + '.</dd>';
@@ -349,20 +349,20 @@
 
   /* ================= SoilLenses ================= */
   var LENSES = [
-    { key: 'condition', label: 'How widespread each soil problem is', blurb: 'This way of reading the page shows how widespread each soil problem is across Punjab’s 770,160 samples.', beats: [
+    { key: 'condition', label: 'How bad is it, really?', blurb: 'See how widespread each soil problem is across Punjab.', beats: [
       { to: '#soil-map', title: 'See the whole province, 1 soil test at a time', why: 'Switch the soil test and the same squares change colour. On pH, almost no square is green.' },
       { to: '#soil-districts', title: 'See which districts are worst and which are better', why: 'Sort the 36 districts by any soil test. The differences between districts are wider than the provincial median suggests.' },
       { to: '#soil-relations', title: 'See how the soil test results relate to each other', why: 'In the survey, calcium carbonate rises steadily with pH. One widely assumed relationship, between phosphorus and pH, does not appear in the data.' },
       { to: '#soil-analytes', title: 'See what was never measured', why: 'The survey ran 13 soil tests in every district, and sulfur was not one of them.' },
       { to: '#soil-built', title: 'See what this soil does to fertiliser', why: 'Above pH 8, part of the nitrogen from urea on the soil surface is lost to the air as ammonia. Calcareous soil binds phosphate, and the same alkalinity makes zinc unavailable.' }],
-      close: 'Punjab has most of Pakistan’s cropped area. Pakistan applies more nutrient per acre every year, and less of it reaches the crop. The national page sets out this argument, with every source named.' },
-    { key: 'ground', label: 'Find my own area', blurb: 'See your district and the smaller areas inside it, because a district median may not describe your own field.', beats: [
+      close: 'Punjab has most of Pakistan’s cropped area. Nutrient applied per acre of arable land in Pakistan rose by 68% from 1999-2000 to 2023-24, while wheat yield rose by 31%. The national page sets out this argument, with every source named.' },
+    { key: 'ground', label: 'Find my own ground', blurb: 'Pick your district, tehsil and Union Council, because a district median may not describe your own field.', beats: [
       { to: '#soil-districts', title: 'Start with your district', why: 'Pick it once, and every section below shows that district instead of the whole province.' },
       { to: '#soil-myground', title: 'Then look inside the district', why: 'The soil varies within a district. Its own grid cells can differ by a full point of pH, and by more than that on zinc.' },
       { to: '#soil-map', title: 'See it on the map', why: 'Find your area on the map and read its colour for each soil test.' },
       { to: '#soil-built', title: 'What your soil does to the fertiliser you buy', why: 'How your soil affects urea, phosphate and zinc before the roots can take them up.' }],
       close: 'A district median is only a starting point for your field. If you have a soil report, the crop pages will build your plan from it. If you do not, VAN Lab will test your soil.' },
-    { key: 'gap', label: 'Where is a product needed?', blurb: 'For a region, see its soil conditions, the VAN products made for those conditions, and the conditions that no product addresses yet.', beats: [
+    { key: 'gap', label: 'Where is a product needed?', blurb: 'For a region, see its soil conditions, the VAN products made for those conditions, and the conditions that no VAN product addresses yet.', beats: [
       { to: '#soil-districts', title: 'Pick a region and read its condition', why: 'Sort by the soil test you are formulating for, and the districts are ranked by need.' },
       { to: '#soil-relations', title: 'Understand the cause in that region', why: 'A shortage caused by carbonate fixation needs a different product from one caused by low organic matter.' },
       { to: '#soil-analytes', title: 'See what was never measured', why: 'Sulfur was never on the testing schedule, so no survey result shows it as short and it cannot enter a plan based on the survey.' },
@@ -374,7 +374,7 @@
     LENSES.forEach(function (l, i) {
       var on = v === l.key;
       h += '<button type="button" data-a="lens" data-k="' + l.key + '" aria-pressed="' + on + '" class="k-card sa-lens' + (on ? ' on' : '') + '">'
-        + '<span class="k-eyebrow"><span class="k-n">' + pad2(i + 1) + '</span>' + (on ? 'Reading the page this way' : 'Read the page this way') + '</span>'
+        + '<span class="k-eyebrow"><span class="k-n">' + pad2(i + 1) + '</span></span>'
         + '<span class="sa-lens-t">' + esc(l.label) + '</span>'
         + (l.key === 'ground' ? '<span class="urdu sa-lens-ur">' + esc(KHATA_UR.lens02) + '</span>' : '')
         + '<span class="k-cap">' + esc(l.blurb) + '</span></button>';
@@ -386,10 +386,9 @@
       h += '</ol><p class="k-small">' + esc(active.close) + '</p>';
       if (active.key === 'condition') h += '<a class="btn btn--small" href="' + real('#/knowledge/why-pakistan-must-shift') + '">Why Pakistan must shift from more nitrogen to balanced nutrition →</a>';
       if (active.key === 'ground') h += '<a class="btn btn--small" href="' + real('#/lab') + '">Have your own field tested →</a>';
-      if (active.key === 'gap') h += '<a class="btn btn--small" href="' + real('#/partner') + '">Develop a product with VAN →</a>';
+      if (active.key === 'gap') h += '<a class="btn btn--small" href="#sa-nogap">Conditions with no VAN product yet ↓</a> <a class="btn btn--small btn--ghost" href="' + real('#/partner') + '#library">Formulations for your brand →</a>';
       h += '</div>';
     }
-    h += '<p class="k-cap sa-wide"><b>These figures cover Punjab only.</b> All ' + esc(LENS.SOIL_HEADLINE.samples) + ' samples come from the province’s own 36 district workbooks. Sindh, Khyber Pakhtunkhwa and Balochistan have not been surveyed in this detail. Punjab has most of Pakistan’s cropped area. Its figures are therefore relevant to Pakistan as a whole, but they are not national figures.</p>';
     return h;
   }
 
@@ -885,7 +884,7 @@
       var word = k === 'ph' ? (phWord(v) || {}).en : k === 'ec' ? undefined : b ? SOIL_BAND_LABEL[b] : undefined;
       return READING_UR[k].en + ': ' + fmtSafe(k, v) + (v != null && READING_UR[k].unit ? ' ' + READING_UR[k].unit : '') + (v != null && word ? ' (' + word + ')' : '');
     }
-    return ['Hello VAN. My soil card from the Soil Atlas (Teesra Khata):', 'District: ' + dist.name, 'Tehsil: ' + (tIdx != null ? TEHSILS[tIdx].en : 'not known'),
+    return ['Hello VAN. My area soil card from the Soil Atlas (Teesra Khata):', 'District: ' + dist.name, 'Tehsil: ' + (tIdx != null ? TEHSILS[tIdx].en : 'not known'),
       'Area: a square of about 6,500 acres around ' + lat + ' N, ' + lon + ' E, ' + thousands(cell.n) + ' samples']
       .concat(ROWS.concat(['ph', 'ec']).map(row))
       .concat([READING_UR.s.en + ': not tested in this survey', 'These are the area readings of the Punjab government soil testing programme, about 2016 to 2018, not a test of my field. Please advise.']).join('\n');
@@ -919,16 +918,16 @@
       + (stepNo > 0 && !gpsOn ? '<button type="button" class="tk-link" data-t="back">← <span class="urdu">' + esc(KHATA_UR.back) + '</span></button>' : '');
     if (step === 'district') {
       var s = this.q.trim().toLowerCase(), qq = this.q.trim();
-      h += '<div class="tk-screen" id="tk-district"><button type="button" class="btn tk-btn ' + (this.atLand ? 'tk-btn--on' : 'tk-btn--ghost') + '" data-tk="atland" data-t="atland" aria-pressed="' + this.atLand + '"><span class="urdu" dir="rtl">' + esc(GPS_UR.atMyLandNow) + '</span><span class="tk-btn-en">I am at my land now</span></button>'
-        + (this.atLand ? '<p class="tk-en" data-tk="atland-hint" role="status">First pick your district and tehsil below. Then your location is read.</p>' : '')
-        + '<h2 class="tk-h urdu">' + esc(KHATA_UR.yourDistrict) + '</h2><p class="tk-en">Your district? Search in Urdu or English, or pick your area on the map.</p>'
+      h += '<div class="tk-screen" id="tk-district"><h2 class="tk-h urdu">' + esc(KHATA_UR.yourDistrict) + '</h2><p class="tk-en">Your district? Search in Urdu or English, or pick your area on the map.</p>'
         + '<input id="tk-q" data-keep="tkq" class="sa-input tk-search" placeholder="ضلع کا نام · district name" value="' + at(this.q) + '" aria-label="Search your district"><div class="tk-list">'
         + DISTRICTS.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).filter(function (x) { return !s || x.name.toLowerCase().includes(s) || (DISTRICT_UR[x.key] || '').includes(qq); })
           .map(function (x) { return '<button type="button" class="tk-row" data-t="district" data-k="' + at(x.key) + '"><span><span class="tk-en-name">' + esc(x.name) + '</span> <span class="k-cap k-fig">' + thousands(x.summary.n) + ' samples</span></span><span class="urdu tk-ur-name">' + esc(DISTRICT_UR[x.key]) + '</span></button>'; }).join('')
         + '</div><p class="urdu tk-sub">' + esc(KHATA_UR.orTapMap) + '</p><p class="tk-en">Or pick your area on the map: it sets your district, tehsil and square.</p>'
         + '<div class="tk-mapwrap">' + this.mini('all', { idx: GRID.cells.map(function (_, i) { return i; }), sel: null, colourBy: 'neutral', borders: true, names: DISTRICT_NAMES, label: "Map of Punjab's soil squares, with district borders and names",
           onPick: function (i) { var tt = CELL_TEHSIL[i][0]; self.atLand = false; self.pickDistrict(GRID.cells[i].dist, tt >= 0 ? tt : null, i); } })
-        + '<div class="tk-legend" data-tk="maplegend"><span><i style="background:#C9A77C"></i>survey squares, about 6,500 acres each</span><span><i style="background:#14231A;height:2px"></i>district border, drawn from the squares</span></div></div></div>';
+        + '<div class="tk-legend" data-tk="maplegend"><span><i style="background:#C9A77C"></i>survey squares, about 6,500 acres each</span><span><i style="background:#14231A;height:2px"></i>district border, drawn from the squares</span></div></div>'
+        + '<button type="button" class="btn tk-btn ' + (this.atLand ? 'tk-btn--on' : 'tk-btn--ghost') + '" data-tk="atland" data-t="atland" aria-pressed="' + this.atLand + '"><span class="urdu" dir="rtl">' + esc(GPS_UR.atMyLandNow) + '</span><span class="tk-btn-en">I am at my land now</span></button>'
+        + (this.atLand ? '<p class="tk-en" data-tk="atland-hint" role="status">Pick your district and tehsil above. Then your location is read.</p>' : '') + '</div>';
     }
     if ((step === 'khata' || step === 'tehsil') && dist && !gpsOn) {
       h += '<div class="tk-screen" id="tk-district"><span class="k-cap">District · ضلع</span><h2 class="tk-h urdu">' + esc(KHATA_UR.districtKhata(urName(dist.key))) + '</h2><p class="tk-en">' + esc(dist.name) + ' · ' + thousands(dist.summary.n) + ' samples · the district median</p>'
@@ -959,14 +958,14 @@
         var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
         h += '<div class="tk-compare"><p class="urdu">' + esc(KHATA_UR.rangeLine(urName(dist.key), READING_UR[mk].ur, fmtSafe(mk, lo), fmtSafe(mk, hi))) + '</p><p class="tk-en">Across ' + dCells.length + ' squares in ' + esc(dist.name) + ', ' + esc(READING_UR[mk].en.toLowerCase()) + ' runs from ' + fmtSafe(mk, lo) + ' to ' + fmtSafe(mk, hi) + (READING_UR[mk].unit ? ' ' + esc(READING_UR[mk].unit) : '') + '.</p></div>';
       }
-      h += '<p class="urdu tk-strong">' + esc(KHATA_UR.averageNotField) + '</p><button type="button" class="btn tk-btn" data-t="makecard"><span class="urdu">' + esc(KHATA_UR.makeCard) + '</span><span class="tk-btn-en">Make my soil card</span></button></div>';
+      h += '<p class="urdu tk-strong">' + esc(KHATA_UR.averageNotField) + '</p><button type="button" class="btn tk-btn" data-t="makecard"><span class="urdu">' + esc(KHATA_UR.makeCard) + '</span><span class="tk-btn-en">Show my area’s soil</span></button></div>';
     }
     if (step === 'card' && dist) {
       var vt = this.vanText(), card = this.card;
-      h += '<div class="tk-screen"><h2 class="tk-h urdu">' + esc(KHATA_UR.myKhata) + '</h2><p class="tk-en">Your soil card, sized for WhatsApp. No product and no price.</p>'
-        + (card ? '<img class="tk-card" src="' + card + '" alt="' + at('Soil card for ' + dist.name) + '">' : '<div class="tk-card tk-card-wait"></div>')
+      h += '<div class="tk-screen"><h2 class="tk-h urdu">' + esc(KHATA_UR.myKhata) + '</h2><p class="tk-en">Your area soil card, sized for WhatsApp. No product and no price.</p>'
+        + (card ? '<img class="tk-card" src="' + card + '" alt="' + at('Area soil card for ' + dist.name) + '">' : '<div class="tk-card tk-card-wait"></div>')
         + '<button type="button" class="btn tk-btn tk-wa" data-t="share"><span class="urdu">' + esc(KHATA_UR.share) + '</span><span class="tk-btn-en">Send on WhatsApp</span></button>'
-        + (vt ? '<a class="btn tk-btn tk-wa tk-wa-van" href="' + at(wa(vt)) + '" target="_blank" rel="noopener"><span class="tk-van">Send my soil card to VAN</span><span class="tk-btn-en">VAN’s WhatsApp, with your area and its readings</span></a>' : '')
+        + (vt ? '<a class="btn tk-btn tk-wa tk-wa-van" href="' + at(wa(vt)) + '" target="_blank" rel="noopener"><span class="tk-van">Send my area soil card to VAN</span><span class="tk-btn-en">VAN’s WhatsApp, with your area and its readings</span></a>' : '')
         + (card ? '<a class="tk-link" href="' + card + '" download="' + at('teesra-khata-' + dist.key.toLowerCase().replace(/\s+/g, '-') + '.png') + '"><span class="urdu">' + esc(KHATA_UR.saveImage) + '</span> · save the image</a>' : '')
         + '<button type="button" class="btn tk-btn" data-t="plan"><span class="urdu">' + esc(KHATA_UR.planButton) + '</span><span class="tk-btn-en">See the wheat plan by your soil</span></button></div>';
     }
@@ -1066,7 +1065,7 @@
   }
 
   /* ================= The GPS grid card (components/soil/GpsCard.tsx) ================= */
-  var NET_MSG = 'The soil card could not be downloaded. Check your internet connection and try again.';
+  var NET_MSG = 'The area soil card could not be downloaded. Check your internet connection and try again.';
   var OUTSIDE_MSG = 'Your location is outside Punjab, so the Punjab soil testing programme has no card for it. If your land is in Punjab, find it another way above.';
   var GPS_SAVE = 'vanGpsCard', restoreTried = false;
   function clearSaved() {
@@ -1299,7 +1298,7 @@
       var word = k === 'ph' ? (phWord(v) || {}).en : k === 'ec' ? undefined : b ? SOIL_BAND_LABEL[b] : undefined;
       return READING_UR[k].en + ': ' + GC.cardText(k, v) + (v != null && READING_UR[k].unit ? ' ' + READING_UR[k].unit : '') + (v != null && word ? ' (' + word + ')' : '');
     }
-    return ['Hello VAN. The soil card for my area from the Soil Atlas:',
+    return ['Hello VAN. My area soil card from the Soil Atlas:',
       this.outside ? 'My land is near the border or outside Punjab. Punjab is ' + outsideKm + ' km away. The nearest area in the Punjab soil testing programme is Union Council ' + ucName.label + ', tehsil ' + (ucName.tehsil == null ? 'not known' : ucName.tehsil) + ', district ' + dName(ucName.district)
         : 'Union Council: ' + ucName.label + ', tehsil ' + (ucName.tehsil == null ? 'not known' : ucName.tehsil) + ', district ' + dName(ucName.district),
       'Card point: ' + card.lat.toFixed(3) + ' N, ' + card.lon.toFixed(3) + ' E (the card point nearest my land, about 1 km)',
@@ -1425,7 +1424,7 @@
       h += '<p class="urdu tk-survey">' + vanLabNowrap(GPS_UR.areaNotField) + '</p><p class="tk-en">An area reading from the Punjab government soil testing programme, about 2016 to 2018, mapped by VAN. Not a test of your field.</p>'
         + '<a class="btn tk-btn tk-wa tk-wa-van" href="' + at(wa(this.vanText(radius, ucName, outsideKm))) + '" target="_blank" rel="noopener" data-gps="van"><span class="urdu" dir="rtl">' + esc(GPS_UR.sendToVan) + '</span><span class="tk-btn-en">Send this card to VAN to discuss your soil</span></a>'
         + '<p class="tk-en">Your card leaves your device only when you send it.</p>'
-        + '<a class="btn tk-btn" href="' + at(real(GC.cardLink(ucName.district, radius))) + '" data-gps="wheat"><span class="urdu">' + esc(GPS_UR.wheatPlan) + '</span><span class="tk-btn-en">Make the wheat plan by this soil card</span></a>'
+        + '<a class="btn tk-btn" href="' + at(real(GC.cardLink(ucName.district, radius))) + '" data-gps="wheat"><span class="urdu">' + esc(GPS_UR.wheatPlan) + '</span><span class="tk-btn-en">Make the wheat plan from this area soil card</span></a>'
         + '<a class="btn tk-btn tk-wa" href="' + at('https://wa.me/?text=' + encodeURIComponent(GPS_UR.heading + ': https://www.van.com.pk/soil.html?from=gps-wa')) + '" target="_blank" rel="noopener" data-gps="friend"><span class="urdu">' + esc(KHATA_UR.share) + '</span><span class="tk-btn-en">Share with a friend (the link only, not your place)</span></a></div>';
     }
     return h;
@@ -1587,6 +1586,7 @@
       var a = b.getAttribute('data-a'), k = b.getAttribute('data-k');
       if (a === 'showall') setSel(null);
       else if (a === 'param') setParam(k);
+      else if (a === 'lens' && k === 'ground') { PG.lens = null; render('lenses'); var tk = $('sa-tk'), uf = tk && tk.querySelector('[data-t="unfold"]'); if (uf) uf.click(); if (tk) tk.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); }
       else if (a === 'lens') { PG.lens = PG.lens === k ? null : k; render('lenses'); }
       else if (a === 'lensclose') { PG.lens = null; render('lenses'); }
       else if (a === 'mxname') { var kk = k || null; setSel(PG.sel === kk ? null : kk); }

@@ -1,0 +1,27 @@
+/* Soil Atlas, Sindh view. 14 Dec 2026 (Tahir: Sindh A, district atlas). Uses css/pages/soil.css for the shared parts. */
+.sa-hero--sindh { min-height: 0; }
+.sa-hero__fact { background: rgba(255,255,255,0.1); border-radius: var(--radius); padding: clamp(20px, 3vw, 36px); align-self: center; }
+.sa-hero__fact .k-fig { font-family: var(--serif); font-size: clamp(56px, 8vw, 110px); line-height: 1; display: block; }
+.sa-hero__fact p { margin-top: 12px; font-size: 18px; }
+.sa-hero--sindh a.sa-lens { text-decoration: none; }
+.ss-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.ss-mapwrap { background: var(--canvas); border-radius: var(--radius); padding: 8px; }
+.ss-map { display: block; width: 100%; max-height: 680px; }
+.ss-map .ss-v { font: 600 11px var(--sans); fill: #fff; pointer-events: none; }
+.ss-map .ss-n { font: 500 13px var(--sans); fill: var(--ink); }
+.ss-map [data-ss="dist"] { cursor: pointer; }
+.ss-map [data-ss="dist"]:hover circle, .ss-map [data-ss="dist"]:focus circle { stroke: var(--ink); stroke-width: 3; }
+.ss-map .ss-d.on .ss-n { font-weight: 700; }
+#ss-map .sa-reading { margin-top: 14px; }
+.ss-pick { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ss-pick select { font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair); background: #fff; min-width: 220px; }
+.ss-table { width: 100%; border-collapse: collapse; }
+.ss-table th, .ss-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.ss-table thead th { font-size: 13px; color: var(--ink-soft); }
+.ss-bars { display: grid; gap: 4px; margin: 10px 0; }
+.ss-bar { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) 56px; gap: 10px; align-items: center; font-size: 14px; }
+.ss-bar__t { height: 14px; background: var(--clay); border-radius: 7px; overflow: hidden; }
+.ss-bar__t i { display: block; height: 100%; border-radius: 7px; }
+.ss-bar__v { text-align: right; font-size: 14px; }
+.ss-bar.on .ss-bar__n { font-weight: 700; }
+@media (max-width: 600px) { .ss-bar { grid-template-columns: 110px minmax(0, 1fr) 44px; font-size: 13px; } .ss-map .ss-n { font-size: 15px; } }

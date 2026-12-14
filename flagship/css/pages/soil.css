@@ -377,3 +377,27 @@ button.vt:hover { border-color: var(--ink); }
   .sa-page .sf-folded .k-h2 { font-size: clamp(22px, 2vw, 30px); max-width: 44ch; }
   .sa-page .sf-folded .k-lead { font-size: 15.5px; line-height: 1.5; max-width: 86ch; }
 }
+
+/* 14 Dec 2026 (Tahir, option 1): the Punjab | Sindh switch and the 3 doors on the first screen. */
+.sa-prov { display: inline-flex; gap: 4px; padding: 4px; margin-top: 4px; border-radius: 999px; background: rgba(247,244,238,0.12); }
+.sa-prov__b { display: inline-block; padding: 7px 18px; border-radius: 999px; font-weight: 600; font-size: 15px; color: var(--on-deep); text-decoration: none; }
+.sa-prov__b.on { background: var(--canvas); color: var(--ink); }
+a.sa-prov__b:hover { background: rgba(247,244,238,0.22); }
+.sa-hero .sa-hero__title { font-size: clamp(34px, 3.6vw, 56px); max-width: 20ch; margin: 12px 0 16px; }
+.sa-hero .sa-hero__lead { font-size: 17px; }
+.sa-hero .sa-hero__khata { margin: 10px 0 12px; }
+.sa-doors { margin-top: 14px; }
+.sa-hero .sa-lenses { grid-template-columns: 1fr; gap: 8px; }
+.sa-hero .sa-lens { background: var(--canvas); color: var(--ink); border: 0; border-left: 5px solid var(--amber); border-radius: 14px; padding: 10px 16px; grid-template-columns: auto minmax(0,1fr); column-gap: 12px; row-gap: 2px; align-items: baseline; box-shadow: none; }
+.sa-hero .sa-lens:hover { background: #fff; }
+.sa-hero .sa-lens.on { background: var(--lime); border-left-color: var(--emerald); box-shadow: inset 0 0 0 2px var(--emerald); }
+.sa-hero .sa-lens > .k-eyebrow { grid-row: span 3; color: var(--amber-deep); }
+.sa-hero .sa-lens .k-n { color: var(--amber-deep); }
+.sa-hero .sa-lens-t { font-size: 19px; color: var(--ink); }
+.sa-hero .sa-lens-ur { color: var(--ink); font-size: 15px; }
+.sa-hero .sa-lens .k-cap { color: var(--ink-soft); font-size: 14px; }
+.sa-hero .sa-route { margin-top: 10px; background: var(--canvas); color: var(--ink); }
+.sa-hero .sa-route .k-eyebrow { color: var(--amber-deep); }
+.sa-hero .sa-route .k-small, .sa-hero .sa-route .k-cap { color: var(--ink-soft); }
+.sa-hero .sa-route .btn--ghost { color: var(--ink); border-color: var(--hair); }
+.sp-more { margin-top: 18px; }

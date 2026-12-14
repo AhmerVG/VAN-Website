@@ -5,7 +5,8 @@
    Added to soil.html by Re-skin tools\soilfold.py. */
 (function () {
   'use strict';
-  var IDS = ['soil-districts', 'soil-relations', 'soil-outlook', 'soil-analytes', 'soil-built', 'soil-method'];
+  // 14 Dec 2026 (Tahir): All 36 districts compared stays open, so it is not folded.
+  var IDS = ['soil-relations', 'soil-outlook', 'soil-analytes', 'soil-built', 'soil-method'];
   // 3 Dec 2026 (overnight, for Tahir's review): the 6 sections now fold on laptops too (the page was 17 laptop screens long).
   // To go back to "phones only", set WIDE to false.
   var WIDE = true;
