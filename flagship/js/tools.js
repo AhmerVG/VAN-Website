@@ -310,7 +310,7 @@
     var EXPLAIN = {
       Nitrogen: 'Above pH 8, part of the nitrogen from urea left on the soil surface is lost to the air as ammonia before the crop can use it.',
       Phosphate: 'Punjab’s soil is calcareous. Calcareous soil is rich in calcium carbonate. In calcareous soil, calcium reacts with a large part of the applied phosphate. Over time, the reaction turns the phosphate into forms that dissolve very slowly. The root can then take up very little of it. These forms dissolve least at the high pH of calcareous soil.',
-      Potassium: 'In 2023, Pakistan applied 83 kg of nitrogen (N) for every 1 kg of potash (K₂O). The ratio is our calculation from FAOSTAT figures. Crops therefore take a large part of their potassium from the potassium already in the soil.',
+      Potassium: 'In 2024, Pakistan applied 83 kg of nitrogen (N) for every 1 kg of potash (K₂O). The ratio is our calculation from FAO estimates. Crops therefore take a large part of their potassium from the potassium already in the soil.',
       Zinc: 'In Punjab’s alkaline soils, zinc is held in chemical forms that roots cannot take up.',
       'Organic matter': 'Organic matter holds nutrients and water in the soil. Our humate products are made for soils with less than 1% organic matter.',
       Boron: 'The margin between enough boron and too much boron is small. The boron dose therefore has to be measured carefully.'

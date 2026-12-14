@@ -71,7 +71,7 @@
         text: ['Volatilisation is the loss of nitrogen to the air as ammonia. A coating reduces how much nitrogen is open to volatilisation at any one time. The coating of Vital Urea does not stop volatilisation.',
           'In our field observation, the nitrogen is released over several days after the first irrigation.',
           'The sulfur stays where the granule was placed and oxidises there. In the soil, bacteria oxidise the elemental sulfur to sulfate. Sulfate is the form of sulfur that roots take up.',
-          'Pakistan Patent 144684 covers the coating of Vital Urea. The patent was granted in 2026.'],
+          'Pakistan Patent 144684 covers the process we use to coat Vital Urea. The patent was granted in 2026.'],
         cap: 'The drawing shows Vital Urea granules in the same place as the urea granules. In our field observation, nitrogen is released from each granule over several days. Some nitrogen is still lost to the air and to water. The coating does not stop volatilisation.'
       }
     },
@@ -87,16 +87,16 @@
       van: {
         head: 'Green Phosphate has humic-coated granules', spec: 'N 6% · P₂O₅ 32%',
         text: ['Green Phosphate granules are coated with humic acid.',
-          'The humic coating binds calcium in the soil around each granule. As a result, less of the phosphate from Green Phosphate is bound by calcium.'],
+          'Each granule is acidic, so the soil around it is acidic at first. The humic coating is designed to bind calcium around the granule. This acidic zone and the humic coating are designed to slow the reaction of phosphate with calcium.'],
         cap: 'The drawing shows a Green Phosphate granule with its black humic coating. Calcium still binds some of the phosphate.'
       }
     },
     k: {
-      tab: 'tab-k', kicker: 'Potash · nutrient 3 of 3', stdName: 'Fertiliser use in 2023', vanName: 'Vital Potash', slug: 'vital-potash',
+      tab: 'tab-k', kicker: 'Potash · nutrient 3 of 3', stdName: 'Fertiliser use in 2024', vanName: 'Vital Potash', slug: 'vital-potash',
       std: {
         head: 'Too little potash applied',
         text: ['Potash is the fertiliser that supplies potassium.',
-          'In 2023, Pakistan applied 83 kg of nitrogen (N) for every 1 kg of potash (K₂O), according to FAOSTAT.',
+          'In 2024, Pakistan applied 83 kg of nitrogen (N) for every 1 kg of potash (K₂O), by our calculation from FAO estimates.',
           'With so little potash applied, crops take a large part of their potassium from what the soil already holds.'],
         cap: 'The grid above the soil has 84 squares. 83 squares stand for nitrogen (N). The 1 square marked K stands for potash (K₂O). In the soil, potassium (K⁺) moves to the roots from what the soil already holds.'
       },
@@ -277,7 +277,7 @@
   // secondary nutrients; ochre is used for them until Tahir sets one.
   var FAM = { N: '#2F7D3F', P: '#00598E', K: '#0F7A72', NPK: '#D2751A', MICRO: '#6E4A8E', SEC: '#A8791C', BIO: '#7A5230' };
   // 9 Dec 2026 (Tahir's answers 28 and 55): "Foliar spray", and a fourth choice for side-dressing or band placement.
-  var METHODS = [['broadcast', 'Broadcast'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar spray'], ['sideband', 'Side-dressing or band placement']];
+  var METHODS = [['drill', 'Drill at sowing'], ['broadcast', 'Broadcast'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar spray'], ['sideband', 'Side-dressing or band placement']];
   function methodsOf(b) { return b.filters; }
   var MARK = { N: ['N', '#E6BE3C', '#FFFFFF'], P: ['P', '#1F1B18', '#7A5638'], K: ['K', '#8D979C', '#EFE2BF'], NPK: ['NPK', '#2D5A3C', '#EFE2BF'], MICRO: ['Zn', '#855610', '#EDE6D3'], SEC: ['S', '#C88A2E', '#F7EDCF'], BIO: ['OM', '#3A2A1A', '#8A6B4A'] };
   function markSvg(cat, cls) {
@@ -410,7 +410,7 @@
       gridEl.appendChild(li);
       if (V.observe) V.observe(li, i);
     });
-    if (params.method && /^(broadcast|fertigation|foliar|sideband)$/.test(params.method)) filter.method = params.method;
+    if (params.method && /^(drill|broadcast|fertigation|foliar|sideband)$/.test(params.method)) filter.method = params.method;
     if (params.cat && catLabel(params.cat) !== params.cat) filter.cat = params.cat;
     applyFilter();
   }

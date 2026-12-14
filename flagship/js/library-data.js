@@ -75,9 +75,9 @@
      Tahir ruled on 24 Nov 2026 that all 24 are offered for white label and that this page shows them
      by analysis only, with no VAN brand name. Source: data/brands.js of the Products page. */
   var OWN = [
-    { fam: 'N', name: 'Sulfur-coated urea', analysis: 'N 32% min · S 13% min', form: 'Urea granules coated with elemental sulfur · 25 kg', use: 'It is urea coated with sulfur.', tech: 'Pakistan Patent 144684 covers the coating.' },
+    { fam: 'N', name: 'Sulfur-coated urea', analysis: 'N 32% min · S 13% min', form: 'Urea granules coated with elemental sulfur · 25 kg', use: 'It is urea coated with sulfur.', tech: 'Pakistan Patent 144684 covers the process we use to coat it.' },
     { fam: 'N', name: 'Nitrogen with sulfur', analysis: 'N 22% min · S 18% min', form: 'Broadcast and fertigation · 25 kg', use: 'It supplies nitrogen and sulfur.', tech: '' },
-    { fam: 'P', name: 'NP 11:44:0 with iron', analysis: 'N 11% · P₂O₅ 44% + Fe', form: 'Fertigation · 10 kg', use: '', tech: '' },
+    { fam: 'P', name: 'NP 10:44:0 with iron', analysis: 'N 10% · P₂O₅ 44% + Fe', form: 'Fertigation · 10 kg', use: '', tech: '' },
     { fam: 'P', name: 'Humic-coated NP 6:32:0', analysis: 'N 6% · P₂O₅ 32%', form: 'Acidic, humic-coated granules · 50 kg and 35 kg', use: '', tech: 'The granules are acidic and coated with humic material.' },
     { fam: 'P', name: 'Triple superphosphate (TSP)', analysis: 'P₂O₅ 46%', form: 'Soil applied · 50 kg', use: '', tech: '' },
     { fam: 'P', name: 'Liquid phosphate, P₂O₅ 27%', analysis: 'Liquid Nutrient Supplement. P₂O₅ 27% · N 4.5% · K₂O 2% (minimum, % w/v).', form: 'Liquid · fertigation · 5 L', use: '', tech: '' },

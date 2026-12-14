@@ -119,7 +119,7 @@
       } else {
         h += '<p class="pt-cap pt-mt-s">There is no published figure for the K₂O taken out by ' + esc(name) + ', so only the K₂O in your bags is shown.</p>';
       }
-      h += '<p class="pt-cap pt-mt-s">Across Pakistan, far less potash is applied than nitrogen. In 2023, Pakistan applied 83 kg of nitrogen for every 1 kg of K₂O (FAOSTAT). In the fiscal year 2024-25, K₂O was 1% of the fertiliser nutrients applied in Pakistan (NFDC Fertilizer Review 2024-25).</p>';
+      h += '<p class="pt-cap pt-mt-s">Across Pakistan, far less potash is applied than nitrogen. In 2024, Pakistan applied 83 kg of nitrogen for every 1 kg of K₂O, by our calculation from FAO estimates. In the fiscal year 2024-25, K₂O was 1% of the fertiliser nutrients applied in Pakistan (NFDC Fertilizer Review 2024-25).</p>';
       q('bars').innerHTML = h;
     }
     box.querySelector('#fs-vp-crop').addEventListener('change', function (e) {
