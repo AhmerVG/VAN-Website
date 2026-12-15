@@ -173,7 +173,7 @@
     { name: 'company', label: 'Company', half: true },
     { name: 'product', label: 'What you want tested', required: true, half: true, placeholder: 'Any fertiliser of any brand, or soil' },
     { name: 'samples', label: 'How many samples', half: true, placeholder: 'e.g. 3' },
-    { name: 'tests', label: 'Which tests, if you know', type: 'textarea', placeholder: 'Leave it blank and Sample Reception will tell you what applies.' }
+    { name: 'tests', label: 'Which parameters, if you know', type: 'textarea', placeholder: 'Leave it blank and Sample Reception will tell you what applies.' }
   ];
   var stat = document.querySelector('form[data-form="lab-test"]');
   if (stat) stat.replaceWith(VanForm({
