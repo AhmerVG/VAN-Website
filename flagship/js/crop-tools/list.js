@@ -552,7 +552,8 @@
     }
     Array.prototype.forEach.call(document.querySelectorAll('.k-grid--5'), function (g) {
       var names = Array.prototype.map.call(g.querySelectorAll(':scope > button .k-pull'), function (x) { return x.textContent.trim() })
-      if (names.indexOf('Broadcasting') < 0) return
+      // 16 Dec 2026 (Tahir, booklet rulings): broadcasting is no longer a method card; the methods grid is the one with Fertigation and Spray.
+      if (names.indexOf('Fertigation') < 0 || names.indexOf('Spray') < 0) return
       try { MethodsTool(g.parentElement, C.orchard) } catch (e) { if (window.console) console.warn('methods tool', e) }
     })
   }

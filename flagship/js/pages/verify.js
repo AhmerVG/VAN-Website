@@ -50,7 +50,7 @@
     // 3 Dec 2026 (Tahir): a neutral line. It is true whether the service's date is the test date or the approval date.
     var title = r.approvedOn ? 'The lab report for batch ' + r.batch + ' is dated ' + fmtDate(r.approvedOn) + '.' : 'The lab report for batch ' + r.batch + ' is approved.';
     var seal = el('span', { 'class': 'vf-seal', 'aria-hidden': 'true' });
-    seal.innerHTML = '<svg viewBox="57 190 229 193" width="72" height="61" focusable="false"><use href="img/brand/van-mark.svg#surface1"></use></svg>';
+    seal.innerHTML = '<svg viewBox="57 190 229 193" width="72" height="61" focusable="false"><use href="img/brand/van-mark.svg?v=20261216c#surface1"></use></svg>';
     var box = el('div', { 'class': 'k-card vf-ans vf-ans--found' }, [seal,
       el('div', { 'class': 'vf-ans__head' }, [el('span', { 'class': 'lab-mark lab-mark--pass', 'aria-hidden': 'true', text: '✓' }),
         el('div', { 'class': 'lab-result__title', text: title })]),

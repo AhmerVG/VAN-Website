@@ -649,7 +649,7 @@ const PRODUCT_SOIL                                                              
  * So the belief is one plain line and everything under it is a place to go. Every note is read off
  * the product's own catalogue entry, not written for effect: Green Sulfur is Sulfur 70% WDG, Vital
  * Urea is SCU at N 32 / S 13, V-Transform is zinc 21% granular, VL-Micromix is Zn 5 / Fe 2 / Mn 2 /
- * Cu 1, V. Ammonium Phosphate is 10:44:0 carrying iron (iron only, Tahir 27 Sep 2026, D-214).
+ * Cu 1, V. Ammonium Phosphate is 10:44:0 carrying iron (iron only, Tahir 27 Sep 2026, D-214); 11:44:0 from 16 Dec 2026 (booklet).
  *
  * "Zinc coating" is written here as ZINC, and the question behind that wording is now CLOSED.
  * Tahir, 11 September 2026: THERE IS NO ZINC-COATED GRADE. VAN's coating line coats with sulfur and
@@ -666,7 +666,7 @@ const SOIL_BELIEF = {
     ['Humic', 'Potassium humate, for ground under 1% organic matter', '#/products/humi-grow'],
     ['Zinc', 'Zinc 21%, granular, for soil that locks it up', '#/products/v-transform'],
     ['Micronutrients', 'Zn 5 · Fe 2 · Mn 2 · Cu 1, in 1 foliar pass', '#/products/vl-micro-mix'],
-    ['Iron', 'N 10% · P₂O₅ 44% · K₂O 0% (10:44:0), carrying iron', '#/products/v-phosphate'],
+    ['Iron', 'N 11% · P₂O₅ 44% · K₂O 0% (11:44:0), carrying iron', '#/products/v-phosphate'],
     ['Right rate, time, place', 'How it is delivered is part of the product', '#/knowledge/application-systems'],
     ['Crop-specific', 'A plan per crop, stage by stage, per acre', '#/crops'],
     ['Soil-specific', 'Your district, and the ground inside it', '#soil-matrix'],
@@ -1273,7 +1273,7 @@ const WHEAT_COST_PLAN            = [
 const POTATO_COST_PLAN            = [
   { product: "Vital Urea", slug: "vital-urea", analysisPct: {"N": 32, "S": 13}, packKg: 25, qtyPerAcre: 2, unitPricePkr: 6500 },
   { product: "Urea", slug: null, analysisPct: {"N": 46}, packKg: 50, qtyPerAcre: 2, unitPricePkr: 4895 },
-  { product: "V-Phosphate", slug: "v-phosphate", analysisPct: {"N": 10, "P": 44}, packKg: 10, qtyPerAcre: 1.5, unitPricePkr: 7100 }, // Tahir 13 Dec 2026: 10:44:0 on the site; the LMS and the lab report stay 11:44:0, and the bag changes in the next print round
+  { product: "V-Phosphate", slug: "v-phosphate", analysisPct: {"N": 11, "P": 44}, packKg: 10, qtyPerAcre: 1.5, unitPricePkr: 7100 }, // Tahir 13 Dec 2026: 10:44:0 on the site (11:44:0 from 16 Dec 2026, booklet); the LMS and the lab report stay 11:44:0, and the bag changes in the next print round
   { product: "CAN", slug: null, analysisPct: {"N": 26}, packKg: 50, qtyPerAcre: 2, unitPricePkr: 4395 },
   { product: "Green Phosphate", slug: "green-phosphate", analysisPct: {"N": 6, "P": 32}, packKg: 50, qtyPerAcre: 2, unitPricePkr: 16800 },
   { product: "Vital Potash", slug: "vital-potash", analysisPct: {"N": 11, "K": 44}, packKg: 20, qtyPerAcre: 2, unitPricePkr: 10500 },
@@ -1329,7 +1329,7 @@ const MASTER_PRODUCTS                  = [
   // D-323, 27 Oct 2026, Tahir: Crop Force 15:15:15 is discontinued ("Discontinued, change all 4"); only 12:12:18 remains.
   // Tahir 10 Nov 2026 (LM-N1): "15-15-15 is still sold; the website is wrong and is corrected." The 15:15:15 grade is restored
   // beside 12:12:18 (1 kg and 20 kg packs; the record carries the 20 kg bag, so masterFor() picks it by pack size).
-  { product: "Crop Force (15:15:15)", slug: "crop-force", analysisPct: { N: 15, P: 15, K: 15 }, packKg: 20 },
+  // Tahir 16 Dec 2026 (booklet corrections): the website shows Crop Force NPK 12:12:18 only; the 15:15:15 row is removed.
   { product: "Crop Force (12:12:18)", slug: "crop-force", analysisPct: { N: 12, P: 12, K: 18 }, packKg: 10 },
   { product: "SOP", slug: "sop", analysisPct: { K: 50, S: 17.5 }, packKg: 25 },
   // Commodity materials — in the plans, no VAN product page.
@@ -1490,7 +1490,7 @@ const FARMER_PRICE                              = {
   // which replaces the 10 Sep "let it stay out of plan" note above.
   // Tahir 10 Nov 2026 (LM-N1): 15:15:15 is still sold, so its 1 kg (750) and 20 kg (9,000) packs are back, as the 10 Sep ruling
   // above priced them. The plan rows stay on the 10 kg 12:12:18 bag (D-323) until Tahir rules otherwise.
-  'crop-force': [{ size: 1, unit: 'kg', pricePkr: 750 }, { size: 10, unit: 'kg', pricePkr: 4900 }, { size: 20, unit: 'kg', pricePkr: 9000 }],
+  'crop-force': [{ size: 10, unit: 'kg', pricePkr: 4900 }],  // Tahir 16 Dec 2026: 12:12:18 only on the website
   // Organic and bio
   'humi-grow': [{ size: 8, unit: 'kg', pricePkr: 2750 }],
   // 4 L confirmed by Tahir 8 Sep — the calculator is right here and the sheet's 2,050 is not. The
@@ -1583,7 +1583,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "2", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "2", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "CAN", "slug": null, "analysisPct": {"N": 26}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "Sarsabz CAN", "sheetQty": "1", "note": "\"Sarsabz CAN\" shown as the plan's \"CAN\" with the plan's printed analysis (N 26); the sheet has N 26, K 0.09, Ca 10, S 0.4."},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "2", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "2", "note": ""},
@@ -1604,7 +1604,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "2", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 2.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "2.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Calcium Ammonium Nitrate", "slug": null, "analysisPct": {"N": 26}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "Sarsabz CAN", "sheetQty": "1", "note": "\"Sarsabz CAN\" shown as the plan's \"Calcium Ammonium Nitrate\" with the plan's printed analysis (N 26); the sheet has N 26, K 0.09, Ca 10, S 0.4."},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
@@ -1622,7 +1622,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "2", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 2.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "2.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "0.5", "note": ""},
@@ -1641,7 +1641,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "1", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "1.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "0.5", "note": ""},
@@ -1660,7 +1660,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "1", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "1.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 0.75, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "=3/4", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "1", "note": ""},
@@ -1691,7 +1691,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "0.5", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "0.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "0.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "0.5", "note": ""},
       {"product": "VL-NPK", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK (8:8:6)", "sheetQty": "1", "note": ""},
@@ -1709,7 +1709,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "0.5", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "0.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "0.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "0.5", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "0.5", "note": ""},
@@ -1728,7 +1728,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "2", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "1", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Calcium Ammonium Nitrate", "slug": null, "analysisPct": {"N": 26}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "Sarsabz CAN", "sheetQty": "1", "note": "\"Sarsabz CAN\" shown as the plan's \"Calcium Ammonium Nitrate\" with the plan's printed analysis (N 26); the sheet has N 26, K 0.09, Ca 10, S 0.4."},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "2", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
@@ -1749,7 +1749,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "2", "note": ""},
       {"product": "Ammonium Sulfate", "slug": null, "analysisPct": {"N": 21, "S": 24}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 5, "sheetName": "Ammonium Sulphate", "sheetQty": "1", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 2.5, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "2.5", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 2.5, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "2.5", "note": ""},
       {"product": "CAN", "slug": null, "analysisPct": {"N": 26}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "Sarsabz CAN", "sheetQty": "1", "note": "\"Sarsabz CAN\" shown as the plan's \"CAN\" with the plan's printed analysis (N 26); the sheet has N 26, K 0.09, Ca 10, S 0.4."},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "2", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1.75, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "=(1/4)+(1/2)+(1/2)+(1/2)", "note": ""},
@@ -1769,7 +1769,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 3, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "3", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "1", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "CAN", "slug": null, "analysisPct": {"N": 26}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "Sarsabz CAN", "sheetQty": "1", "note": "\"Sarsabz CAN\" shown as the plan's \"CAN\" with the plan's printed analysis (N 26); the sheet has N 26, K 0.09, Ca 10, S 0.4."},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
@@ -1791,7 +1791,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 3, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "3", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "1.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "2", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "2", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "1", "note": ""},
@@ -1811,7 +1811,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "1", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "2", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "1", "note": ""},
@@ -1830,7 +1830,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "1", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "1.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "CAN", "slug": null, "analysisPct": {"N": 26}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "Sarsabz CAN", "sheetQty": "1", "note": "\"Sarsabz CAN\" shown as the plan's \"CAN\" with the plan's printed analysis (N 26); the sheet has N 26, K 0.09, Ca 10, S 0.4."},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "2", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 3, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "3", "note": ""},
@@ -1851,7 +1851,7 @@ const TEAM_CALCULATORS                                 = {
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "1", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "1.5", "note": ""},
       {"product": "Ammonium Sulfate", "slug": null, "analysisPct": {"N": 21, "S": 24}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 5, "sheetName": "Ammonium Sulphate", "sheetQty": "1", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1.5", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1.5", "note": ""},
       {"product": "CAN", "slug": null, "analysisPct": {"N": 26}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "Sarsabz CAN", "sheetQty": "1", "note": "\"Sarsabz CAN\" shown as the plan's \"CAN\" with the plan's printed analysis (N 26); the sheet has N 26, K 0.09, Ca 10, S 0.4."},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
@@ -1874,7 +1874,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "2", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "1", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "CAN", "slug": null, "analysisPct": {"N": 26}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "Sarsabz CAN", "sheetQty": "1", "note": "\"Sarsabz CAN\" shown as the plan's \"CAN\" with the plan's printed analysis (N 26); the sheet has N 26, K 0.09, Ca 10, S 0.4."},
       {"product": "Fusion Phosphate", "slug": "fusion-phosphate", "analysisPct": {"P": 46}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 12, "sheetName": "Fusion Phosphate", "sheetQty": "1.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
@@ -1894,7 +1894,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "0.5", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "0.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "0.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "0.5", "note": ""},
       {"product": "VL-NPK", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK (8:8:6)", "sheetQty": "1", "note": ""},
@@ -1912,7 +1912,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "2", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "0.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1.5", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1.5", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 2.5, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "2.5", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "1", "note": ""},
@@ -1931,7 +1931,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "0.5", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "0.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "0.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "0.5", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "0.5", "note": ""},
@@ -1948,7 +1948,7 @@ const TEAM_CALCULATORS                                 = {
     bands: [{"label": "All soils", "N": 50, "P": 35, "K": 35}, {"label": "All soils", "N": 50, "P": 35, "K": 25}],
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "2", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "V-Ammonium Phosphate", "sheetQty": "2", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 8, "sheetName": "V-Ammonium Phosphate", "sheetQty": "2", "note": ""},
       {"product": "CAN", "slug": null, "analysisPct": {"N": 26}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 9, "sheetName": "Sarsabz CAN", "sheetQty": "1", "note": "\"Sarsabz CAN\" shown as the plan's \"CAN\" with the plan's printed analysis (N 26); the sheet has N 26, K 0.09, Ca 10, S 0.4."},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 12, "sheetName": "Green Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
@@ -1968,7 +1968,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "1", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "2", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "2", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "2", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "2", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "1", "note": ""},
@@ -1988,7 +1988,7 @@ const TEAM_CALCULATORS                                 = {
     rows: [
       {"product": "Vital Urea", "slug": "vital-urea", "analysisPct": {"N": 32, "S": 13}, "packKg": 25, "qtyPerAcre": 3, "unitPricePkr": 0, "sheetRow": 3, "sheetName": "Vital Urea", "sheetQty": "3", "note": ""},
       {"product": "Urea", "slug": null, "analysisPct": {"N": 46}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 4, "sheetName": "Urea", "sheetQty": "1.5", "note": ""},
-      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 10, "P": 44}, "packKg": 10, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "2", "note": ""},
+      {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "2", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "1.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "2", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 3, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "3", "note": ""},
@@ -2050,7 +2050,7 @@ const PRODUCTS            = [
   "name": "V-Phosphate",   // Tahir 10 Nov 2026 (FU-1): renamed from "V. Ammonium Phosphate"; slug and URL unchanged
   "cat": "P",
   "catLabel": "Phosphorus",
-  "analysis": "N 10% · P₂O₅ 44% · K₂O 0% (10:44:0) + Fe",
+  "analysis": "N 11% · P₂O₅ 44% · K₂O 0% (11:44:0) + Fe",
   "methods": [
    "Fertigation"
   ],
@@ -2084,7 +2084,7 @@ const PRODUCTS            = [
   "name": "Green Phosphate",
   "cat": "P",
   "catLabel": "Phosphorus",
-  "analysis": "N 6% · P₂O₅ 32% · K₂O 0% (6:32:0) · acidic, humic-coated granules. Green Phosphate is 1 of the 3 grades of the VAN NP Range.",
+  "analysis": "N 6% · P₂O₅ 32% · K₂O 0% (6:32:0) · acidic, humic-coated granules. Green Phosphate is sold in three grades, called the VAN NP Range.",
   "methods": [
    "Drill at sowing; broadcast if no drill"
   ],
@@ -2156,7 +2156,7 @@ const PRODUCTS            = [
   "name": "Fusion Potash",
   "cat": "K",
   "catLabel": "Potash",
-  "analysis": "N 2% · P₂O₅ 0% · K₂O 50% (2:0:50) + S 1.5% · B 1% · Mg 1%. Made in 2 forms: granules for broadcasting and soluble powder for fertigation.",   // Tahir 10 Nov 2026 (PR-N9): forms named; was "1 for broadcasting and 1 for fertigation". L1 10 Nov 2026 (crops 8): full stop added.
+  "analysis": "N 2% · P₂O₅ 0% · K₂O 50% (2:0:50) + S 1.5% · B 1% · Mg 1%. Made in 2 forms: granules for application in lines and soluble powder for fertigation.",   // Tahir 10 Nov 2026 (PR-N9): forms named; was "1 for broadcasting and 1 for fertigation". L1 10 Nov 2026 (crops 8): full stop added.
   "methods": [
     "Broadcast",
     "Fertigation"
@@ -2227,7 +2227,7 @@ const PRODUCTS            = [
   "name": "Crop Force",
   "cat": "NPK",
   "catLabel": "NPK",
-  "analysis": "2 grades: N 15% · P₂O₅ 15% · K₂O 15% (NPK 15:15:15), and N 12% · P₂O₅ 12% · K₂O 18% (NPK 12:12:18)",   // Tahir 10 Nov 2026 (LM-N1): 15:15:15 is still sold; was "NPK 12:12:18"
+  "analysis": "N 12% · P₂O₅ 12% · K₂O 18% (NPK 12:12:18)",   // Tahir 10 Nov 2026 (LM-N1): 15:15:15 is still sold; was "NPK 12:12:18"
   // Lead 10 Nov 2026 (L3-9), from the crop plans (all 4 Crop Force rows are "Side dressing/Placement" at grand growth or maturity; none drills it): "Drilling" dropped.
   "methods": [
     "Side-dressing",
@@ -2511,7 +2511,7 @@ const CROPS         = [
   "nutrient": "K",
   "groupLabel": "Cereals & field crops",
   "name": "Cotton",
-  "sowing": "Apr–May / Sep sowing",
+  "sowing": "Apr–May sowing",
   "programme": "Main nutrients: potassium and boron",
   "page": "cotton.html",
   "pdf": "plans/Cotton-Nutrition-Plan.pdf"
@@ -2776,7 +2776,7 @@ const WHEAT_PLAN            = [
   "product": "Green Phosphate",
   "analysis": "P₂O₅ 32% · N 6%",
   "rate": "1 bag",
-  "method": "Drill at sowing; broadcast if no drill",
+  "method": "Drill at sowing; kera if no drill",
   "pack": "Bag - 50 kg",
   "slug": "green-phosphate",
   "commodity": false
@@ -2785,7 +2785,7 @@ const WHEAT_PLAN            = [
   "band": "Phosphorus",
   "stage": "Early Growth",
   "product": "V-Phosphate",
-  "analysis": "NPK 10:44:0 + Fe",
+  "analysis": "NPK 11:44:0 + Fe",
   "rate": "1 bag",
   "method": "Fertigation",
   "pack": "Bag - 10 kg",
@@ -2802,7 +2802,7 @@ const WHEAT_PLAN            = [
   "product": "Vital Urea",
   "analysis": "N 32% · S 13%",
   "rate": "1 bag",
-  "method": "Drill at sowing, or side-dress at the first irrigation; broadcast if neither is possible",
+  "method": "Drill at sowing, or side-dress at the first irrigation",
   "pack": "Bag - 25 kg",
   "slug": "vital-urea",
   "commodity": false
@@ -2837,7 +2837,7 @@ const WHEAT_PLAN            = [
   "product": "Fusion Potash",
   "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%",
   "rate": "½ bag",
-  "method": "Drill at sowing; broadcast if no drill",
+  "method": "Drill at sowing; kera if no drill",
   "pack": "Bag - 25 kg",
   "slug": "fusion-potash",
   "commodity": false
@@ -2903,7 +2903,7 @@ const WHEAT_PLAN            = [
   "product": "Humi Grow",
   "analysis": "Humic acid 40% · K₂O 7%",
   "rate": "1 bag",
-  "method": "Drill at sowing; broadcast if no drill",
+  "method": "Drill at sowing; kera if no drill",
   "pack": "Bag - 8 kg",
   "slug": "humi-grow",
   "commodity": false
@@ -2995,17 +2995,17 @@ const WHEAT_PLAN            = [
 
 const BANANA_YEAR1_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const BANANA_YEAR1_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "¾ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "¾ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
  { "band": "Phosphorus", "stage": "Germination", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "¾ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Grand Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Grand Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Germination", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
@@ -3014,9 +3014,9 @@ const BANANA_YEAR1_PLAN            = [
  { "band": "Secondary Nutrient", "stage": "Germination", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
- { "band": "Soil Amendment", "stage": "Germination", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Germination", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "2 packs", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Micronutrients", "stage": "Grand Growth", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
@@ -3029,14 +3029,14 @@ const BANANA_YEAR2_STAGES = ["Land Preparation", "Germination", "Early Growth", 
 const BANANA_YEAR2_PLAN            = [
  { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "¾ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
  { "band": "Phosphorus", "stage": "Germination", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Germination", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
@@ -3045,8 +3045,8 @@ const BANANA_YEAR2_PLAN            = [
  { "band": "Secondary Nutrient", "stage": "Germination", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Maturity", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
- { "band": "Soil Amendment", "stage": "Early Growth", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Early Growth", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "2 packs", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Micronutrients", "stage": "Grand Growth", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
@@ -3055,30 +3055,30 @@ const BANANA_YEAR2_PLAN            = [
 
 const CANOLA_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const CANOLA_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation or side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "¾ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "5 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Germination", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "1.5 bags", "method": "Side dressing/Broadcasting", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "5 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Germination", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "1.5 bags", "method": "Side dressing", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "1.5 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
- { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false }
 ]
 
 const CHICKPEA_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const CHICKPEA_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
  // 10 Sep 2026, Tahir: Green Sulfur here is "Bag 1 kg - 2 pack". Still 2 kg, but against the 1 kg
  // bag VAN actually registers. A 2 kg Green Sulfur bag does not exist; open since 9 Sep as B2.
  { "band": "Soil Amendment", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 packs", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
@@ -3090,14 +3090,14 @@ const CHICKPEA_PLAN            = [
 
 const CHILI_STAGES = ["Land Preparation/Transplantation", "Germination", "Early Growth", "Grand Growth", "After Picking"]
 const CHILI_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation/Transplantation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation/Transplantation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation/Transplantation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation/Transplantation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "Calcium Ammonium Nitrate", "analysis": "N 26%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "After Picking", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation/Transplantation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "After Picking", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Potash", "stage": "Land Preparation/Transplantation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "After Picking", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
@@ -3105,7 +3105,7 @@ const CHILI_PLAN            = [
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Cala-Mag V", "analysis": "N 10% · Ca 6% · Mg 4% · B 1%", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "cala-mag-v", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "After Picking", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation/Transplantation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation/Transplantation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Land Preparation/Transplantation", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
@@ -3117,16 +3117,16 @@ const CHILI_PLAN            = [
 
 const CITRUS_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const CITRUS_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "2 bags", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "CAN", "analysis": "N 26%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "2 bags", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "CAN", "analysis": "N 26%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Germination", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "2 bags", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "2 bags", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Soil Amendment", "stage": "Germination", "product": "Humi Grow Plus", "analysis": "Humic acid 10% · K₂O 3.5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 4 L", "slug": "humi-grow-plus", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Foliar", "stage": "Germination", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "200 ml dose", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false, "basis": "per200L" },
@@ -3139,21 +3139,21 @@ const CITRUS_PLAN            = [
 
 const COTTON_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Boll Formation & Maturity"]
 const COTTON_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.5 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Placement/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Placement/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Grand Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Placement/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Placement/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.5 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Placement in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Placement in lines", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Grand Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Placement in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Placement in lines", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Boll Formation & Maturity", "product": "Urea", "analysis": "N 46%", "rate": "1.5 bags", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Boll Formation & Maturity", "product": "Calcium Ammonium Nitrate", "analysis": "N 26%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Boll Formation & Maturity", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "0.25 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "0.25 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
- { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Broadcasting", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Apply in lines", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Grand Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Spray/Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false }
 ]
 
@@ -3169,46 +3169,46 @@ const COTTON_PLAN            = [
  */
 const DATE_PALM_STAGES = ["Year 1–2 · newly planted", "Year 3–4 · establishing", "Year 5–6 · first bearing", "Year 7–8 · building yield", "Year 9+ · mature bearing"]
 const DATE_PALM_PLAN            = [
- { "band": "Phosphorus", "stage": "Year 1–2 · newly planted", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.26 bags", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Year 3–4 · establishing", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2.2 bags", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Year 5–6 · first bearing", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "3.1 bags", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Year 7–8 · building yield", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "3.4 bags", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Year 9+ · mature bearing", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "4.4 bags", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Year 1–2 · newly planted", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "2.4 bags", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Year 3–4 · establishing", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "3.8 bags", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Year 5–6 · first bearing", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "7.5 bags", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Year 7–8 · building yield", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "8.8 bags", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Year 9+ · mature bearing", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "11.3 bags", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Potash", "stage": "Year 1–2 · newly planted", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "⅔ bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
- { "band": "Potash", "stage": "Year 1–2 · newly planted", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "2/3 bag", "method": "Broadcasting", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Potash", "stage": "Year 3–4 · establishing", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "⅔ bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
- { "band": "Potash", "stage": "Year 3–4 · establishing", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "2/3 bag", "method": "Broadcasting", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Potash", "stage": "Year 5–6 · first bearing", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
- { "band": "Potash", "stage": "Year 5–6 · first bearing", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Potash", "stage": "Year 7–8 · building yield", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1½ bags", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
- { "band": "Potash", "stage": "Year 7–8 · building yield", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "2 bags", "method": "Broadcasting", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Potash", "stage": "Year 9+ · mature bearing", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "2.4 bags", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
- { "band": "Potash", "stage": "Year 9+ · mature bearing", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "3 bags", "method": "Broadcasting", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
+ { "band": "Phosphorus", "stage": "Year 1–2 · newly planted", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.26 bags", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Year 3–4 · establishing", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2.2 bags", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Year 5–6 · first bearing", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "3.1 bags", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Year 7–8 · building yield", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "3.4 bags", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Year 9+ · mature bearing", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "4.4 bags", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Year 1–2 · newly planted", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "2.4 bags", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Year 3–4 · establishing", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "3.8 bags", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Year 5–6 · first bearing", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "7.5 bags", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Year 7–8 · building yield", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "8.8 bags", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Year 9+ · mature bearing", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "11.3 bags", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Potash", "stage": "Year 1–2 · newly planted", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "⅔ bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Year 1–2 · newly planted", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "2/3 bag", "method": "Apply in lines", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
+ { "band": "Potash", "stage": "Year 3–4 · establishing", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "⅔ bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Year 3–4 · establishing", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "2/3 bag", "method": "Apply in lines", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
+ { "band": "Potash", "stage": "Year 5–6 · first bearing", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Year 5–6 · first bearing", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
+ { "band": "Potash", "stage": "Year 7–8 · building yield", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1½ bags", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Year 7–8 · building yield", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "2 bags", "method": "Apply in lines", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
+ { "band": "Potash", "stage": "Year 9+ · mature bearing", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "2.4 bags", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Year 9+ · mature bearing", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "3 bags", "method": "Apply in lines", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Soil Amendment", "stage": "Year 1–2 · newly planted", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false }
 ]
 
 const GARLIC_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const GARLIC_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Germination", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Germination", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "CAN", "analysis": "N 26%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Germination", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "¼ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Maturity", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Ammonium Sulfate", "analysis": "N 21% · S 24%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Soil Amendment", "stage": "Germination", "product": "Humi Grow Plus", "analysis": "Humic acid 10% · K₂O 3.5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 4 L", "slug": "humi-grow-plus", "commodity": false },
  // 10 Sep 2026, Tahir: "Garlic 5 kg, is 1/4 bag of same 20 kg bag." A transcription error, not an
  // agronomy change: a quarter of 20 kg is 5 kg, so the QUANTITY is identical and only the pack it
@@ -3250,14 +3250,14 @@ const GUAVA_PLAN            = [
 
 const LENTIL_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const LENTIL_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "V-Zinc", "analysis": "Zinc 10% w/v", "rate": "1/5 pack", "method": "Spray", "pack": "Pack - 3 L", "slug": "v-zinc", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Grand Growth", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
@@ -3266,9 +3266,9 @@ const LENTIL_PLAN            = [
 
 const MAIZE_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const MAIZE_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.5 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.5 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Placement", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Placement", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
@@ -3276,10 +3276,10 @@ const MAIZE_PLAN            = [
  { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Maturity", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Germination", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Soil Amendment", "stage": "Germination", "product": "Humi Grow Plus", "analysis": "Humic acid 10% · K₂O 3.5%", "rate": "2 packs", "method": "Fertigation", "pack": "Pack - 4 L", "slug": "humi-grow-plus", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "1 bag", "method": "Side dressing/Placement", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Grand Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Foliar or Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false }
@@ -3287,27 +3287,27 @@ const MAIZE_PLAN            = [
 
 const MANGO_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const MANGO_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2.25 kg dose", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false, "basis": "plant" },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "2kg dose", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false, "basis": "plant" },
- { "band": "Nitrogen", "stage": "Grand Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "0.84 kg dose", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false, "basis": "plant" },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "0.7 kg dose", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false, "basis": "plant" },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2.25 kg dose", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false, "basis": "plant" },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "2kg dose", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false, "basis": "plant" },
+ { "band": "Nitrogen", "stage": "Grand Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "0.84 kg dose", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false, "basis": "plant" },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "0.7 kg dose", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false, "basis": "plant" },
  { "band": "Potash", "stage": "Grand Growth", "product": "VL-Potash Liquid", "analysis": "Potash 30%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "vl-potash-liquid", "commodity": false },
  { "band": "Potash", "stage": "Maturity", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "0.7 kg dose", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false, "basis": "plant" },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Cala-Mag V", "analysis": "N 10% · Ca 6% · Mg 4% · B 1%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "cala-mag-v", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "V-Zinc", "analysis": "Zinc 10% w/v", "rate": "2 packs", "method": "Fertigation", "pack": "Pack - 3 L", "slug": "v-zinc", "commodity": false },
  { "band": "Foliar", "stage": "Grand Growth", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray. 1 application", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
 ]
 
 const MUNGBEAN_MASH_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const MUNGBEAN_MASH_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "V-Zinc", "analysis": "Zinc 10% w/v", "rate": "1/5 pack", "method": "Spray", "pack": "Pack - 3 L", "slug": "v-zinc", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Grand Growth", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
@@ -3320,12 +3320,12 @@ const MUNGBEAN_MASH_PLAN            = [
 // Tahir 10 Nov 2026 (R3-6): the 50 DAT stage is "Bulb filling (50 DAT)" (stage list and its 3 rows). Was "Maturity (50 DAT)". Urdu key not added.
 const ONION_STAGES = ["Land Preparation/Transplanting", "Germination", "Early Growth (20 DAT)", "Grand Growth (40 DAT)", "Bulb filling (50 DAT)"]
 const ONION_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation/Transplanting", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth (20 DAT)", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth (40 DAT)", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Early Growth (20 DAT)", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "2 bags", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Grand Growth (40 DAT)", "product": "CAN", "analysis": "N 26%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation/Transplanting", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation/Transplanting", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth (20 DAT)", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth (40 DAT)", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Early Growth (20 DAT)", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "2 bags", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Grand Growth (40 DAT)", "product": "CAN", "analysis": "N 26%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Potash", "stage": "Land Preparation/Transplanting", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth (40 DAT)", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "10 kg", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Bulb filling (50 DAT)", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "10 kg", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth (20 DAT)", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 kg", "method": "Fertigation", "pack": "Pack - 1 kg", "slug": "green-sulfur", "commodity": false },
@@ -3333,31 +3333,31 @@ const ONION_PLAN            = [
  { "band": "Secondary Nutrient", "stage": "Grand Growth (40 DAT)", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "2.5 kg", "method": "Fertigation with Vital Potash", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Bulb filling (50 DAT)", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 kg", "method": "Fertigation", "pack": "Pack - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Bulb filling (50 DAT)", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "2.5 kg", "method": "Fertigation with Vital Potash", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation/Transplanting", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
- { "band": "Soil Amendment", "stage": "Germination", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "8 kg", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation/Transplanting", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Germination", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "8 kg", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth (20 DAT)", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "1 bag", "method": "With the first nitrogen application", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Foliar", "stage": "Grand Growth (40 DAT)", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
 ]
 
 const POTATO_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const POTATO_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "¾ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "CAN", "analysis": "N 26%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "¾ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "CAN", "analysis": "N 26%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 to 2 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 to 2 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "10 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "10 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Soil Amendment", "stage": "Germination", "product": "Cala-Mag V", "analysis": "N 10% · Ca 6% · Mg 4% · B 1%", "rate": "4 packs", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "cala-mag-v", "commodity": false },
  { "band": "Soil Amendment", "stage": "Early Growth", "product": "Humi Grow Plus", "analysis": "Humic acid 10% · K₂O 3.5%", "rate": "2 packs", "method": "Fertigation", "pack": "Pack - 4 L", "slug": "humi-grow-plus", "commodity": false },
  { "band": "Soil Amendment", "stage": "Grand Growth", "product": "Cala-Mag V", "analysis": "N 10% · Ca 6% · Mg 4% · B 1%", "rate": "4 packs", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "cala-mag-v", "commodity": false },
@@ -3372,19 +3372,19 @@ const POTATO_PLAN            = [
 
 const RICE_BASMATI_STAGES = ["Land Preparation/Transplantation", "Establishment", "Early Growth", "Grand Growth", "Grain Formation & Maturity"]
 const RICE_BASMATI_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation/Transplantation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation/Transplantation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
  { "band": "Nitrogen", "stage": "Establishment", "product": "Urea", "analysis": "N 46%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation/Transplantation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation/Transplantation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Grain Formation & Maturity", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Establishment", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grain Formation & Maturity", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation/Transplantation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
- { "band": "Micronutrients", "stage": "Establishment", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "3 bags", "method": "Broadcasting", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation/Transplantation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Micronutrients", "stage": "Establishment", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "3 bags", "method": "Apply in lines", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Foliar", "stage": "Early Growth", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
  // 10 Sep 2026, Tahir: "yes, we price only 0.5 L, they can buy 2 bottles." Same litre either way;
  // the row was simply written against a 1 L bottle VAN does not sell, so it could not be costed.
@@ -3393,18 +3393,18 @@ const RICE_BASMATI_PLAN            = [
 
 const RICE_HYBRID_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const RICE_HYBRID_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
  { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Maturity", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Maturity", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "3 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Maturity", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Early Growth", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false }
@@ -3412,27 +3412,27 @@ const RICE_HYBRID_PLAN            = [
 
 const SESAME_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const SESAME_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Potash", "stage": "Germination", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "3 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "3 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Germination", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Foliar", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "0.3 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Early Growth", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false }
 ]
 
 const SOYBEAN_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const SOYBEAN_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "¼ bag", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1/5 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Land Preparation", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
@@ -3445,17 +3445,17 @@ const SOYBEAN_PLAN            = [
 // Tahir 10 Nov 2026 (CR-N17c2): "Flowering" added as a 6th stage between Grand Growth and Maturity. It holds only the second Humi Grow Plus row (moved from Maturity). No Urdu label yet.
 const STRAWBERRY_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Flowering", "Maturity"]
 const STRAWBERRY_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.5 bags", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Maturity", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.5 bags", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Maturity", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "CAN", "analysis": "N 26%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Ammonium Sulfate", "analysis": "N 21% · S 24%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Maturity", "product": "CAN", "analysis": "N 26%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Maturity", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Maturity", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Germination", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
@@ -3464,7 +3464,7 @@ const STRAWBERRY_PLAN            = [
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Maturity", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "¾ bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Maturity", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Soil Amendment", "stage": "Early Growth", "product": "Humi Grow Plus", "analysis": "Humic acid 10% · K₂O 3.5%", "rate": "2 packs", "method": "Fertigation", "pack": "Pack - 4 L", "slug": "humi-grow-plus", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "Cala-Mag V", "analysis": "N 10% · Ca 6% · Mg 4% · B 1%", "rate": "4 packs", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "cala-mag-v", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Cala-Mag V", "analysis": "N 10% · Ca 6% · Mg 4% · B 1%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "cala-mag-v", "commodity": false },
@@ -3482,15 +3482,15 @@ const STRAWBERRY_PLAN            = [
 
 const SUGARCANE_RATOON_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const SUGARCANE_RATOON_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Placement", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag in March", "method": "Placement", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Placement", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "CAN", "analysis": "N 26%", "rate": "1 bag in April", "method": "Placement", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag + 1 bag (2 applications)", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Maturity", "product": "VL-Potash Liquid", "analysis": "Potash 30%", "rate": "3 packs", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-potash-liquid", "commodity": false },
@@ -3498,7 +3498,7 @@ const SUGARCANE_RATOON_PLAN            = [
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag in April", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
 // Tahir 10 Nov 2026 (CR-N17a2): ratoon Humi Grow method is "Broadcasting" (was "Drill at sowing; broadcast if no drill"); stage stays Land Preparation.
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Soil Amendment", "stage": "Grand Growth", "product": "Humi Grow Plus", "analysis": "Humic acid 10% · K₂O 3.5%", "rate": "2 packs", "method": "Fertigation", "pack": "Pack - 4 L", "slug": "humi-grow-plus", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "3 bags", "method": "Placement", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Grand Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false }
@@ -3512,58 +3512,58 @@ const SUGARCANE_PLAN            = [
   // Phosphate 2 bags, back in the Phosphorus band where the printed PDF filed it, method as printed.
   // The published PDF (plans/Sugarcane-Feb-Nutrition-Plan.pdf) still prints Humi Grow here and needs
   // reissuing. Revert: restore the row below.
-  // { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Soil Conditioner", "rate": "1–2 bag + 1 bag (two applications)", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag + ½ bag in March; 1 bag + ½ bag in April (2 applications each month)", "method": "Placement/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+  // { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Soil Conditioner", "rate": "1–2 bag + 1 bag (two applications)", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "2 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag + ½ bag in March; 1 bag + ½ bag in April (2 applications each month)", "method": "Placement in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag in May; 1 bag in June", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag + 1 bag (2 applications)", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Maturity", "product": "VL-Potash Liquid", "analysis": "Potash 30%", "rate": "3 packs", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-potash-liquid", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "¼ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "1/4 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
- { "band": "Soil Amendment", "stage": "Early Growth", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "½ bag in June", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Early Growth", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "½ bag in June", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "3 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false }
 ]
 
 const SUNFLOWER_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const SUNFLOWER_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Fusion Phosphate", "analysis": "P₂O₅ 46%", "rate": "1.5 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "fusion-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Fusion Phosphate", "analysis": "P₂O₅ 46%", "rate": "1.5 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "fusion-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "CAN", "analysis": "N 26%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "5 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Germination", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2.5 bags", "method": "Side dressing/Broadcasting", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "5 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Germination", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2.5 bags", "method": "Side dressing", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "2.5 bags", "method": "Fertigation", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
- { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing/Broadcasting", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Grand Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Micronutrients", "stage": "Grand Growth", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false }
 ]
 
 const TOMATO_STAGES = ["Land Preparation/Transplantation", "Germination", "Early Growth", "Grand Growth", "Fruiting and Picking Phase"]
 const TOMATO_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation/Transplantation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Broadcasting/Fertigation", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Germination", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Broadcasting/Fertigation", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation/Transplantation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Broadcasting or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Germination", "product": "CAN", "analysis": "N 26%", "rate": "½ bag", "method": "Broadcasting or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Broadcasting or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Broadcasting or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Nitrogen", "stage": "Grand Growth", "product": "CAN", "analysis": "N 26%", "rate": "1/2 bag", "method": "Broadcasting or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Phosphorus", "stage": "Land Preparation/Transplantation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Apply in lines/Fertigation", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Germination", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Apply in lines/Fertigation", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation/Transplantation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Apply in lines or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Germination", "product": "CAN", "analysis": "N 26%", "rate": "½ bag", "method": "Apply in lines or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Apply in lines or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Apply in lines or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Nitrogen", "stage": "Grand Growth", "product": "CAN", "analysis": "N 26%", "rate": "1/2 bag", "method": "Apply in lines or Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Potash", "stage": "Land Preparation/Transplantation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Germination", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
@@ -3573,30 +3573,30 @@ const TOMATO_PLAN            = [
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "Cala-Mag V", "analysis": "N 10% · Ca 6% · Mg 4% · B 1%", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "cala-mag-v", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Cala-Mag V", "analysis": "N 10% · Ca 6% · Mg 4% · B 1%", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "cala-mag-v", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation/Transplantation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Broadcasting", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation/Transplantation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
 ]
 
 const TURMERIC_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const TURMERIC_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Grand Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Apply in lines", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
  { "band": "Nitrogen", "stage": "Early Growth", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Grand Growth", "product": "Urea", "analysis": "N 46%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
- { "band": "Potash", "stage": "Germination", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Broadcasting", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Germination", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "½ bag", "method": "Apply in lines", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
- { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "5 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
+ { "band": "Secondary Nutrient", "stage": "Land Preparation", "product": "Green Sulfur", "analysis": "Sulfur 70%", "rate": "5 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 1 kg", "slug": "green-sulfur", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Germination", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
- { "band": "Micronutrients", "stage": "Land Preparation", "product": "FeSO4", "analysis": "Fe 30% · S 18%", "rate": "2 kg", "method": "Broadcasting", "pack": "Pack - 1 kg", "slug": null, "commodity": true },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Micronutrients", "stage": "Land Preparation", "product": "FeSO4", "analysis": "Fe 30% · S 18%", "rate": "2 kg", "method": "Apply in lines", "pack": "Pack - 1 kg", "slug": null, "commodity": true },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Grand Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Land Preparation", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
@@ -3608,20 +3608,20 @@ const TURMERIC_PLAN            = [
 
 const WATERMELON_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
 const WATERMELON_PLAN            = [
- { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.5 bags", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Phosphorus", "stage": "Maturity", "product": "V-Phosphate", "analysis": "NPK 10:44:0 + Fe", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
- { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
- { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing/Broadcasting", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
+ { "band": "Phosphorus", "stage": "Land Preparation", "product": "Green Phosphate", "analysis": "P₂O₅ 32% · N 6%", "rate": "1.5 bags", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 50 kg", "slug": "green-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Early Growth", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Phosphorus", "stage": "Maturity", "product": "V-Phosphate", "analysis": "NPK 11:44:0 + Fe", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 10 kg", "slug": "v-phosphate", "commodity": false },
+ { "band": "Nitrogen", "stage": "Land Preparation", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Vital Urea", "analysis": "N 32% · S 13%", "rate": "1 bag", "method": "Side dressing", "pack": "Bag - 25 kg", "slug": "vital-urea", "commodity": false },
+ { "band": "Nitrogen", "stage": "Germination", "product": "Urea", "analysis": "N 46%", "rate": "½ bag", "method": "Side dressing", "pack": "Bag - 50 kg", "slug": null, "commodity": true },
  { "band": "Nitrogen", "stage": "Maturity", "product": "Crop Force", "analysis": "NPK 12:12:18", "rate": "1 bag", "method": "Side dressing/Placement", "pack": "Bag - 10 kg", "slug": "crop-force", "commodity": false },
- { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
+ { "band": "Potash", "stage": "Land Preparation", "product": "Fusion Potash", "analysis": "K₂O 50% · N 2% · S 1.5% · B 1% · Mg 1%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 25 kg", "slug": "fusion-potash", "commodity": false },
  { "band": "Potash", "stage": "Early Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Grand Growth", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Potash", "stage": "Maturity", "product": "Vital Potash", "analysis": "NPK 11:0:44, coated with B", "rate": "½ bag", "method": "Fertigation", "pack": "Bag - 20 kg", "slug": "vital-potash", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Early Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "1 bag", "method": "Fertigation", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false },
- { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; broadcast if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
+ { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Drill at sowing; kera if no drill", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Micronutrients", "stage": "Grand Growth", "product": "Tornado", "analysis": "Bio-stimulant", "rate": "1 pack", "method": "Spray", "pack": "Pack - 0.5 L", "slug": "tornado", "commodity": false }
@@ -6088,7 +6088,7 @@ const WHEAT = {
     // Tahir 10 Nov 2026 (EN-11): Vital Urea moved out of the drilled list; it goes on at sowing or first irrigation.
     // L1 10 Nov 2026 (crops 1, Q1, Q3): the Vital Urea sentence names the method and the time, as the plan row does (EN-7, EN-11). Was 'Vital Urea goes on at sowing or at the first irrigation.'
     // Tahir 10 Nov 2026 (R3-4): broadcast added as the last choice, to match the plan row. Was '... or side-dressed at the first irrigation.'
-    { stage: 'Land Preparation', gdd: 'Before sowing', das: 'Before sowing', oct20: 'Before 20 Oct', nov1: 'Before 1 Nov', nov20: 'Before 20 Nov', events: 'The soil is prepared, and the phosphate (Green Phosphate), potash (Fusion Potash) and humic acid (Humi Grow) are drilled in at sowing, or broadcast and worked in before sowing if there is no drill. The first nitrogen dose, Vital Urea, is drilled in at sowing, or side-dressed at the first irrigation; if neither is possible, it is broadcast. This stage is a field operation, not a stage of crop growth.' },
+    { stage: 'Land Preparation', gdd: 'Before sowing', das: 'Before sowing', oct20: 'Before 20 Oct', nov1: 'Before 1 Nov', nov20: 'Before 20 Nov', events: 'The soil is prepared, and the phosphate (Green Phosphate), potash (Fusion Potash) and humic acid (Humi Grow) are drilled in at sowing, or placed in lines by kera if there is no drill. The first nitrogen dose, Vital Urea, is drilled in at sowing, or side-dressed at the first irrigation. This stage is a field operation, not a stage of crop growth.' },
     { stage: 'Germination', gdd: '0–150', das: '0–13', oct20: '20 Oct–30 Oct', nov1: '1 Nov–13 Nov', nov20: '20 Nov–8 Dec', events: 'The seed takes up water (imbibition), the first root (radicle) appears and the shoot (coleoptile) comes through the soil. No ordinary urea is given at this stage. The first nitrogen dose, Vital Urea, is listed under Land Preparation.' },   // L1 10 Nov 2026 (crops 1, 10, Q1): Vital Urea is named once, in Land Preparation; here only a pointer. Was '... The first nitrogen is Vital Urea, given at sowing or at the first irrigation. No ordinary urea is given at this stage.'   // Tahir 10 Nov 2026 (EN-11b): the Germination urea row is removed. Was '... Apply the first dose of ordinary urea 8 to 10 days after sowing (DAS) if the soil is moist enough; otherwise wait for the first irrigation.'
     { stage: 'Early Growth', gdd: '150–450', das: '13–55', oct20: '30 Oct–27 Nov', nov1: '13 Nov–25 Dec', nov20: '8 Dec–13 Feb', events: 'The first true leaf emerges and tillers begin to form. Zinc deficiency symptoms often appear at this stage, especially on alkaline soils.' },
     // Tahir 7 Nov 2026 (CR-14): 'and micronutrient sprays' deleted; the plan has VL-Micromix at Early Growth only.

@@ -526,6 +526,8 @@
     return s;
   }
   var METHOD_ICON = [
+    [/ring/, '<path d="M12 19v-9"/><circle cx="12" cy="7" r="3"/><ellipse cx="12" cy="19" rx="8" ry="2.2" stroke-width="1.5"/>'],
+    [/^apply in lines|kera/, '<path d="M3 19h18"/><path d="M4 16h16" stroke-width="1"/><circle cx="6" cy="16" r="1.3" fill="currentColor"/><circle cx="10" cy="16" r="1.3" fill="currentColor"/><circle cx="14" cy="16" r="1.3" fill="currentColor"/><circle cx="18" cy="16" r="1.3" fill="currentColor"/>'],
     [/placement|drill|basal/, '<path d="M3 19h18M8 19v-7h8v7"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/><path d="M12 12V5"/>'],
     [/broadcast/, '<path d="M3 19h18"/><circle cx="6" cy="14" r="1.3" fill="currentColor"/><circle cx="11" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="14" r="1.3" fill="currentColor"/><circle cx="9" cy="16.5" r="1.3" fill="currentColor"/><circle cx="14" cy="16.5" r="1.3" fill="currentColor"/><circle cx="19" cy="11" r="1.3" fill="currentColor"/><path d="M4 8l3-4M8 6l2-3"/>'],
     [/side/, '<path d="M3 19h18"/><path d="M12 19v-8M9 14l3-3 3 3"/><circle cx="6" cy="16.5" r="1.3" fill="currentColor"/><circle cx="18" cy="16.5" r="1.3" fill="currentColor"/>'],

@@ -277,7 +277,7 @@
   // secondary nutrients; ochre is used for them until Tahir sets one.
   var FAM = { N: '#2F7D3F', P: '#00598E', K: '#0F7A72', NPK: '#D2751A', MICRO: '#6E4A8E', SEC: '#A8791C', BIO: '#7A5230' };
   // 9 Dec 2026 (Tahir's answers 28 and 55): "Foliar spray", and a fourth choice for side-dressing or band placement.
-  var METHODS = [['drill', 'Drill at sowing'], ['broadcast', 'Broadcast'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar spray'], ['sideband', 'Side-dressing or band placement']];
+  var METHODS = [['drill', 'Drill at sowing'], ['fertigation', 'Fertigation'], ['foliar', 'Foliar spray'], ['sideband', 'Side-dressing or band placement']];
   function methodsOf(b) { return b.filters; }
   var MARK = { N: ['N', '#E6BE3C', '#FFFFFF'], P: ['P', '#1F1B18', '#7A5638'], K: ['K', '#8D979C', '#EFE2BF'], NPK: ['NPK', '#2D5A3C', '#EFE2BF'], MICRO: ['Zn', '#855610', '#EDE6D3'], SEC: ['S', '#C88A2E', '#F7EDCF'], BIO: ['OM', '#3A2A1A', '#8A6B4A'] };
   function markSvg(cat, cls) {
@@ -410,7 +410,7 @@
       gridEl.appendChild(li);
       if (V.observe) V.observe(li, i);
     });
-    if (params.method && /^(drill|broadcast|fertigation|foliar|sideband)$/.test(params.method)) filter.method = params.method;
+    if (params.method && /^(drill|fertigation|foliar|sideband)$/.test(params.method)) filter.method = params.method;
     if (params.cat && catLabel(params.cat) !== params.cat) filter.cat = params.cat;
     applyFilter();
   }

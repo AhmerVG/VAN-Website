@@ -112,8 +112,8 @@
   function readiness(x) {
     if (x.shelf === 'own') return x.traded ? 'We sell this product now. We can also supply it under your brand.' : 'We make and sell this formulation now. We can also make it for sale under your brand.';
     return x.stage === D.L
-      ? 'This formulation already holds a PSQCA licence. If you choose it, we give you the exclusive right to use its licence. You then launch the product under your brand without a new registration. We make its first commercial batch within 60 days.'
-      : 'We register this formulation with PSQCA under your brand, and then we make it. We make its first commercial batch in about 3 months, registration included.';
+      ? 'This formulation already holds a PSQCA licence. If you choose it, we give you the exclusive right to use its licence. You then launch the product under your brand without a new registration. We make its first commercial batch within 60 days of the signed order.'
+      : 'We register this formulation with PSQCA under your brand, and then we make it. We make its first commercial batch in about 3 months from the signed order, registration included.';
   }
   function showCard() {
     var x = ALL[st.sel];
