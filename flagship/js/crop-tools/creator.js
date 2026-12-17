@@ -29,7 +29,7 @@
 
   /* ---------- helpers copied from the old source ---------- */
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
-  var SHOWN_NAME = { 'VL-Potash': 'VL-Potash Liquid', 'VL-NPK (8:8:6)': 'VL-NPK' }
+  var SHOWN_NAME = { 'VL-Potash': 'VL-Potash Liquid', 'VL-NPK(Gurilla) (8:8:6)': 'VL-NPK(Gurilla)' }
   var shownName = function (p) { return SHOWN_NAME[p] != null ? SHOWN_NAME[p] : p }
   var QUARTER = { '0.25': '¼', '0.5': '½', '0.75': '¾' }
   function fmtQty(n) {

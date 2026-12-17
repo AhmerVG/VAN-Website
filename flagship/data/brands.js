@@ -209,18 +209,18 @@ window.VAN_BRANDS = [
     img: 'crop-force', imgV: 3, imgAlt: 'The front of the 10 kg bag of Crop Force NPK 12:12:18.'
   },
   {
-    slug: 'vl-npk', name: 'VL-NPK', cat: 'NPK',
+    slug: 'vl-npk', name: 'VL-NPK(Gurilla)', cat: 'NPK',
     analysis: 'Liquid NPK 8:8:6 (% w/v, weight per volume). N 8 · P₂O₅ 8 · K₂O 6',
     unit: '% w/v', nutrients: [['Nitrogen (N)', '8'], ['Phosphate (P₂O₅)', '8'], ['Potash (K₂O)', '6']],
     form: 'Liquid',
     packs: ['1 L', '20 L'],
     methods: ['Foliar spray'], filters: ['foliar'],
     stages: ['Germination', 'Grand growth'],
-    about: ['VL-NPK supplies nitrogen, phosphorus and potassium.', 'The bottle now on sale is labelled Gurilla NPK 8.8.6. Gurilla and VL-NPK are the same product.'],
+    about: ['VL-NPK(Gurilla) supplies nitrogen, phosphorus and potassium.', 'The bottle now on sale is labelled Gurilla NPK 8.8.6.'],
     guidance: [],
     wheat: [],
-    registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for VL-NPK.'],
-    img: 'vl-npk', imgAlt: 'The 1 L bottle of VL-NPK.'
+    registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for VL-NPK(Gurilla).'],
+    img: 'vl-npk', imgAlt: 'The 1 L bottle of VL-NPK(Gurilla), labelled Gurilla NPK 8.8.6.'
   },
   {
     slug: 'vl-micro-mix', name: 'VL-Micromix', cat: 'MICRO',

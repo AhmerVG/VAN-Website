@@ -1278,7 +1278,7 @@ const POTATO_COST_PLAN            = [
   { product: "Green Phosphate", slug: "green-phosphate", analysisPct: {"N": 6, "P": 32}, packKg: 50, qtyPerAcre: 2, unitPricePkr: 16800 },
   { product: "Vital Potash", slug: "vital-potash", analysisPct: {"N": 11, "K": 44}, packKg: 20, qtyPerAcre: 2, unitPricePkr: 10500 },
   { product: "Fusion Potash", slug: "fusion-potash", analysisPct: {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, packKg: 25, qtyPerAcre: 1, unitPricePkr: 11500 },
-  { product: "VL-NPK (8:8:6)", slug: "vl-npk", analysisPct: {"N": 8, "P": 8, "K": 6}, packKg: 1, qtyPerAcre: 5, unitPricePkr: 1250 },
+  { product: "VL-NPK(Gurilla) (8:8:6)", slug: "vl-npk", analysisPct: {"N": 8, "P": 8, "K": 6}, packKg: 1, qtyPerAcre: 5, unitPricePkr: 1250 },
   { product: "VL-Boron", slug: "v-boron", analysisPct: {"B": 5}, packKg: 1, qtyPerAcre: 1, unitPricePkr: 1490 },
   { product: "V-Zinc 10%", slug: "v-zinc", analysisPct: {"Zn": 10}, packKg: 3, qtyPerAcre: 2, unitPricePkr: 1375 },
   { product: "Cala-Mag V", slug: "cala-mag-v", analysisPct: {"N": 10, "Ca": 6, "Mg": 4, "B": 1}, packKg: 1, qtyPerAcre: 8, unitPricePkr: 990 },
@@ -1319,7 +1319,7 @@ const MASTER_PRODUCTS                  = [
   { product: "V-Zinc 10%", slug: "v-zinc", analysisPct: { Zn: 10 }, packKg: 3, packUnit: 'L' },
   { product: "VL-Boron", slug: "v-boron", analysisPct: { B: 5 }, packKg: 1, packUnit: 'L' },
   { product: "VL-Micromix", slug: "vl-micro-mix", analysisPct: { Zn: 5, Fe: 2, Mn: 2, Cu: 1 }, packKg: 1, packUnit: 'L' },
-  { product: "VL-NPK (8:8:6)", slug: "vl-npk", analysisPct: { N: 8, P: 8, K: 6 }, packKg: 1, packUnit: 'L' },
+  { product: "VL-NPK(Gurilla) (8:8:6)", slug: "vl-npk", analysisPct: { N: 8, P: 8, K: 6 }, packKg: 1, packUnit: 'L' },
   { product: "V-Mag Essential", slug: "v-mag-essential", analysisPct: { Mg: 8.5, B: 1 }, packKg: 5 },
   { product: "Cala-Mag V", slug: "cala-mag-v", analysisPct: { N: 10, Ca: 6, Mg: 4, B: 1 }, packKg: 1, packUnit: 'L' },
   { product: "V-Germinator Pro", slug: "v-germinator-pro", analysisPct: { N: 4.5, P: 27, K: 2 }, packKg: 5 /* the 5 L label, N, P and K only (Tahir 1 Dec 2026) */, packUnit: 'L' },
@@ -1694,7 +1694,7 @@ const TEAM_CALCULATORS                                 = {
       {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "0.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "0.5", "note": ""},
-      {"product": "VL-NPK", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK (8:8:6)", "sheetQty": "1", "note": ""},
+      {"product": "VL-NPK(Gurilla)", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK(Gurilla) (8:8:6)", "sheetQty": "1", "note": ""},
       {"product": "VL-Micromix", "slug": "vl-micro-mix", "analysisPct": {"Zn": 5, "Fe": 2, "Mn": 2, "Cu": 1}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 25, "sheetName": "VL-Micromix", "sheetQty": "1", "note": ""},
       {"product": "VL-Boron", "slug": "v-boron", "analysisPct": {"B": 5}, "packKg": 1, "qtyPerAcre": 0.25, "unitPricePkr": 0, "sheetRow": 26, "sheetName": "VL-Boron", "sheetQty": "=1/4", "note": ""},
       {"product": "V-Zinc", "slug": "v-zinc", "analysisPct": {"Zn": 10}, "packKg": 3, "qtyPerAcre": 0.2, "unitPricePkr": 0, "sheetRow": 27, "sheetName": "V-Zinc 10%", "sheetQty": "=1/5", "note": ""},
@@ -1713,7 +1713,7 @@ const TEAM_CALCULATORS                                 = {
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "0.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "0.5", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "0.5", "note": ""},
-      {"product": "VL-NPK", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK (8:8:6)", "sheetQty": "1", "note": ""},
+      {"product": "VL-NPK(Gurilla)", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK(Gurilla) (8:8:6)", "sheetQty": "1", "note": ""},
       {"product": "VL-Micromix", "slug": "vl-micro-mix", "analysisPct": {"Zn": 5, "Fe": 2, "Mn": 2, "Cu": 1}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 25, "sheetName": "VL-Micromix", "sheetQty": "1", "note": ""},
       {"product": "VL-Boron", "slug": "v-boron", "analysisPct": {"B": 5}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 26, "sheetName": "VL-Boron", "sheetQty": "1", "note": ""},
       {"product": "V-Zinc", "slug": "v-zinc", "analysisPct": {"Zn": 10}, "packKg": 3, "qtyPerAcre": 0.2, "unitPricePkr": 0, "sheetRow": 27, "sheetName": "V-Zinc 10%", "sheetQty": "=1/5", "note": ""},
@@ -1775,7 +1775,7 @@ const TEAM_CALCULATORS                                 = {
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Fusion Potash", "sheetQty": "1", "note": ""},
       {"product": "Crop Force", "slug": "crop-force", "analysisPct": {"N": 12, "P": 12, "K": 18}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 23, "sheetName": "Crop Force (12:12:18)", "sheetQty": "1", "note": ""},
-      {"product": "VL-NPK", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK (8:8:6)", "sheetQty": "1", "note": ""},
+      {"product": "VL-NPK(Gurilla)", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK(Gurilla) (8:8:6)", "sheetQty": "1", "note": ""},
       {"product": "VL-Boron", "slug": "v-boron", "analysisPct": {"B": 5}, "packKg": 1, "qtyPerAcre": 0.2, "unitPricePkr": 0, "sheetRow": 26, "sheetName": "VL-Boron", "sheetQty": "0.2", "note": ""},
       {"product": "V-Transform", "slug": "v-transform", "analysisPct": {"Zn": 21}, "packKg": 3, "qtyPerAcre": 2, "unitPricePkr": 0, "sheetRow": 28, "sheetName": "V-Transform", "sheetQty": "2", "note": ""},
       {"product": "V-Mag Essential", "slug": "v-mag-essential", "analysisPct": {"Mg": 8.5, "B": 1}, "packKg": 5, "qtyPerAcre": 1.2, "unitPricePkr": 0, "sheetRow": 30, "sheetName": "V-Mag Essential", "sheetQty": "1.2", "note": ""},
@@ -1897,7 +1897,7 @@ const TEAM_CALCULATORS                                 = {
       {"product": "V-Phosphate", "slug": "v-phosphate", "analysisPct": {"N": 11, "P": 44}, "packKg": 10, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 7, "sheetName": "V-Ammonium Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 11, "sheetName": "Green Phosphate", "sheetQty": "0.5", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 0.5, "unitPricePkr": 0, "sheetRow": 15, "sheetName": "Vital Potash", "sheetQty": "0.5", "note": ""},
-      {"product": "VL-NPK", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK (8:8:6)", "sheetQty": "1", "note": ""},
+      {"product": "VL-NPK(Gurilla)", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 24, "sheetName": "VL-NPK(Gurilla) (8:8:6)", "sheetQty": "1", "note": ""},
       {"product": "VL-Micromix", "slug": "vl-micro-mix", "analysisPct": {"Zn": 5, "Fe": 2, "Mn": 2, "Cu": 1}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 25, "sheetName": "VL-Micromix", "sheetQty": "1", "note": ""},
       {"product": "VL-Boron", "slug": "v-boron", "analysisPct": {"B": 5}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 26, "sheetName": "VL-Boron", "sheetQty": "1", "note": ""},
       {"product": "V-Zinc", "slug": "v-zinc", "analysisPct": {"Zn": 10}, "packKg": 3, "qtyPerAcre": 0.2, "unitPricePkr": 0, "sheetRow": 27, "sheetName": "V-Zinc 10%", "sheetQty": "=1/5", "note": ""},
@@ -1953,7 +1953,7 @@ const TEAM_CALCULATORS                                 = {
       {"product": "Green Phosphate", "slug": "green-phosphate", "analysisPct": {"N": 6, "P": 32}, "packKg": 50, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 12, "sheetName": "Green Phosphate", "sheetQty": "1", "note": ""},
       {"product": "Vital Potash", "slug": "vital-potash", "analysisPct": {"N": 11, "K": 44}, "packKg": 20, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 16, "sheetName": "Vital Potash", "sheetQty": "1", "note": ""},
       {"product": "Fusion Potash", "slug": "fusion-potash", "analysisPct": {"N": 2, "K": 50, "S": 1.5, "B": 1, "Mg": 1}, "packKg": 25, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 17, "sheetName": "Fusion Potash", "sheetQty": "1", "note": ""},
-      {"product": "VL-NPK", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 25, "sheetName": "VL-NPK (8:8:6)", "sheetQty": "1", "note": ""},
+      {"product": "VL-NPK(Gurilla)", "slug": "vl-npk", "analysisPct": {"N": 8, "P": 8, "K": 6}, "packKg": 1, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 25, "sheetName": "VL-NPK(Gurilla) (8:8:6)", "sheetQty": "1", "note": ""},
       {"product": "V-Transform", "slug": "v-transform", "analysisPct": {"Zn": 21}, "packKg": 3, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 29, "sheetName": "V-Transform", "sheetQty": "1", "note": ""},
       {"product": "V-Mag Essential", "slug": "v-mag-essential", "analysisPct": {"Mg": 8.5, "B": 1}, "packKg": 5, "qtyPerAcre": 1, "unitPricePkr": 0, "sheetRow": 31, "sheetName": "V-Mag Essential", "sheetQty": "1", "note": ""},
       {"product": "Green Sulfur", "slug": "green-sulfur", "analysisPct": {"S": 70}, "packKg": 1, "qtyPerAcre": 6, "unitPricePkr": 0, "sheetRow": 32, "sheetName": "Green Sulfur", "sheetQty": "6", "note": ""},
@@ -2244,7 +2244,7 @@ const PRODUCTS            = [
  },
  {
   "slug": "vl-npk",
-  "name": "VL-NPK",
+  "name": "VL-NPK(Gurilla)",
   "cat": "NPK",
   "catLabel": "NPK",
   "analysis": "Liquid NPK 8:8:6 (% w/v, weight per volume). N 8 · P₂O₅ 8 · K₂O 6",
@@ -3085,7 +3085,7 @@ const CHICKPEA_PLAN            = [
  { "band": "Micronutrients", "stage": "Early Growth", "product": "V-Zinc", "analysis": "Zinc 10% w/v", "rate": "⅕ pack", "method": "Spray", "pack": "Pack - 3 L", "slug": "v-zinc", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "¼ pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Grand Growth", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
- { "band": "Foliar", "stage": "Grand Growth", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
+ { "band": "Foliar", "stage": "Grand Growth", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
 ]
 
 const CHILI_STAGES = ["Land Preparation/Transplantation", "Germination", "Early Growth", "Grand Growth", "After Picking"]
@@ -3130,7 +3130,7 @@ const CITRUS_PLAN            = [
  { "band": "Soil Amendment", "stage": "Germination", "product": "Humi Grow Plus", "analysis": "Humic acid 10% · K₂O 3.5%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 4 L", "slug": "humi-grow-plus", "commodity": false },
  { "band": "Micronutrients", "stage": "Germination", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "2 bags", "method": "Side dressing", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
  { "band": "Foliar", "stage": "Germination", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "200 ml dose", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false, "basis": "per200L" },
- { "band": "Foliar", "stage": "Germination", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
+ { "band": "Foliar", "stage": "Germination", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
  { "band": "Foliar", "stage": "Germination", "product": "V-Mag Essential", "analysis": "Mg 8.5% · B 1%", "rate": "500 g", "method": "Spray", "pack": "Bag - 5 kg", "slug": "v-mag-essential", "commodity": false, "basis": "per200L" },
  { "band": "Foliar", "stage": "Grand Growth", "product": "Crop Force", "analysis": "NPK 12:12:18", "rate": "1 bag", "method": "Side dressing/Placement", "pack": "Bag - 10 kg", "slug": "crop-force", "commodity": false },
  { "band": "Foliar", "stage": "Grand Growth", "product": "Tornado", "analysis": "Bio-stimulant", "rate": "1 pack", "method": "Spray", "pack": "Pack - 0.5 L", "slug": "tornado", "commodity": false },
@@ -3240,12 +3240,12 @@ const GUAVA_PLAN            = [
  { "band": "Micronutrients", "stage": "December", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Foliar, 1 L per 100 L water", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
  { "band": "Micronutrients", "stage": "January", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Foliar, 1 L per 100 L water", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
  { "band": "Micronutrients", "stage": "February, picking", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Foliar, 1 L per 100 L water", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
- { "band": "Foliar", "stage": "September", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
- { "band": "Foliar", "stage": "October, flowering starts", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray. Repeat 15 days after flowering", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
- { "band": "Foliar", "stage": "November, fruiting", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray. Repeat 15 days after fruiting", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
- { "band": "Foliar", "stage": "December", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
- { "band": "Foliar", "stage": "January", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
- { "band": "Foliar", "stage": "February, picking", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
+ { "band": "Foliar", "stage": "September", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
+ { "band": "Foliar", "stage": "October, flowering starts", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray. Repeat 15 days after flowering", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
+ { "band": "Foliar", "stage": "November, fruiting", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray. Repeat 15 days after fruiting", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
+ { "band": "Foliar", "stage": "December", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
+ { "band": "Foliar", "stage": "January", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false },
+ { "band": "Foliar", "stage": "February, picking", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
 ]
 
 const LENTIL_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
@@ -3261,7 +3261,7 @@ const LENTIL_PLAN            = [
  { "band": "Micronutrients", "stage": "Early Growth", "product": "V-Zinc", "analysis": "Zinc 10% w/v", "rate": "1/5 pack", "method": "Spray", "pack": "Pack - 3 L", "slug": "v-zinc", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Grand Growth", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
- { "band": "Foliar", "stage": "Grand Growth", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
+ { "band": "Foliar", "stage": "Grand Growth", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
 ]
 
 const MAIZE_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
@@ -3296,7 +3296,7 @@ const MANGO_PLAN            = [
  { "band": "Secondary Nutrient", "stage": "Grand Growth", "product": "Cala-Mag V", "analysis": "N 10% · Ca 6% · Mg 4% · B 1%", "rate": "1 pack", "method": "Fertigation", "pack": "Pack - 1 L", "slug": "cala-mag-v", "commodity": false },
  { "band": "Soil Amendment", "stage": "Land Preparation", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "V-Zinc", "analysis": "Zinc 10% w/v", "rate": "2 packs", "method": "Fertigation", "pack": "Pack - 3 L", "slug": "v-zinc", "commodity": false },
- { "band": "Foliar", "stage": "Grand Growth", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray. 1 application", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
+ { "band": "Foliar", "stage": "Grand Growth", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray. 1 application", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
 ]
 
 const MUNGBEAN_MASH_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
@@ -3311,7 +3311,7 @@ const MUNGBEAN_MASH_PLAN            = [
  { "band": "Micronutrients", "stage": "Early Growth", "product": "V-Zinc", "analysis": "Zinc 10% w/v", "rate": "1/5 pack", "method": "Spray", "pack": "Pack - 3 L", "slug": "v-zinc", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth", "product": "VL-Boron", "analysis": "Boron 5%", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "v-boron", "commodity": false },
  { "band": "Foliar", "stage": "Grand Growth", "product": "VL-Micromix", "analysis": "Zn 5% · Fe 2% · Mn 2% · Cu 1% (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-micro-mix", "commodity": false },
- { "band": "Foliar", "stage": "Grand Growth", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
+ { "band": "Foliar", "stage": "Grand Growth", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
 ]
 
 // Tahir 10 Nov 2026 (CR-N12): onion "DOT" reads "DAT"; "(20 DAT, days after transplanting)" at first use, then "DAT". Urdu keys in urdu.ts still read DOT.
@@ -3336,7 +3336,7 @@ const ONION_PLAN            = [
  { "band": "Soil Amendment", "stage": "Land Preparation/Transplanting", "product": "V-Compost", "analysis": "OM 25% + N 5%", "rate": "1 bag", "method": "Apply in lines", "pack": "Bag - 20 kg", "slug": "v-compost", "commodity": false },
  { "band": "Soil Amendment", "stage": "Germination", "product": "Humi Grow", "analysis": "Humic acid 40% · K₂O 7%", "rate": "8 kg", "method": "Apply in lines", "pack": "Bag - 8 kg", "slug": "humi-grow", "commodity": false },
  { "band": "Micronutrients", "stage": "Early Growth (20 DAT)", "product": "V-Transform", "analysis": "Zinc 21%", "rate": "1 bag", "method": "With the first nitrogen application", "pack": "Bag - 3 kg", "slug": "v-transform", "commodity": false },
- { "band": "Foliar", "stage": "Grand Growth (40 DAT)", "product": "VL-NPK", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
+ { "band": "Foliar", "stage": "Grand Growth (40 DAT)", "product": "VL-NPK(Gurilla)", "analysis": "NPK 8:8:6 (w/v)", "rate": "1 pack", "method": "Spray", "pack": "Pack - 1 L", "slug": "vl-npk", "commodity": false }
 ]
 
 const POTATO_STAGES = ["Land Preparation", "Germination", "Early Growth", "Grand Growth", "Maturity"]
