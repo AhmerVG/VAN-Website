@@ -105,13 +105,13 @@
   /* 5 · the real price */
   K.mount('Urea-price equivalent for each kg of nitrogen taken out', 760, function (W, narrow) {
     var rows = [['Pakistan', RATE.pk], ['Bangladesh', at(NR_NUE.Bangladesh, 2023)], ['Egypt', at(NR_NUE.Egypt, 2023)], ['China (mainland)', at(NR_NUE['China (mainland)'], 2023)], ['World', at(NR_NUE.World, 2023)], ['United States', at(NR_NUE['United States'], 2023)]];
-    var rowH = 34, T = 8, L = narrow ? 104 : 150, R = 92, H = T + rows.length * rowH + 6;
+    var rowH = 34, T = 8, L = narrow ? 124 : 150, R = 92, H = T + rows.length * rowH + 6;
     var x = function (v) { return L + v / 700 * (W - L - R); };
     var b = '<line x1="' + x(193) + '" x2="' + x(193) + '" y1="' + (T - 4) + '" y2="' + H + '" stroke="' + MUTED + '" stroke-dasharray="4 3"/>';
     rows.forEach(function (r, i) { var n = r[0], rr = r[1], v = 193 / (rr / 100), yy = T + i * rowH, pk = n === 'Pakistan';
-      b += '<g>' + t(L - 8, yy + 20, narrow ? n.replace('China (mainland)', 'China').replace('United States', 'USA') : n + ', ' + (pk ? rr.toFixed(1) : Math.round(rr)) + '%', { a: 'end', fs: 12.5, fw: pk ? 700 : 400, fill: pk ? RED : INK }) +
+      b += '<g>' + t(L - 8, yy + 20, (narrow ? n.replace('China (mainland)', 'China').replace('United States', 'USA') : n) + ', ' + (pk ? rr.toFixed(1) : Math.round(rr)) + '%', { a: 'end', fs: 12.5, fw: pk ? 700 : 400, fill: pk ? RED : INK }) +
         '<rect x="' + L + '" y="' + (yy + 6) + '" width="' + (x(v) - L) + '" height="' + (rowH - 12) + '" fill="' + (pk ? RED : GREY) + '"/>' + t(x(v) + 6, yy + 21, 'Rs ' + Math.round(v / 10) * 10, { fs: 13, fw: 700, fill: pk ? RED : INK }) + '</g>'; });
-    return head('Urea-price equivalent at the 2023 NUE of other countries: from about Rs 660 at Pakistan’s NUE to about Rs 350 at world NUE', 'Rs per kg of nitrogen taken out in the harvested crop, at the Rabi 2024-25 urea price') +
+    return head('Urea-price equivalent at the 2023 NUE of each country: from about Rs 660 at Pakistan’s NUE to about Rs 350 at world NUE', 'Rs per kg of nitrogen taken out in the harvested crop, at the Rabi 2024-25 urea price') +
       '<div class="k-chart__draw">' + svg(W, H, 'Urea-price equivalent for each kg of nitrogen taken out in the harvested crop, at the 2023 NUE of each country', b) + '</div>' +
       '<p class="k-small">Each bar shows the urea-price equivalent for each kg of nitrogen taken out in the harvested crop if Pakistan’s NUE matched the 2023 NUE named on the bar: the urea price of Rs 193 divided by that NUE. The dashed line marks the urea price of Rs 193 a kg of nitrogen. Values are rounded to the nearest Rs 10.</p>' +
       src('NFDC, Fertilizer Review 2024-25, Table 38 (nitrogen from urea, Rabi 2024-25, Rs 193 a kg); FAOSTAT, Cropland Nutrient Balance, December 2025 release (2023). VAN calculation.');
@@ -198,7 +198,7 @@
         t(L - 8, yy + 4, (narrow ? n.replace('China (mainland)', 'China').replace('European Union', 'EU').replace('United States', 'USA') : n), { a: 'end', fs: 12.5, fw: pk ? 700 : 400, fill: pk ? RED : INK }) +
         '<line x1="' + x(a) + '" x2="' + x(bb) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + (pk ? RED : GREY) + '" stroke-width="3"/>' +
         '<circle cx="' + x(a) + '" cy="' + yy + '" r="5" fill="#fff" stroke="' + (pk ? RED : MUTED) + '" stroke-width="2"/><circle cx="' + x(bb) + '" cy="' + yy + '" r="5.5" fill="' + (pk ? RED : MUTED) + '"/>' +
-        t(x(Math.max(a, bb)) + 9, yy + 4, Math.round(bb), { fw: pk ? 700 : 400, fill: pk ? RED : MUTED }) + '</g>'; });
+        t(bb >= a ? x(bb) + 9 : x(bb) - 9, yy + 4, Math.round(bb), { a: bb >= a ? 'start' : 'end', fw: pk ? 700 : 400, fill: pk ? RED : MUTED }) + '</g>'; });
     return head('Nitrogen surplus per acre of cropland, 2000 and 2023: Pakistan from 28 to 53 kg (68.5 to 130.0 kg per hectare)', 'nitrogen surplus, kg of nitrogen per acre of cropland') +
       '<div class="k-chart__draw">' + svg(W, H, 'Nitrogen surplus per acre of cropland, 2000 and 2023', b) + '</div>' +
       '<p class="k-small">The open dot marks 2000, and the filled dot marks 2023 and carries the 2023 value. The green dashed line marks the EU Nitrogen Expert Panel’s upper limit for a desirable surplus, 32 kg per acre (80 kg per hectare). Because FAO’s surplus and the panel’s limit are not counted in the same way, the line is a rough guide. In 2023, Egypt, Bangladesh and mainland China had a larger nitrogen surplus per acre than Pakistan and India.</p>' +
@@ -239,7 +239,7 @@
 
   /* 12 · what each practice did to ammonia loss, global synthesis */
   K.mount('Change in ammonia loss by practice', 760, function (W, narrow) {
-    var rows = [['Controlled-release urea', -68, 'Technology'], ['Urease inhibitor', -54, 'Technology'], ['Deep placement', -55, 'Placement'], ['Irrigation after application', -35, 'Placement'], ['Split application', 0, 'Timing'], ['Nitrification inhibitor', 38, 'Technology']];
+    var rows = [['Controlled-release urea', -68, 'Technology'], ['Deep placement', -55, 'Placement'], ['Urease inhibitor', -54, 'Technology'], ['Irrigation after application', -35, 'Placement'], ['Split application', 0, 'Timing'], ['Nitrification inhibitor', 38, 'Technology']];
     var rowH = narrow ? 44 : 34, T = narrow ? 14 : 8, L = narrow ? 30 : 290, R = 50, H = T + rows.length * rowH + 24;
     var x = function (v) { return L + (v + 80) / 130 * (W - L - R); }, by = function (yy) { return narrow ? yy + 8 : yy; }, b = '';
     [-75, -50, -25, 0, 25].forEach(function (g) { b += '<g><line x1="' + x(g) + '" x2="' + x(g) + '" y1="' + T + '" y2="' + (T + rows.length * rowH) + '" stroke="' + (g === 0 ? MUTED : RULE) + '" stroke-dasharray="' + (g === 0 ? '0' : '2 3') + '"/>' + t(x(g), H - 6, g, { a: 'middle' }) + '</g>'; });
@@ -247,7 +247,7 @@
       b += '<g>' + t(narrow ? 0 : L - 8, narrow ? yy + 4 : yy + 21, n + (narrow ? '' : ' (' + r[2].toLowerCase() + ')'), { a: narrow ? 'start' : 'end', fs: 12.5, fill: INK }) +
         (v !== 0 ? '<rect x="' + Math.min(x(0), x(v)) + '" y="' + (by(yy) + 7) + '" width="' + Math.abs(x(v) - x(0)) + '" height="20" fill="' + (v < 0 ? GREEN : RED) + '"/>' : '<circle cx="' + x(0) + '" cy="' + (by(yy) + 17) + '" r="4" fill="' + MUTED + '"/>') +
         t(v < 0 ? x(v) - 6 : x(v) + 6, by(yy) + 21, v > 0 ? '+' + v : v === 0 ? 'no effect' : v, { a: v < 0 ? 'end' : 'start', fw: 700, fill: v < 0 ? GREEN : v > 0 ? RED : MUTED }) + '</g>'; });
-    return head('Change in ammonia lost, by practice, 824 observations worldwide: deep placement 55% less, urease inhibitors 54% less', '% change in ammonia lost, against the usual practice') +
+    return head('Change in ammonia lost, by practice, 824 observations worldwide: controlled-release urea 68% less, deep placement 55% less', '% change in ammonia lost, against the usual practice') +
       '<div class="k-chart__draw">' + svg(W, H, 'Change in ammonia loss by practice, global synthesis', b) + '</div>' +
       '<p class="k-small">Green bars show less ammonia lost than with the usual practice, and red bars more. Split application did not change ammonia loss; any benefit of split application comes from the crop taking up more of the nitrogen. The values are averages from many countries, mostly outside Pakistan, and they cannot be added together.</p>' +
       src('Pan, Lam, Mosier, Luo and Chen 2016, Agriculture, Ecosystems and Environment 232:283-289 (global synthesis of 824 observations).');
