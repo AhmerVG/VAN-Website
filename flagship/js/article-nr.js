@@ -34,10 +34,10 @@
     series.forEach(function (s) { b += '<path d="' + path(NR_NUE[s[0]]) + '" fill="none" stroke="' + s[1] + '" stroke-width="' + (s[0] === 'Pakistan' ? 3.5 : 2) + '" stroke-linejoin="round"/>'; });
     ends.forEach(function (e) { b += '<g><circle cx="' + x(2023) + '" cy="' + y(e.v) + '" r="' + (e.n === 'Pakistan' ? 5 : 3.5) + '" fill="' + e.c + '"/>' + t(x(2023) + 8, e.ly + 4, narrow ? (e.n === 'Pakistan' ? e.v.toFixed(1) : Math.round(e.v)) : e.n + ' ' + (e.n === 'Pakistan' ? e.v.toFixed(1) : Math.round(e.v)) + '%', { fs: 12.5, fw: e.n === 'Pakistan' ? 700 : 400, fill: e.c }) + '</g>'; });
     yearsTo(1961, 2023).forEach(function (yr) { b += '<rect x="' + (x(yr) - (W - L - R) / 124) + '" y="' + T + '" width="' + ((W - L - R) / 62) + '" height="' + (H - T - B) + '" fill="transparent"' + tip('<b>' + yr + '</b><br>' + series.map(function (s) { return s[0] + ': ' + f1(at(NR_NUE[s[0]], yr)) + '%'; }).reverse().join('<br>')) + '/>'; });
-    return head('Pakistan’s NUE fell from 54% in 1961 to 29.1% in 2023', 'NUE, %') +
+    return head('Pakistan’s NUE, 1961 to 2023: from 54% to 29.1%', 'NUE, %') +
       '<div class="k-row k-chips">' + PEERS.map(function (p) { var on = st.on.indexOf(p[0]) > -1; return '<button type="button" class="k-chipbtn" aria-pressed="' + on + '" data-peer="' + esc(p[0]) + '" style="border-color:' + p[1] + ';background:' + (on ? p[1] : 'transparent') + ';color:' + (on ? '#fff' : INK) + '">' + p[0] + '</button>'; }).join('') + '</div>' +
       '<div class="k-chart__draw">' + svg(W, H, 'NUE, Pakistan and other countries, 1961 to 2023', b) + '</div>' +
-      '<p class="k-small">Each line shows the NUE of 1 country or region in each year from 1961 to 2023. NUE counts the nitrogen added from all 5 sources: fertiliser, manure, rain and dust, legumes and seed. Select a name to show or hide that line. Pakistan is always shown.</p>' +
+      '<p class="k-small">Each line shows the NUE of one country or region in each year from 1961 to 2023, counting the nitrogen added from all five sources. Select a name to show or hide its line; Pakistan is always shown.</p>' +
       src('FAOSTAT, Cropland Nutrient Balance, December 2025 release, nitrogen, 1961 to 2023. FAO marks these values as estimates. China is mainland China. Because NUE is a share, its value is the same per acre and per hectare.');
   }, function (fig, st, repaint) {
     fig.querySelectorAll('[data-peer]').forEach(function (btn) { btn.addEventListener('click', function () { var n = btn.getAttribute('data-peer'); st.on = st.on.indexOf(n) > -1 ? st.on.filter(function (z) { return z !== n; }) : st.on.concat([n]); repaint(); var again = fig.querySelector('[data-peer="' + n + '"]'); if (again) again.focus(); }); });
@@ -59,9 +59,9 @@
         '<rect x="' + L + '" y="' + (yy + 4) + '" width="' + (x(v) - L) + '" height="' + (rowH - 8) + '" fill="' + (pk ? RED : v > 90 ? '#C9A27A' : GREY) + '"/>' +
         t(x(v) + 5, yy + 14.5, pk ? v.toFixed(1) : Math.round(v), { fw: pk ? 700 : 400, fill: pk ? RED : MUTED }) + '</g>';
     });
-    return head('Pakistan’s NUE of 29.1% was the 2nd lowest of the 29 countries that added 1 million tonnes of nitrogen or more to their cropland in 2023', 'NUE, 2023, %') +
+    return head('NUE of the 29 largest users of nitrogen, 2023: Pakistan second lowest at 29.1%', 'NUE, 2023, %') +
       '<div class="k-chart__draw">' + svg(W, H, 'NUE in 2023 for the 29 countries that added 1 million tonnes of nitrogen or more', b) + '</div>' +
-      '<p class="k-small">The countries are listed with the lowest NUE first. Hover over or tap a bar to see how much nitrogen that country added in 2023. Brown bars mark an NUE above 90%, where the soil may be depleted. Above 100%, crops take out more nitrogen than is added.</p>' +
+      '<p class="k-small">The countries are listed with the lowest NUE first. Hover over or tap a bar to see how much nitrogen that country added in 2023. Brown bars mark an NUE above 90%, where the soil may be depleted; above 100%, crops take out more nitrogen than is added.</p>' +
       src('FAOSTAT, Cropland Nutrient Balance, December 2025 release (2023). Countries listed by FAO name; China is mainland China. Range: EU Nitrogen Expert Panel 2015.');
   });
 
@@ -73,10 +73,10 @@
     var went = [['Taken out in the harvested crop', harvest, NAVY], ['Straw and stalks taken off', resid, '#6E86A6'], ['Lost to the air', air, '#C9845F'], ['Lost to water', water, '#2F6DB5'], ['Not accounted for', tot - harvest - resid - air - water, '#D9D6CC']];
     var bar = function (parts) { var xx = 0, o = ''; parts.forEach(function (p) { var w = p[1] / tot * W; o += '<g><rect x="' + xx + '" y="0" width="' + w + '" height="44" fill="' + p[2] + '" stroke="#fff" stroke-width="1"/>' + (w > 44 ? t(xx + 6, 28, f1(p[1]), { fs: 13, fw: 700, fill: p[0] === 'Not accounted for' ? INK : '#fff' }) : '') + '</g>'; xx += w; }); return o; };
     var legend = function (parts, dp) { return '<div class="k-row k-small k-legend">' + parts.map(function (p) { return '<span class="k-key"><span style="width:10px;height:10px;background:' + p[2] + ';display:inline-block;border:1px solid rgba(0,0,0,.1)"></span>' + p[0] + ' ' + f1(p[1], 2) + ' (' + (p[1] / tot * 100).toFixed(dp || 0) + '%)</span>'; }).join('') + '</div>'; };
-    return head('An estimated 2.1 million tonnes of the nitrogen added to Pakistan’s cropland in 2023 were lost to the air and to water', 'million tonnes of nitrogen, Pakistan, 2023') +
+    return head('Pakistan’s cropland nitrogen, 2023: an estimated 2.1 million tonnes lost to the air and to water', 'million tonnes of nitrogen, Pakistan, 2023') +
       '<div class="k-chart__draw"><p class="k-small"><b>Where the nitrogen came from</b></p>' + svg(W, 44, 'Nitrogen added to Pakistan\'s cropland in 2023, by source', bar(added), false) + legend(added) +
       '<p class="k-small"><b>Where the nitrogen went</b></p>' + svg(W, 44, 'Where the nitrogen added in 2023 went', bar(went), false) + legend(went, 1) + '</div>' +
-      '<p class="k-small">The upper bar shows the sources of the nitrogen added in 2023. The lower bar shows where that nitrogen went. FAO estimates 4 of the items in the lower bar: the harvested crop, the air, water, and straw and stalks taken off the field. FAO’s NUE counts only the nitrogen taken out in the harvested crop. Straw and stalks taken off the field as fodder, fuel or bedding are a separate FAO estimate. “Not accounted for” is the nitrogen added minus the 4 other items. VAN calculated it by subtraction. The nitrogen not accounted for includes whatever stays in the soil and whatever is lost by routes that FAO does not list.</p>' +
+      '<p class="k-small">The upper bar shows where the nitrogen added in 2023 came from, and the lower bar where it went. FAO estimates four of the items in the lower bar: the harvested crop, the air, water, and straw and stalks taken off the field as fodder, fuel or bedding. FAO’s NUE counts only the harvested crop. VAN calculated the fifth item, “not accounted for”, by subtracting the four others from the nitrogen added; it includes whatever stays in the soil and whatever is lost by routes that FAO does not list.</p>' +
       src('FAOSTAT, Cropland Nutrient Balance, December 2025 release (2023): inputs, crop harvest removal, crop residue removal, volatilisation and leaching. “Not accounted for”: VAN calculation.');
   });
 
@@ -96,9 +96,9 @@
     b += '<path d="' + harv + '" fill="none" stroke="' + NAVY + '" stroke-width="3.2"/>';
     if (!narrow) b += t(W - R + 6, y(last[0] / 2) + 4, 'Fertiliser', { fill: RED, fw: 700 }) + t(W - R + 6, y((last[0] + last[1]) / 2) + 4, 'Manure', { fill: '#C9731F' }) + t(W - R + 6, y((last[1] + last[4]) / 2) + 4, 'Other') + t(W - R + 6, y(at(NR_PK['Crop harvest removal'], 2023)) + 16, 'Harvested crop', { fs: 12.5, fw: 700, fill: NAVY });
     yrs.forEach(function (yr, i) { b += '<rect x="' + (x(yr) - (W - L - R) / 124) + '" y="' + T + '" width="' + ((W - L - R) / 62) + '" height="' + (H - T - B) + '" fill="transparent"' + tip('<b>' + yr + '</b><br>Nitrogen added: ' + Math.round(cum[i][4]).toLocaleString('en-US') + ' thousand tonnes<br>of which fertiliser ' + Math.round(at(NR_PK['Mineral fertilizers'], yr)).toLocaleString('en-US') + ' thousand tonnes<br>Taken out in the harvested crop: ' + Math.round(at(NR_PK['Crop harvest removal'], yr)).toLocaleString('en-US') + ' thousand tonnes') + '/>'; });
-    return head('From 1961 to 2023, fertiliser nitrogen rose to 73 times its 1961 level, against about 6 times for nitrogen taken out in the harvested crop', 'million tonnes of nitrogen a year, Pakistan') +
+    return head('Pakistan, 1961 to 2023: fertiliser nitrogen 73 times its 1961 level, nitrogen taken out in the harvested crop about six times', 'million tonnes of nitrogen a year, Pakistan') +
       '<div class="k-chart__draw">' + svg(W, H, 'Nitrogen added to Pakistan\'s cropland by source and nitrogen taken out in the harvested crop, 1961 to 2023', b) + '</div>' +
-      '<p class="k-small">The coloured layers show the nitrogen added each year, by source. “Other” is the nitrogen from rain and dust, legumes and seed. The navy line shows the nitrogen taken out in the harvested crop. The vertical distance between the top of the layers and the navy line is the nitrogen surplus as FAO counts it. FAO’s nitrogen surplus is the nitrogen added minus the nitrogen taken out in the harvested crop.</p>' +
+      '<p class="k-small">The coloured layers show the nitrogen added each year, by source; “Other” is the nitrogen from rain and dust, legumes and seed. The navy line shows the nitrogen taken out in the harvested crop. The gap between the top of the layers and the navy line is the nitrogen surplus as FAO counts it: the nitrogen added minus the nitrogen taken out in the harvested crop.</p>' +
       src('FAOSTAT, Cropland Nutrient Balance, December 2025 release, Pakistan, 1961 to 2023 (estimates).');
   });
 
@@ -111,20 +111,20 @@
     rows.forEach(function (r, i) { var n = r[0], rr = r[1], v = 193 / (rr / 100), yy = T + i * rowH, pk = n === 'Pakistan';
       b += '<g>' + t(L - 8, yy + 20, narrow ? n.replace('China (mainland)', 'China').replace('United States', 'USA') : n + ', ' + (pk ? rr.toFixed(1) : Math.round(rr)) + '%', { a: 'end', fs: 12.5, fw: pk ? 700 : 400, fill: pk ? RED : INK }) +
         '<rect x="' + L + '" y="' + (yy + 6) + '" width="' + (x(v) - L) + '" height="' + (rowH - 12) + '" fill="' + (pk ? RED : GREY) + '"/>' + t(x(v) + 6, yy + 21, 'Rs ' + Math.round(v / 10) * 10, { fs: 13, fw: 700, fill: pk ? RED : INK }) + '</g>'; });
-    return head('At the Rabi 2024-25 urea price, the urea-price equivalent would fall from about Rs 660 at Pakistan’s NUE to about Rs 350 at world NUE', 'Rs per kg of nitrogen taken out in the harvested crop, at the Rabi 2024-25 urea price') +
+    return head('Urea-price equivalent at the 2023 NUE of other countries: from about Rs 660 at Pakistan’s NUE to about Rs 350 at world NUE', 'Rs per kg of nitrogen taken out in the harvested crop, at the Rabi 2024-25 urea price') +
       '<div class="k-chart__draw">' + svg(W, H, 'Urea-price equivalent for each kg of nitrogen taken out in the harvested crop, at the 2023 NUE of each country', b) + '</div>' +
-      '<p class="k-small">Each bar shows the urea-price equivalent for each kg of nitrogen taken out in the harvested crop, if Pakistan’s NUE matched the 2023 NUE named on the bar. Each value is the Rs 193 urea price divided by the NUE named on the bar. The dashed line marks the urea price of Rs 193 a kg of nitrogen. Values are rounded to the nearest Rs 10.</p>' +
+      '<p class="k-small">Each bar shows the urea-price equivalent for each kg of nitrogen taken out in the harvested crop if Pakistan’s NUE matched the 2023 NUE named on the bar: the urea price of Rs 193 divided by that NUE. The dashed line marks the urea price of Rs 193 a kg of nitrogen. Values are rounded to the nearest Rs 10.</p>' +
       src('NFDC, Fertilizer Review 2024-25, Table 38 (nitrogen from urea, Rabi 2024-25, Rs 193 a kg); FAOSTAT, Cropland Nutrient Balance, December 2025 release (2023). VAN calculation.');
   });
 
   /* 6 · the illustrative national value, with a slider. The published chart has no drawing, so it is found by its title. */
   (function () {
-    var h = [].slice.call(document.querySelectorAll('.k-chart h4')).filter(function (e) { return e.textContent.indexOf('At Bangladesh’s NUE, Pakistan would need about 936 thousand tonnes less nitrogen') === 0; })[0];
+    var h = [].slice.call(document.querySelectorAll('.k-chart h4')).filter(function (e) { return e.textContent.indexOf('Nitrogen not needed for the same harvest at a higher NUE') === 0; })[0];
     if (!h) return;
     var fig = h.closest('.k-chart'), SALES = 3387, PRICE = 193, st = { t: at(NR_NUE.Bangladesh, 2023) };
     var marks = [['Bangladesh', at(NR_NUE.Bangladesh, 2023)], ['Egypt', at(NR_NUE.Egypt, 2023)], ['China (mainland)', at(NR_NUE['China (mainland)'], 2023)], ['World', at(NR_NUE.World, 2023)]];
     /* the frame is built once, so the slider keeps working while it is dragged; only the figures change */
-    fig.innerHTML = head('At Bangladesh’s NUE, Pakistan would need about 936 thousand tonnes less nitrogen for the same harvest, at 2024-25 sales') +
+    fig.innerHTML = head('Nitrogen not needed for the same harvest at a higher NUE: about 936 thousand tonnes at Bangladesh’s NUE, at 2024-25 sales') +
       '<label class="k-block k-small" for="nr-slider"><b class="nr-lab"></b></label>' +
       '<input id="nr-slider" type="range" min="29.5" max="60" step="0.1" value="' + st.t + '" style="width:100%;accent-color:' + GREEN + '">' +
       '<div class="k-row k-chips">' + marks.map(function (m) { return '<button type="button" class="k-chipbtn" aria-pressed="false" data-nue="' + m[1] + '">' + m[0] + ' ' + m[1].toFixed(1) + '%</button>'; }).join('') + '</div>' +
@@ -142,7 +142,7 @@
       q('.nr-a').textContent = Math.round((1 - RATE.pk / tt) * 100) + '%';
       q('.nr-b').textContent = Math.round(saved).toLocaleString('en-US') + ' thousand tonnes';
       q('.nr-c').textContent = 'Rs ' + Math.round(saved * PRICE / 1000) + ' billion';
-      q('.nr-p').textContent = 'Move the slider or tap a country to choose an NUE. The nitrogen needed for the same harvest falls in inverse proportion to NUE. At an NUE of ' + tt.toFixed(1) + '%, the same harvest needs about ' + Math.round(RATE.pk / tt * 100) + '% of the nitrogen it needs at Pakistan’s NUE of ' + RATE.pk.toFixed(1) + '%. That share is ' + RATE.pk.toFixed(2) + ' divided by ' + tt.toFixed(2) + ', with each NUE written to 2 decimal places. The calculation applies the reduction to the ' + SALES.toLocaleString('en-US') + ' thousand tonnes of nitrogen in the fertiliser sold in 2024-25. It values the nitrogen not needed at Rs ' + PRICE + ' a kg, the Rabi 2024-25 urea price. The calculation assumes that every source of nitrogen falls in the same proportion. It also assumes that the harvest stays the same. The result is a calculated value. The limits of the calculation are listed below the table.';
+      q('.nr-p').textContent = 'Move the slider or tap a country to choose an NUE. The nitrogen needed for the same harvest falls in inverse proportion to NUE: at an NUE of ' + tt.toFixed(1) + '%, the same harvest needs about ' + Math.round(RATE.pk / tt * 100) + '% of the nitrogen it needs at Pakistan’s NUE of ' + RATE.pk.toFixed(1) + '%, a share calculated as ' + RATE.pk.toFixed(2) + ' divided by ' + tt.toFixed(2) + '. The calculation applies the reduction to the ' + SALES.toLocaleString('en-US') + ' thousand tonnes of nitrogen in the fertiliser sold in 2024-25 and values the nitrogen not needed at Rs ' + PRICE + ' a kg, the Rabi 2024-25 urea price. It assumes that every source of nitrogen falls in the same proportion and that the harvest stays the same. The limits of the calculation are listed below the table.';
     };
     sl.addEventListener('input', function () { st.t = +sl.value; marks.forEach(function (m) { if (Math.abs(st.t - m[1]) < 0.05) st.t = m[1]; }); paint(); });
     fig.querySelectorAll('[data-nue]').forEach(function (b) { b.addEventListener('click', function () { st.t = +b.getAttribute('data-nue'); sl.value = st.t; paint(); }); });
@@ -158,9 +158,9 @@
       b += '<g>' + t(L - 8, yy + 22, narrow ? n.replace('United States', 'USA') : n, { a: 'end', fs: 12.5, fw: pk ? 700 : 400, fill: pk ? RED : INK }) +
         '<rect x="' + L + '" y="' + (yy + 6) + '" width="' + (x(p) - L) + '" height="13" fill="#C9731F"/>' + t(x(p) + 5, yy + 17, f1(p), { fs: 11.5 }) +
         '<rect x="' + L + '" y="' + (yy + 21) + '" width="' + Math.max(1.5, x(k) - L) + '" height="13" fill="' + (pk ? RED : '#7A5AC8') + '"/>' + t(Math.max(x(k), L + 2) + 5, yy + 32, f1(k), { fs: 11.5, fw: pk ? 700 : 400, fill: pk ? RED : MUTED }) + '</g>'; });
-    return head('For every 100 kg of nitrogen in 2023, Bangladesh used 37 kg of potash and Pakistan used 1.2 kg', 'kg of phosphate (P₂O₅) and potash (K₂O) per 100 kg of nitrogen, 2023') +
+    return head('Potash and phosphate for every 100 kg of nitrogen, 2023: Pakistan 1.2 kg of potash, Bangladesh 37 kg', 'kg of phosphate (P₂O₅) and potash (K₂O) per 100 kg of nitrogen, 2023') +
       '<div class="k-chart__draw">' + svg(W, H, 'Phosphate and potash used per 100 kg of nitrogen in 2023', b) + '</div>' +
-      '<p class="k-small">The <span style="color:#C9731F;font-weight:700">upper bar</span> for each country shows the phosphate (P₂O₅) used for every 100 kg of nitrogen. The <span style="color:#7A5AC8;font-weight:700">lower bar</span> shows the potash (K₂O) used for every 100 kg of nitrogen. Pakistan’s potash bar is red.</p>' +
+      '<p class="k-small">For each country, the <span style="color:#C9731F;font-weight:700">upper bar</span> shows the phosphate (P₂O₅) and the <span style="color:#7A5AC8;font-weight:700">lower bar</span> the potash (K₂O) used for every 100 kg of nitrogen. Pakistan’s potash bar is red.</p>' +
       src('FAOSTAT, Fertilizers by Nutrient, agricultural use per hectare of cropland, via Our World in Data (2023, as published on 23 November 2026); China as Our World in Data reports it. Ratios: VAN calculation. NFDC’s 2024-25 sales show the same pattern: 3,387 thousand tonnes of nitrogen, 919 of P₂O₅ and 44.5 of K₂O.');
   });
 
@@ -180,9 +180,9 @@
         t(x(2023) + 5, y(end('fert')) + 4, end('fert'), { fs: 11.5, fw: 700, fill: RED }) + t(x(2023) + 5, y(end('harvest')) + 4, end('harvest'), { fs: 11.5, fw: 700, fill: NAVY });
       return '<svg viewBox="0 0 ' + panelW + ' ' + H + '" width="100%" role="img" aria-label="' + esc(label + ': fertiliser nitrogen and nitrogen taken out in the harvested crop, average of 2014-16 = 100') + '">' + b + '</svg>';
     };
-    return head('In 2021-23, mainland China took out 10% more nitrogen in its harvested crops than in 2014-16 with 20% less fertiliser nitrogen', 'index, average of 2014-16 = 100') +
+    return head('Mainland China, 2014-16 to 2021-23: fertiliser nitrogen 20% lower, nitrogen taken out in the harvested crop 10% higher', 'index, average of 2014-16 = 100') +
       '<div class="k-chart__draw" style="display:grid;grid-template-columns:' + (narrow ? '1fr' : '1fr 1fr') + ';gap:24px">' + one('China (mainland)', 'Mainland China') + one('Pakistan', 'Pakistan') + '</div>' +
-      '<p class="k-small">The <span style="color:' + RED + ';font-weight:700">red</span> line shows the fertiliser nitrogen applied to cropland. The <span style="color:' + NAVY + ';font-weight:700">navy</span> line shows the nitrogen taken out in the harvested crop. Each line is set to 100 at its 2014-16 average. The label at the end of each line is its 2021-23 average. In 2015, China set a target of zero growth in fertiliser use by 2020.</p>' +
+      '<p class="k-small">The <span style="color:' + RED + ';font-weight:700">red</span> line shows the fertiliser nitrogen applied to cropland, and the <span style="color:' + NAVY + ';font-weight:700">navy</span> line the nitrogen taken out in the harvested crop. Each line is set to 100 at its 2014-16 average, and the label at the end of each line is its 2021-23 average. In 2015, China set a target of zero growth in fertiliser use by 2020.</p>' +
       src('FAOSTAT, Cropland Nutrient Balance, December 2025 release (mineral fertilisers and crop harvest removal, nitrogen). The 2015 target: Yu, Li and Doluschitz 2020, Sustainability 12(17):7028. VAN calculation of the index.');
   });
 
@@ -199,9 +199,9 @@
         '<line x1="' + x(a) + '" x2="' + x(bb) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + (pk ? RED : GREY) + '" stroke-width="3"/>' +
         '<circle cx="' + x(a) + '" cy="' + yy + '" r="5" fill="#fff" stroke="' + (pk ? RED : MUTED) + '" stroke-width="2"/><circle cx="' + x(bb) + '" cy="' + yy + '" r="5.5" fill="' + (pk ? RED : MUTED) + '"/>' +
         t(x(Math.max(a, bb)) + 9, yy + 4, Math.round(bb), { fw: pk ? 700 : 400, fill: pk ? RED : MUTED }) + '</g>'; });
-    return head('Pakistan’s nitrogen surplus nearly doubled from 2000 to 2023, from 28 to 53 kg per acre (68.5 to 130.0 kg per hectare)', 'nitrogen surplus, kg of nitrogen per acre of cropland') +
+    return head('Nitrogen surplus per acre of cropland, 2000 and 2023: Pakistan from 28 to 53 kg (68.5 to 130.0 kg per hectare)', 'nitrogen surplus, kg of nitrogen per acre of cropland') +
       '<div class="k-chart__draw">' + svg(W, H, 'Nitrogen surplus per acre of cropland, 2000 and 2023', b) + '</div>' +
-      '<p class="k-small">The open dot marks 2000. The filled dot marks 2023 and carries the 2023 value. The green dashed line marks the EU Nitrogen Expert Panel’s upper limit for a desirable surplus, 32 kg per acre (80 kg per hectare). FAO’s surplus and the panel’s limit are not counted in the same way. The line is therefore a rough guide. In 2023, Egypt, Bangladesh and mainland China had a larger nitrogen surplus per acre than Pakistan and India.</p>' +
+      '<p class="k-small">The open dot marks 2000, and the filled dot marks 2023 and carries the 2023 value. The green dashed line marks the EU Nitrogen Expert Panel’s upper limit for a desirable surplus, 32 kg per acre (80 kg per hectare). Because FAO’s surplus and the panel’s limit are not counted in the same way, the line is a rough guide. In 2023, Egypt, Bangladesh and mainland China had a larger nitrogen surplus per acre than Pakistan and India.</p>' +
       src('FAOSTAT, Cropland Nutrient Balance, December 2025 release, nitrogen balance per hectare of cropland, 2000 and 2023, converted to per acre (1 acre = 0.4047 hectare). EU Nitrogen Expert Panel 2015.');
   });
 
@@ -213,10 +213,10 @@
       b += '<g>' + t(L - 8, yy + 30, r[0], { a: 'end', fs: 13, fw: 700, fill: INK }) +
         '<rect x="' + L + '" y="' + (yy + 4) + '" width="' + (x(r[1]) - L) + '" height="20" fill="' + GREY + '"/>' + t(x(r[1]) + 6, yy + 19, f1(r[1], 2) + ' kg') +
         '<rect x="' + L + '" y="' + (yy + 28) + '" width="' + (x(h) - L) + '" height="20" fill="' + RED + '"/>' + t(x(h) + 6, yy + 43, f1(h) + ' kg', { fw: 700, fill: RED }) + '</g>'; });
-    return head('In 2024-25, the wheat equivalent of the nitrogen added for each kg taken out in the harvested crop was about 12 kg at market prices', 'kg of wheat at the market price') +
+    return head('Wheat equivalent, 2023-24 and 2024-25: about 12 kg of wheat in 2024-25 for each kg of nitrogen taken out in the harvested crop', 'kg of wheat at the market price') +
       '<div class="k-row k-small k-legend"><span class="k-key"><span style="width:10px;height:10px;background:' + GREY + ';display:inline-block"></span>Grey bar: wheat needed to buy 1 kg of nitrogen in urea</span><span class="k-key"><span style="width:10px;height:10px;background:' + RED + ';display:inline-block"></span>Red bar: wheat equivalent for each kg of nitrogen taken out in the harvested crop</span></div>' +
       '<div class="k-chart__draw">' + svg(W, H, 'Kg of wheat needed to buy 1 kg of nitrogen in urea, and the wheat equivalent for each kg of nitrogen taken out in the harvested crop', b) + '</div>' +
-      '<p class="k-small">The grey bar shows the kg of wheat, at the market price after harvest, needed to buy 1 kg of nitrogen in urea (NFDC). The red bar shows the grey figure divided by 29.1%, Pakistan’s NUE across all crops in 2023. The red bar is therefore the wheat equivalent of the nitrogen added for each kg taken out in the harvested crop. The wheat equivalent is a calculated value. It is not a measurement for wheat, because FAO publishes 1 NUE for all crops together.</p>' +
+      '<p class="k-small">The grey bar shows the kg of wheat, at the market price after harvest, needed to buy 1 kg of nitrogen in urea (NFDC). The red bar divides the grey figure by 29.1%, Pakistan’s NUE across all crops in 2023, which gives the wheat equivalent for each kg of nitrogen taken out in the harvested crop. Because FAO publishes one NUE for all crops together, the wheat equivalent is not a measurement for wheat.</p>' +
       src('NFDC, Fertilizer Review 2024-25, Tables 38 and 39 (market prices; wheat Rs 84.2 a kg in 2023-24 and Rs 55.4 in 2024-25); FAOSTAT, Cropland Nutrient Balance, December 2025 release (2023). VAN calculation.');
   });
 
@@ -231,9 +231,9 @@
     [1961, 1990, 2014, 2023].forEach(function (tt) { b += t(x(tt), H - 8, tt, { a: 'middle' }); });
     lines.forEach(function (l) { b += '<path d="' + p(l[1], l[2]) + '" fill="none" stroke="' + l[3] + '" stroke-width="2.4"' + (l[4] ? ' stroke-dasharray="' + l[4] + '"' : '') + '/>'; });
     if (!narrow) lines.forEach(function (l, i) { b += t(W - R + 8, T + 16 + i * 18, l[0] + ': ' + f1(at(l[1], 2014)) + '% (2014)', { fill: l[3] }); });
-    return head('For 2014, FAO’s series gives Pakistan an NUE of 31% and Bangladesh 39%, against 27% and 28% in the older series', 'NUE, %') +
+    return head('NUE in two series, 2014: FAO’s series 31% for Pakistan and 39% for Bangladesh; the older series 27% and 28%', 'NUE, %') +
       '<div class="k-chart__draw">' + svg(W, H, 'FAO’s NUE series and an older published NUE series for Pakistan and Bangladesh', b) + '</div>' +
-      '<p class="k-small">The solid lines show FAOSTAT’s Cropland Nutrient Balance, December 2025 release, for 1961 to 2023. The dashed lines show an older series that ends in 2014 (Lassaletta, Billen, Grizzetti, Anglade and Garnier 2014). Both series divide the nitrogen taken out in the harvested crop by the nitrogen added. They differ in how they estimate manure, fixation by legumes and the harvest.</p>' +
+      '<p class="k-small">The solid lines show FAOSTAT’s Cropland Nutrient Balance, December 2025 release, for 1961 to 2023, and the dashed lines an older series that ends in 2014 (Lassaletta, Billen, Grizzetti, Anglade and Garnier 2014). Both series divide the nitrogen taken out in the harvested crop by the nitrogen added, but they differ in how they estimate manure, fixation by legumes and the harvest.</p>' +
       src('FAOSTAT, Cropland Nutrient Balance, December 2025 release; Lassaletta et al. 2014, Environmental Research Letters 9:105011, via Our World in Data (CC BY 4.0).');
   });
 
@@ -247,9 +247,9 @@
       b += '<g>' + t(narrow ? 0 : L - 8, narrow ? yy + 4 : yy + 21, n + (narrow ? '' : ' (' + r[2].toLowerCase() + ')'), { a: narrow ? 'start' : 'end', fs: 12.5, fill: INK }) +
         (v !== 0 ? '<rect x="' + Math.min(x(0), x(v)) + '" y="' + (by(yy) + 7) + '" width="' + Math.abs(x(v) - x(0)) + '" height="20" fill="' + (v < 0 ? GREEN : RED) + '"/>' : '<circle cx="' + x(0) + '" cy="' + (by(yy) + 17) + '" r="4" fill="' + MUTED + '"/>') +
         t(v < 0 ? x(v) - 6 : x(v) + 6, by(yy) + 21, v > 0 ? '+' + v : v === 0 ? 'no effect' : v, { a: v < 0 ? 'end' : 'start', fw: 700, fill: v < 0 ? GREEN : v > 0 ? RED : MUTED }) + '</g>'; });
-    return head('Across 824 observations worldwide, deep placement cut ammonia loss from nitrogen fertiliser by 55% and urease inhibitors by 54%', '% change in ammonia lost, against the usual practice') +
+    return head('Change in ammonia lost, by practice, 824 observations worldwide: deep placement 55% less, urease inhibitors 54% less', '% change in ammonia lost, against the usual practice') +
       '<div class="k-chart__draw">' + svg(W, H, 'Change in ammonia loss by practice, global synthesis', b) + '</div>' +
-      '<p class="k-small">Green bars show less ammonia lost than with the usual practice. Red bars show more ammonia lost. Split application did not change ammonia loss. Any benefit of split application comes from the crop taking up more of the nitrogen. The values are averages from many countries, mostly outside Pakistan. They cannot be added together.</p>' +
+      '<p class="k-small">Green bars show less ammonia lost than with the usual practice, and red bars more. Split application did not change ammonia loss; any benefit of split application comes from the crop taking up more of the nitrogen. The values are averages from many countries, mostly outside Pakistan, and they cannot be added together.</p>' +
       src('Pan, Lam, Mosier, Luo and Chen 2016, Agriculture, Ecosystems and Environment 232:283-289 (global synthesis of 824 observations).');
   });
 })();
