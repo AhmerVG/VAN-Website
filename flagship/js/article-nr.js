@@ -103,7 +103,7 @@
   });
 
   /* 5 · the real price */
-  K.mount('Urea-price equivalent for each kg of nitrogen taken out', 760, function (W, narrow) {
+  K.mount('Nitrogen-price equivalent for each kg of nitrogen taken out', 760, function (W, narrow) {
     var rows = [['Pakistan', RATE.pk], ['Bangladesh', at(NR_NUE.Bangladesh, 2023)], ['Egypt', at(NR_NUE.Egypt, 2023)], ['China (mainland)', at(NR_NUE['China (mainland)'], 2023)], ['World', at(NR_NUE.World, 2023)], ['United States', at(NR_NUE['United States'], 2023)]];
     var rowH = 34, T = 8, L = narrow ? 124 : 150, R = 92, H = T + rows.length * rowH + 6;
     var x = function (v) { return L + v / 700 * (W - L - R); };
@@ -111,9 +111,9 @@
     rows.forEach(function (r, i) { var n = r[0], rr = r[1], v = 193 / (rr / 100), yy = T + i * rowH, pk = n === 'Pakistan';
       b += '<g>' + t(L - 8, yy + 20, (narrow ? n.replace('China (mainland)', 'China').replace('United States', 'USA') : n) + ', ' + (pk ? rr.toFixed(1) : Math.round(rr)) + '%', { a: 'end', fs: 12.5, fw: pk ? 700 : 400, fill: pk ? RED : INK }) +
         '<rect x="' + L + '" y="' + (yy + 6) + '" width="' + (x(v) - L) + '" height="' + (rowH - 12) + '" fill="' + (pk ? RED : GREY) + '"/>' + t(x(v) + 6, yy + 21, 'Rs ' + Math.round(v / 10) * 10, { fs: 13, fw: 700, fill: pk ? RED : INK }) + '</g>'; });
-    return head('Urea-price equivalent at the 2023 NUE of each country: from about Rs 660 at Pakistan’s NUE to about Rs 350 at world NUE', 'Rs per kg of nitrogen taken out in the harvested crop, at the Rabi 2024-25 urea price') +
-      '<div class="k-chart__draw">' + svg(W, H, 'Urea-price equivalent for each kg of nitrogen taken out in the harvested crop, at the 2023 NUE of each country', b) + '</div>' +
-      '<p class="k-small">Each bar shows the urea-price equivalent for each kg of nitrogen taken out in the harvested crop if Pakistan’s NUE matched the 2023 NUE named on the bar: the urea price of Rs 193 divided by that NUE. The dashed line marks the urea price of Rs 193 a kg of nitrogen. Values are rounded to the nearest Rs 10.</p>' +
+    return head('Nitrogen-price equivalent at the 2023 NUE of each country: from about Rs 660 at Pakistan’s NUE to about Rs 350 at world NUE', 'Rs per kg of nitrogen taken out in the harvested crop, at the Rabi 2024-25 nitrogen price') +
+      '<div class="k-chart__draw">' + svg(W, H, 'Nitrogen-price equivalent for each kg of nitrogen taken out in the harvested crop, at the 2023 NUE of each country', b) + '</div>' +
+      '<p class="k-small">Each bar shows the nitrogen-price equivalent for each kg of nitrogen taken out in the harvested crop if Pakistan’s NUE matched the 2023 NUE named on the bar: the nitrogen price of Rs 193 divided by that NUE. The dashed line marks the nitrogen price of Rs 193 a kg of nitrogen. Values are rounded to the nearest Rs 10.</p>' +
       src('NFDC, Fertilizer Review 2024-25, Table 38 (nitrogen from urea, Rabi 2024-25, Rs 193 a kg); FAOSTAT, Cropland Nutrient Balance, December 2025 release (2023). VAN calculation.');
   });
 
@@ -131,7 +131,7 @@
       '<div class="k-grid k-grid--3">' +
         '<div class="k-card k-card--soft"><div class="k-cap">Less nitrogen for the same harvest</div><div class="k-fig k-big nr-a"></div></div>' +
         '<div class="k-card k-card--soft"><div class="k-cap">Nitrogen not needed, at 2024-25 sales</div><div class="k-fig k-big nr-b"></div></div>' +
-        '<div class="k-card k-card--soft"><div class="k-cap">Urea-price equivalent a year</div><div class="k-fig k-big nr-c"></div></div></div>' +
+        '<div class="k-card k-card--soft"><div class="k-cap">Nitrogen-price equivalent a year</div><div class="k-fig k-big nr-c"></div></div></div>' +
       '<p class="k-small nr-p"></p>' +
       src('NFDC, Fertilizer Review 2024-25, Tables 3 and 38; FAOSTAT, Cropland Nutrient Balance, December 2025 release (2023). VAN calculation.');
     var sl = fig.querySelector('#nr-slider'), q = function (c) { return fig.querySelector(c); };
@@ -142,7 +142,7 @@
       q('.nr-a').textContent = Math.round((1 - RATE.pk / tt) * 100) + '%';
       q('.nr-b').textContent = Math.round(saved).toLocaleString('en-US') + ' thousand tonnes';
       q('.nr-c').textContent = 'Rs ' + Math.round(saved * PRICE / 1000) + ' billion';
-      q('.nr-p').textContent = 'Move the slider or tap a country to choose an NUE. The nitrogen needed for the same harvest falls in inverse proportion to NUE: at an NUE of ' + tt.toFixed(1) + '%, the same harvest needs about ' + Math.round(RATE.pk / tt * 100) + '% of the nitrogen it needs at Pakistan’s NUE of ' + RATE.pk.toFixed(1) + '%, a share calculated as ' + RATE.pk.toFixed(2) + ' divided by ' + tt.toFixed(2) + '. The calculation applies the reduction to the ' + SALES.toLocaleString('en-US') + ' thousand tonnes of nitrogen in the fertiliser sold in 2024-25 and values the nitrogen not needed at Rs ' + PRICE + ' a kg, the Rabi 2024-25 urea price. It assumes that every source of nitrogen falls in the same proportion and that the harvest stays the same. The limits of the calculation are listed below the table.';
+      q('.nr-p').textContent = 'Move the slider or tap a country to choose an NUE. The nitrogen needed for the same harvest falls in inverse proportion to NUE: at an NUE of ' + tt.toFixed(1) + '%, the same harvest needs about ' + Math.round(RATE.pk / tt * 100) + '% of the nitrogen it needs at Pakistan’s NUE of ' + RATE.pk.toFixed(1) + '%, a share calculated as ' + RATE.pk.toFixed(2) + ' divided by ' + tt.toFixed(2) + '. The calculation applies the reduction to the ' + SALES.toLocaleString('en-US') + ' thousand tonnes of nitrogen in the fertiliser sold in 2024-25 and values the nitrogen not needed at Rs ' + PRICE + ' a kg, the Rabi 2024-25 nitrogen price. It assumes that every source of nitrogen falls in the same proportion and that the harvest stays the same. The limits of the calculation are listed below the table.';
     };
     sl.addEventListener('input', function () { st.t = +sl.value; marks.forEach(function (m) { if (Math.abs(st.t - m[1]) < 0.05) st.t = m[1]; }); paint(); });
     fig.querySelectorAll('[data-nue]').forEach(function (b) { b.addEventListener('click', function () { st.t = +b.getAttribute('data-nue'); sl.value = st.t; paint(); }); });
