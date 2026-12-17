@@ -214,3 +214,42 @@
   document.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !pill.contains(e.target)) set(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 1000) set(false); });
 })();
+
+/* Product name kept on one line (Tahir, 17 Dec 2026): "VL-NPK" never breaks as "VL-" / "NPK"; a break is allowed only
+   before "(Gurilla)". Works on the page text and on text that scripts draw later. Loaded from site.js and article.js;
+   the flag makes it run once when a page loads both. textContent is unchanged. */
+(function () {
+  if (window.__vanNameHold) return; window.__vanNameHold = true;
+  var NAME = 'VL-NPK', SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, OPTION: 1, TITLE: 1, NOSCRIPT: 1 };
+  function held(p) { return p.nodeType === 1 && p.hasAttribute('data-hold') || (p.style && p.style.whiteSpace === 'nowrap' && p.textContent === NAME); }
+  function fix(t) {
+    var p = t.parentNode;
+    if (!p || p.nodeType !== 1 || SKIP[p.nodeName] || held(p) || t.nodeValue.indexOf(NAME) < 0) return;
+    if (p.closest && p.closest('svg,[contenteditable]')) return;
+    var f = document.createDocumentFragment();
+    t.nodeValue.split(/(VL-NPK)/).forEach(function (s, i) {
+      if (!s) return;
+      if (s === NAME) { var sp = document.createElement('span'); sp.setAttribute('data-hold', ''); sp.style.whiteSpace = 'nowrap'; sp.textContent = s; f.appendChild(sp); }
+      else { if (i > 0 && s.charAt(0) === '(') f.appendChild(document.createElement('wbr')); f.appendChild(document.createTextNode(s)); }
+    });
+    p.replaceChild(f, t);
+  }
+  function sweep(root) {
+    if (root.nodeType === 3) { fix(root); return; }
+    if (root.nodeType !== 1 || SKIP[root.nodeName]) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf(NAME) > -1) list.push(n);
+    list.forEach(fix);
+  }
+  function start() {
+    sweep(document.body);
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'characterData') fix(m.target);
+        else m.addedNodes.forEach(function (n) { sweep(n); });
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
