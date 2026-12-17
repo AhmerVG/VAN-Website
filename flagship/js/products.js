@@ -16,6 +16,19 @@
     var p = kv.split('='); if (p[0]) params[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || '');
   });
 
+  // A product name keeps each hyphenated word on one line (VL-NPK never breaks as "VL-" / "NPK"); it may break before a bracket (Tahir, 17 Dec 2026).
+  function nameEl(tag, cls, name) {
+    var n = el(tag, cls);
+    String(name).split(/(?=\()/).forEach(function (part, i) {
+      if (i) n.appendChild(document.createElement('wbr'));
+      part.split(/(\S*-\S*)/).forEach(function (bit) {
+        if (!bit) return;
+        if (bit.indexOf('-') > -1) { var s = el('span', '', bit); s.style.whiteSpace = 'nowrap'; n.appendChild(s); }
+        else n.appendChild(document.createTextNode(bit));
+      });
+    });
+    return n;
+  }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -384,7 +397,7 @@
       }
       btn.appendChild(st);
       var body = el('span', 'card__body');
-      body.appendChild(el('span', 'card__name', b.name));
+      body.appendChild(nameEl('span', 'card__name', b.name));
       body.appendChild(el('span', 'card__analysis', b.analysis));
       var tags = el('span', 'card__tags');
       // A card with its own tag list (data field tags) shows it, in the order of its Application row (Part 2.5 of the proposal).
@@ -447,7 +460,7 @@
     if (b.img) { var im = el('img', 'd__img'); im.src = 'flagship/img/packs/' + b.img + '.webp?v=' + (b.imgV || 2); im.alt = b.imgAlt; top.appendChild(im); }
     else top.appendChild(markSvg(b.cat, 'd__mark'));
     var tt = el('div');
-    var h = el('h2', 'd__name', b.name); h.id = 'drawerTitle'; tt.appendChild(h);
+    var h = nameEl('h2', 'd__name', b.name); h.id = 'drawerTitle'; tt.appendChild(h);
     tt.appendChild(el('p', 'd__analysis', b.analysis));
     if (b.picNote) tt.appendChild(el('p', 'note d__picnote', b.picNote));
     top.appendChild(tt); dBody.appendChild(top);

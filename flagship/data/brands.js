@@ -219,7 +219,7 @@ window.VAN_BRANDS = [
     about: ['VL-NPK(Gurilla) supplies nitrogen, phosphorus and potassium.', 'The bottle now on sale is labelled Gurilla NPK 8.8.6.'],
     guidance: [],
     wheat: [],
-    registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for VL-NPK(Gurilla).'],
+    registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for VL-NPK.'],
     img: 'vl-npk', imgAlt: 'The 1 L bottle of VL-NPK(Gurilla), labelled Gurilla NPK 8.8.6.'
   },
   {
