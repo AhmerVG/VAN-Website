@@ -247,7 +247,7 @@
       b += '<g>' + t(narrow ? 0 : L - 8, narrow ? yy + 4 : yy + 21, n + (narrow ? '' : ' (' + r[2].toLowerCase() + ')'), { a: narrow ? 'start' : 'end', fs: 12.5, fill: INK }) +
         (v !== 0 ? '<rect x="' + Math.min(x(0), x(v)) + '" y="' + (by(yy) + 7) + '" width="' + Math.abs(x(v) - x(0)) + '" height="20" fill="' + (v < 0 ? GREEN : RED) + '"/>' : '<circle cx="' + x(0) + '" cy="' + (by(yy) + 17) + '" r="4" fill="' + MUTED + '"/>') +
         t(v < 0 ? x(v) - 6 : x(v) + 6, by(yy) + 21, v > 0 ? '+' + v : v === 0 ? 'no effect' : v, { a: v < 0 ? 'end' : 'start', fw: 700, fill: v < 0 ? GREEN : v > 0 ? RED : MUTED }) + '</g>'; });
-    return head('Change in ammonia lost, by practice, 824 observations worldwide: controlled-release urea 68% less, deep placement 55% less', '% change in ammonia lost, against the usual practice') +
+    return head('Change in ammonia lost, by practice, 824 observations worldwide: from 68% less to 38% more', '% change in ammonia lost, against the usual practice') +
       '<div class="k-chart__draw">' + svg(W, H, 'Change in ammonia loss by practice, global synthesis', b) + '</div>' +
       '<p class="k-small">Green bars show less ammonia lost than with the usual practice, and red bars more. Split application did not change ammonia loss; any benefit of split application comes from the crop taking up more of the nitrogen. The values are averages from many countries, mostly outside Pakistan, and they cannot be added together.</p>' +
       src('Pan, Lam, Mosier, Luo and Chen 2016, Agriculture, Ecosystems and Environment 232:283-289 (global synthesis of 824 observations).');
