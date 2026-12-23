@@ -1,5 +1,5 @@
-/* "Soil Poverty: Punjab's Potash": the 2 charts of source/src/pages/SoilPoverty.tsx (FanChart, BalanceLines), ported on
-   26 Nov 2026. Every sentence, figure and calculation is copied unchanged; the data below is
+/* Words of the charts: new text of 23 Dec 2026. "Soil Poverty: Punjab's Potash": the 2 charts of source/src/pages/SoilPoverty.tsx (FanChart, BalanceLines), ported on
+   26 Nov 2026. Every figure and calculation is unchanged; the data below is
    source/src/data/soilPoverty.ts as published. */
 (function () {
   'use strict';
@@ -12,7 +12,7 @@
   function tip(html) { return ' data-tip="' + esc(html) + '"'; }
 
   /* the fan: Punjab average available potash, red below 100 ppm */
-  K.mount('Projected average available soil potassium in Punjab', 760, function (W, narrow) {
+  K.mount('Line chart of the average available potassium in Punjab', 760, function (W, narrow) {
     var H = Math.round(W * (narrow ? 0.95 : 0.56)), L = 40, R = narrow ? 62 : 70, T = 16, B = 34;
     var x = function (yr) { return L + (yr - 2018) / 32 * (W - L - R); }, y = function (v) { return T + (1 - Math.max(0, v) / 140) * (H - T - B); };
     var band = function (lo, hi) { return SP_FAN.map(function (r, i) { return (i ? 'L' : 'M') + x(r[0]) + ' ' + y(r[hi]); }).join(' ') + ' ' + SP_FAN.slice().reverse().map(function (r) { return 'L' + x(r[0]) + ' ' + y(r[lo]); }).join(' ') + ' Z'; };
@@ -24,18 +24,18 @@
     b += '<path d="' + band(1, 5) + '" fill="' + NAVY + '" opacity="0.13"/><path d="' + band(2, 4) + '" fill="' + NAVY + '" opacity="0.25"/>' +
       '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(100) + '" y2="' + y(100) + '" stroke="' + RED + '" stroke-width="1.5" stroke-dasharray="6 4"/>' + t(W - R + 6, y(100) + 4, '100 ppm', { fs: 13, fw: 700, fill: RED });
     SP_FAN.slice(1).forEach(function (r, i) { b += '<line x1="' + x(SP_FAN[i][0]) + '" y1="' + y(SP_FAN[i][3]) + '" x2="' + x(r[0]) + '" y2="' + y(r[3]) + '" stroke="' + (r[3] >= 100 ? NAVY : RED) + '" stroke-width="3.5" stroke-linecap="round"/>'; });
-    SP_FAN.forEach(function (r) { b += '<circle cx="' + x(r[0]) + '" cy="' + y(r[3]) + '" r="7" fill="transparent"' + tip('<b>' + lab(r[0]) + '</b><br>Median case ' + r[3] + ' ppm<br>Worst case ' + r[1] + ', best case ' + r[5]) + '/>'; });
+    SP_FAN.forEach(function (r) { b += '<circle cx="' + x(r[0]) + '" cy="' + y(r[3]) + '" r="7" fill="transparent"' + tip('<b>' + lab(r[0]) + '</b><br>Middle case ' + r[3] + ' ppm<br>Worst case ' + r[1] + ', best case ' + r[5]) + '/>'; });
     b += '<circle cx="' + x(cross[0]) + '" cy="' + y(cross[3]) + '" r="6" fill="none" stroke="' + RED + '" stroke-width="2"/>' + t(x(cross[0]) + 10, y(cross[3]) - 10, lab(cross[0]), { fs: 13, fw: 700, fill: RED }) +
       t(x(2018) + 4, y(SP_FAN[0][3]) - 8, SP_FAN[0][3], { fill: NAVY }) + t(W - R + 6, y(last[3]) + 4, Math.round(last[3]), { fs: 13, fw: 700, fill: RED }) +
       t(L + 8, y(0) - 10, narrow ? 'Below 100 ppm' : 'Below the 100 ppm warning line', { fs: 13, fw: 700, fill: RED });
-    return head('If potash fertiliser use does not rise, the model’s median case projects that Punjab’s average available soil potassium will fall below 100 ppm in ' + lab(cross[0]), 'ppm, modelled') +
-      '<div class="k-chart__draw"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="margin-top:10px" role="img" aria-label="Projected average available soil potassium in Punjab if potash fertiliser use does not rise (modelled): in the median case it falls from 129.8 ppm in about 2016 to 2018 to about 81 ppm in 2049-50, passing below 100 ppm in 2035-36">' + b + '</svg></div>' +
-      '<p class="k-small">The line shows Punjab’s average available soil potassium in the median case of the model runs, in ppm. In the median case, Punjab’s average available soil potassium falls from 129.8 ppm in about 2016 to 2018 to about 81 ppm in 2049-50. The line turns red where it is below 100 ppm. The light band runs from the worst case to the best case. The dark band holds the middle 50% of the runs. Each band edge is a percentile of all the runs in that year. A band edge therefore does not trace any single run. The figure at the right end of the line is the median case for 2049-50. The line starts at 129.8 ppm, the average of the samples measured in about 2016 to 2018, weighted by cultivated area. Each crop year is plotted at the calendar year in which it ends. For example, 2036 on the axis is the crop year 2035-36.</p>' +
-      src('This report’s model runs, with the yearly fall taken from the SFRI trend line for Punjab, 2003 to 2009.');
+    return head('Available potassium in Punjab’s soil, if potash fertiliser does not rise', 'ppm, average for Punjab; the middle case falls below 100 ppm in ' + lab(cross[0]) + ' (modelled)') +
+      '<div class="k-chart__draw"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="margin-top:10px" role="img" aria-label="Line chart of the average available potassium in Punjab’s soil if potash fertiliser does not rise (modelled): in the middle case it falls from 129.8 ppm in about 2016 to 2018 to about 81 ppm in 2049-50, and below 100 ppm in 2035-36">' + b + '</svg></div>' +
+      '<p class="k-small">The line shows the middle case. It starts at 129.8 ppm, the average of the samples tested in about 2016 to 2018, weighted by the cultivated area of each district, and turns red below 100 ppm. The light band runs from the worst case to the best case, and the dark band holds the middle half of the runs. The year 2035 on the chart means the crop year 2034-35.</p>' +
+      src('This report’s model runs. The yearly fall is taken from the SFRI trend for Punjab, 2003 to 2009.');
   });
 
   /* the balance: what 5 crops take out, what goes back */
-  K.mount('Potassium (as K₂O) taken out by 5 crops and put back', 760, function (W, narrow) {
+  K.mount('Line chart of the potash removed by five crops', 760, function (W, narrow) {
     var H = Math.round(W * (narrow ? 0.9 : 0.5)), L = 44, R = narrow ? 48 : 190, T = 16, B = 34;
     var x = function (yr) { return L + (yr - 1972) / 52 * (W - L - R); }, y = function (v) { return T + (1 - v / 1000) * (H - T - B); };
     var line = function (k) { return SP_BALANCE.map(function (r, i) { return (i ? 'L' : 'M') + x(r[0]) + ' ' + y(r[k]); }).join(' '); };
@@ -43,11 +43,11 @@
     [0, 200, 400, 600, 800, 1000].forEach(function (g) { b += '<g><line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="' + RULE + '" stroke-dasharray="2 3"/>' + t(L - 8, y(g) + 4, g, { a: 'end' }) + '</g>'; });
     (narrow ? [1980, 2000, 2020] : [1980, 1990, 2000, 2010, 2020]).forEach(function (tt) { b += t(x(tt), H - 10, tt, { a: 'middle' }); });
     b += '<path d="' + line(3) + '" fill="none" stroke="' + MUTED + '" stroke-width="1.6" stroke-dasharray="5 4"/><path d="' + line(1) + '" fill="none" stroke="' + NAVY + '" stroke-width="3"/><path d="' + line(2) + '" fill="none" stroke="' + RED + '" stroke-width="3"/>';
-    SP_BALANCE.forEach(function (r) { b += '<rect x="' + (x(r[0]) - 4) + '" y="' + T + '" width="8" height="' + (H - T - B) + '" fill="transparent"' + tip('<b>' + yrLab(r[0]) + '</b><br>Potassium taken out by the 5 crops ' + r[1] + '<br>All potassium put back ' + r[3] + '<br>Potash fertiliser ' + r[2]) + '/>'; });
-    b += t(W - R + 6, y(last[1]) + 4, narrow ? last[1] : 'Taken out by crops ' + last[1], { fs: 13, fw: 700, fill: NAVY }) + t(W - R + 6, y(last[3]) + 4, narrow ? last[3] : 'All potassium put back ' + last[3]) + t(W - R + 6, y(last[2]) - 2, narrow ? last[2] : 'Potash fertiliser ' + last[2], { fs: 13, fw: 700, fill: RED });
-    return head('In 2023-24, 5 crops took an estimated ' + last[1].toLocaleString('en-US') + ',000 tonnes of K₂O out of Punjab’s soils, against ' + last[2] + ',000 tonnes put back as potash fertiliser', 'thousand tonnes of K₂O a year') +
-      '<div class="k-chart__draw"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="margin-top:10px" role="img" aria-label="Potassium (as K₂O) taken out by 5 crops and put back, Punjab, 1971-72 to 2023-24">' + b + '</svg></div>' +
-      '<p class="k-small">The chart shows Punjab’s potassium balance for the crop years 1971-72 to 2023-24, in thousand tonnes of K₂O a year. The navy line shows the potassium taken out by wheat, rice, sugarcane, maize and cotton, as estimated by the model. The dashed line shows all the potassium put back in potash fertiliser, manure and irrigation water, as estimated by the model. The red line shows potash fertiliser alone (Punjab Development Statistics to 2015-16, NFDC from 2016-17).</p>' +
-      src('This report’s model, using Bureau of Statistics Punjab crop data, and fertiliser data from Punjab Development Statistics (to 2015-16) and NFDC (from 2016-17).');
+    SP_BALANCE.forEach(function (r) { b += '<rect x="' + (x(r[0]) - 4) + '" y="' + T + '" width="8" height="' + (H - T - B) + '" fill="transparent"' + tip('<b>' + yrLab(r[0]) + '</b><br>Potash removed by the five crops ' + r[1] + '<br>All potash put back ' + r[3] + '<br>Potash fertiliser ' + r[2]) + '/>'; });
+    b += t(W - R + 6, y(last[1]) + 4, narrow ? last[1] : 'Removed by crops ' + last[1], { fs: 13, fw: 700, fill: NAVY }) + t(W - R + 6, y(last[3]) + 4, narrow ? last[3] : 'All potash put back ' + last[3]) + t(W - R + 6, y(last[2]) - 2, narrow ? last[2] : 'Potash fertiliser ' + last[2], { fs: 13, fw: 700, fill: RED });
+    return head('Potash removed by crops and put back in Punjab', 'thousand tonnes of potash (K₂O) a year; ' + last[1] + ' removed and ' + last[3] + ' put back in 2023-24 (estimated)') +
+      '<div class="k-chart__draw"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="margin-top:10px" role="img" aria-label="Line chart of the potash removed by five crops and put back in Punjab, 1971-72 to 2023-24">' + b + '</svg></div>' +
+      '<p class="k-small">The navy line shows the potash removed by wheat, rice, sugarcane, maize and cotton. The dashed line shows all the potash put back in fertiliser, manure and irrigation water. The red line shows potash fertiliser alone. Manure and irrigation water are held at their recent level in every year, which is probably too high for the early years. Up to 1983-84, the chart therefore shows more potash put back than removed. The chart uses the first of the two readings of the manure figure explained below.</p>' +
+      src('This report’s model; crop data from the Bureau of Statistics Punjab; potash fertiliser from Punjab Development Statistics (to 2015-16) and the National Fertilizer Development Centre, NFDC (from 2016-17).');
   });
 })();
