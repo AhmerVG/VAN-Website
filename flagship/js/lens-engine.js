@@ -85,11 +85,11 @@ let LENSES = [
 
  { id:'nitrogen', tab:'Cereal yield to nitrogen ratio', src:'FAO', topic:'Nitrogen applied and cereal yield', kind:'country',
    opts:[['nue','NUE'],['pfp','Cereal yield to nitrogen ratio'],['yoy','Year to year, Pakistan']], opt:'nue',
-   // D-325, 4 Nov 2026: nue moved from Lassaletta et al. 2014 (1961-2014, no world figure) to FAOSTAT Cropland Nutrient Balance, December 2025 release (1961-2023), Tahir's ruling; independently audited. Revert: lenses.json nue and these 3 strings from the D-324 commit (84a19fe).
-   sub:{ nue:{kind:'country', years:[1961,2023], unit:'NUE, %', dec:1,
+   // D-325, 4 Nov 2026: nue moved from Lassaletta et al. 2014 (1961-2014, no world figure) to FAOSTAT Cropland Nutrient Balance, December 2025 release (1961-2023), Tahir's ruling; independently audited. 23 Dec 2026, Tahir's YES: December 2026 release (1961-2024). Revert: lenses.json nue and these 3 strings from the D-324 commit (84a19fe).
+   sub:{ nue:{kind:'country', years:[1961,2024], unit:'NUE, %', dec:1,
               read:'The figures in this chart are FAO estimates. The figure for China covers mainland China only. In these estimates, the nitrogen added to cropland includes nitrogen from all sources: fertiliser, manure, fixation by legumes, rain and dust, and seed. NUE counts only the part of this nitrogen that is taken out in the harvested crop. The nitrogen not taken out in the harvested crop is removed in straw and stalks, is lost to the air or lost to water, or is not accounted for in FAO’s estimate. Because NUE counts only the nitrogen in the harvested crop, NUE is a different measure from the nitrogen “taken up” by the crop. Nitrogen taken up by the crop means nitrogen absorbed by the plant.',
               // L1 editor 7 Nov 2026 (whyshift m7): 'it' given its noun. Was 'Because it is a percentage, it is the same ...'
-              source:'FAOSTAT, Cropland Nutrient Balance, December 2025 release (FAO estimates). Because NUE is a percentage, NUE is the same whether it is worked out per acre or per hectare.'},
+              source:'FAOSTAT, Cropland Nutrient Balance, December 2026 release (FAO estimates). Because NUE is a percentage, NUE is the same whether it is worked out per acre or per hectare.'},
          pfp:{kind:'country', years:[1961,2023], unit:'cereal yield to nitrogen ratio', dec:0, log:true,
               read:'The ratio does not come from crop trials. The nitrogen figure is spread over all cropland, including cotton, sugarcane, fodder and fallow. The yield is per acre of cereal land. The chart does not measure the effect of nitrogen on cereal yield.',
               source:'Calculated from FAO cereal yield and FAO nitrogen use per area of cropland, via Our World in Data (CC BY 4.0). The ratio is the same whether it is worked out per acre or per hectare.'},
