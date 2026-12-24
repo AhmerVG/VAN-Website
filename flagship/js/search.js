@@ -80,7 +80,7 @@
     if (!words(q).length) { list.innerHTML = ''; note.textContent = ''; return; }
     note.textContent = r.length ? '' : 'No page matches your search. Try another word.';
     list.innerHTML = r.map(function (e) {
-      return '<li><a class="sx__hit" href="' + esc(e.u) + '"><span class="sx__kind">' + esc(e.k) + '</span><span class="sx__t">' + esc(e.t) + '</span>' + (e.d ? '<span class="sx__d">' + esc(e.d) + '</span>' : '') + '</a></li>';
+      return '<li><a class="sx__hit" href="' + esc(e.u) + '"' + (e.n ? ' target="_blank" rel="noopener"' : '') + '><span class="sx__kind">' + esc(e.k) + '</span><span class="sx__t">' + esc(e.t) + '</span>' + (e.d ? '<span class="sx__d">' + esc(e.d) + '</span>' : '') + '</a></li>';
     }).join('');
   }
   var last = null;
@@ -91,7 +91,7 @@
   box.addEventListener('click', function (e) { if (e.target === box) close(); });
   input.addEventListener('input', render);
   input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { var a = list.querySelector('a'); if (a) { e.preventDefault(); window.location.href = a.getAttribute('href'); } }
+    if (e.key === 'Enter') { var a = list.querySelector('a'); if (a) { e.preventDefault(); if (a.target === '_blank') { window.open(a.getAttribute('href'), '_blank', 'noopener'); close(); } else window.location.href = a.getAttribute('href'); } }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !box.hidden) close();

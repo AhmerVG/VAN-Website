@@ -98,8 +98,13 @@ h1,h2,h3,p{margin:0}
 .top .cta{min-height:48px;padding:0 18px;font-size:16px}
 #bar{position:absolute;left:0;bottom:-5px;height:5px;width:100%;background:var(--gd);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .nl{display:flex;gap:26px;align-items:center}
+.nl a.home::before{content:"← "}
+footer a{display:inline-block;padding:12px 0;color:var(--em);font-weight:500;text-underline-offset:3px}
+.homebar{display:none}
+@media(max-width:1020px){.homebar{display:flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ch);color:var(--bn);font:500 16px/1.2 "Public Sans",sans-serif;text-decoration:none}}
+@media print{.homebar{display:none}}
 .mb{display:none;min-height:48px;padding:0 14px;border:2px solid var(--ch);border-radius:6px;background:transparent;color:var(--ch);font:900 16px/1 "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
-@media(max-width:860px){.top nav{gap:10px}.js .mb{display:inline-flex;align-items:center}
+@media(max-width:1020px){.top nav{gap:10px}.js .mb{display:inline-flex;align-items:center}
  .nl{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bn);border-bottom:2px solid var(--ch);padding:4px 20px 10px;box-shadow:0 14px 24px rgba(20,26,23,.12)}
  .top nav.nav-open .nl{display:flex}.nl a.l{font-size:19px;padding:15px 2px;border-top:1px solid rgba(20,26,23,.16)}.nl a.l:first-child{border-top:0}.nl a.l::after{display:none}}
 @media(max-width:380px){.top .wrap>a img{width:104px;height:auto}.top nav{gap:8px}.mb{padding:0 10px}.top .cta{padding:0 12px}}
@@ -403,10 +408,11 @@ footer{position:relative;z-index:1;border-top:2px solid var(--ch);padding:22px 0
 <body class="nojs">
 <canvas id="soil" aria-hidden="true"></canvas>
 
+<a class="homebar" href="index.html">← Back to the VAN website</a>
 <header class="top">
   <div class="wrap">
     <a href="index.html" aria-label="Vital Agri Nutrients, home"><img src="flagship/img/brand/van-logo.svg" alt="Vital Agri Nutrients" width="139" height="38"></a>
-    <nav aria-label="On this page"><button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="nl">Menu</button><div class="nl" id="nl"><a class="l" href="#manifesto">Manifesto</a><a class="l" href="#problems">Problems</a><a class="l" href="#open">Openings</a><a class="l" href="#hire">How we hire</a><a class="l" href="#facts">Facts</a></div><a class="cta" href="#apply">Apply</a></nav>
+    <nav aria-label="On this page"><button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="nl">Menu</button><div class="nl" id="nl"><a class="l home" href="index.html">VAN home</a><a class="l" href="#manifesto">Manifesto</a><a class="l" href="#problems">Problems</a><a class="l" href="#open">Openings</a><a class="l" href="#hire">How we hire</a><a class="l" href="#facts">Facts</a></div><a class="cta" href="#apply">Apply</a></nav>
   </div>
   <div id="bar"></div>
 </header>
@@ -688,7 +694,7 @@ footer{position:relative;z-index:1;border-top:2px solid var(--ch);padding:22px 0
   </div>
 </section>
 </main>
-<footer><div class="wrap">Vital Agri Nutrients · Careers · hr@van.com.pk</div></footer>
+<footer><div class="wrap">Vital Agri Nutrients · Careers · hr@van.com.pk · <a class="home" href="index.html">Back to the VAN website</a></div></footer>
 <div id="depth" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
 <div id="picks" role="status"><p id="picksText"></p><a class="cta" href="#apply">Apply with these</a></div>
 
@@ -710,9 +716,9 @@ if('IntersectionObserver' in window){
  /* text a fast scroll or a jump has passed is shown too, never left hidden */
  let rvT=0;addEventListener('scroll',()=>{if(rvT)return;rvT=requestAnimationFrame(()=>{rvT=0;$$('.rv:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight){e.classList.add('in');io.unobserve(e)}})})},{passive:true});
  /* mark the section being read in the header */
- const links=$$('.top a.l');
+ const links=$$('.top a.l:not(.home)');
  const spy=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(l=>l.hash==='#'+e.target.id);if(!a)return;if(e.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -50% 0px'});
- links.forEach(l=>{const s=$(l.hash);if(s)spy.observe(s)});
+ links.forEach(l=>{const s=l.hash.length>1?$(l.hash):null;if(s)spy.observe(s)});
 }else $$('.rv').forEach(e=>e.classList.add('in'));
 
 /* ---------- 01 the loop: soil, crop, bag, and back to soil ---------- */
