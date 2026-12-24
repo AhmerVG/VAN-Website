@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers · Vital Agri Nutrients</title>
+<meta name="description" content="Careers at Vital Agri Nutrients. The world needs to eat, so the soil must stay alive. Choose the problem you want to work on in chemistry, agronomy, data or operations, and write to our HR team.">
+<link rel="canonical" href="https://www.van.com.pk/careers.html">
+<meta name="theme-color" content="#F7F5F0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vital Agri Nutrients">
+<meta property="og:title" content="Careers · Vital Agri Nutrients">
+<meta property="og:description" content="Careers at Vital Agri Nutrients. The world needs to eat, so the soil must stay alive. Choose the problem you want to work on in chemistry, agronomy, data or operations, and write to our HR team.">
+<meta property="og:url" content="https://www.van.com.pk/careers.html">
+<meta property="og:image" content="https://www.van.com.pk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Public+Sans:wght@400;500;900&display=swap" media="print">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Public+Sans:wght@400;500;900&display=swap"></noscript>
+<style>
+/* =====================================================================
+   VAN careers. One file, no build step.
+   Order of this sheet: tokens, base, shared parts, then each section in
+   page order, then the fixed parts (picks bar, depth gauge), then the
+   no-script and reduced-motion fallbacks.
+   ===================================================================== */
+
+/* ---------- tokens ---------- */
+:root{
+  --ch:#141A17;   /* charcoal: text */
+  --bn:#F7F5F0;   /* bone: ground */
+  --em:#1B5E20;   /* emerald */
+  --gd:#E5A93C;   /* gold: calls to action */
+  --s2:#B9791F;--s3:#7A4B12;--s4:#4A3320;   /* soil browns, top to base */
+  --soft:#E6EDE3;--ink2:#3F4A43;--err:#A32D2D;--line:rgba(20,26,23,.2);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --top:68px;     /* header height */
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--top);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bn);color:var(--ch);font:400 18px/1.55 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+::selection{background:var(--gd);color:var(--ch)}
+:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- shared parts ---------- */
+.hx{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.94;font-size:clamp(40px,8.2vw,124px);text-wrap:balance}
+.h2{font-size:clamp(36px,6.4vw,92px)}
+.lead{font:400 clamp(21px,2.3vw,30px)/1.35 "Fraunces",Georgia,serif;max-width:26em;text-wrap:pretty}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
+.sec{padding:clamp(64px,11vw,150px) 0}
+.no{display:flex;gap:14px;align-items:baseline;font-weight:900;font-size:16px;line-height:1.55;text-transform:uppercase;letter-spacing:.08em;color:var(--em);margin:0 0 26px}
+.no::after{content:"";flex:1;height:2px;background:var(--ch)}
+.mark{background:linear-gradient(transparent 52%,var(--gd) 52%,var(--gd) 92%,transparent 92%) 0 0/100% 100% no-repeat}
+
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border:0;border-radius:6px;background:var(--gd);color:var(--ch);font:900 17px/1.1 "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .2s,color .2s}
+.cta.gh{background:transparent;box-shadow:inset 0 0 0 2px var(--ch)}
+.cta:focus-visible{outline-color:var(--ch)}
+@media(hover:hover){
+  .cta:hover{transform:translateY(-3px);box-shadow:0 3px 0 var(--ch)}
+  .cta.gh:hover{background:var(--ch);color:var(--bn);box-shadow:inset 0 0 0 2px var(--ch)}
+}
+.cta:active{transform:translateY(1px) scale(.98);box-shadow:none}
+.cta.gh:active{box-shadow:inset 0 0 0 2px var(--ch)}
+
+/* the soil canvas: fixed behind everything, never takes a pointer */
+#soil{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+.stage{position:relative;width:100%}
+
+/* entrances: blocks rise, big headlines are wiped in from the top, groups arrive one after another */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:translateY(.3em)}to{clip-path:inset(-.2em -.1em -.25em -.1em);transform:none}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .hx.rv{opacity:1;transform:translateY(.3em);clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease),transform .9s var(--ease)}
+.js .hx.rv.in{transform:none;clip-path:inset(-.2em -.1em -.25em -.1em)}
+.js .rv.kids{opacity:1;transform:none}
+.js .rv.kids>*{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.kids.in>*{opacity:1;transform:none}
+.js .no.rv::after{transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) .15s}
+.js .no.rv.in::after{transform:scaleX(1)}
+.js .rv .mark{background-size:0% 100%;transition:background-size .9s var(--ease) .45s}
+.js .rv.in .mark{background-size:100% 100%}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--bn);border-bottom:2px solid var(--ch)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--top)}
+.top .wrap>a{display:flex;align-items:center;min-height:48px}
+.top img{height:38px;width:auto;display:block}
+.top nav{display:flex;gap:26px;align-items:center}
+.top nav a.l{position:relative;color:var(--ch);font-weight:500;font-size:17px;text-decoration:none;padding:12px 2px}
+.top nav a.l::after{content:"";position:absolute;left:2px;right:2px;bottom:7px;height:3px;background:var(--gd);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.top nav a.l:hover::after,.top nav a.l[aria-current]::after{transform:scaleX(1)}
+.top .cta{min-height:48px;padding:0 18px;font-size:16px}
+#bar{position:absolute;left:0;bottom:-5px;height:5px;width:100%;background:var(--gd);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.nl{display:flex;gap:26px;align-items:center}
+.mb{display:none;min-height:48px;padding:0 14px;border:2px solid var(--ch);border-radius:6px;background:transparent;color:var(--ch);font:900 16px/1 "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
+@media(max-width:860px){.top nav{gap:10px}.js .mb{display:inline-flex;align-items:center}
+ .nl{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bn);border-bottom:2px solid var(--ch);padding:4px 20px 10px;box-shadow:0 14px 24px rgba(20,26,23,.12)}
+ .top nav.nav-open .nl{display:flex}.nl a.l{font-size:19px;padding:15px 2px;border-top:1px solid rgba(20,26,23,.16)}.nl a.l:first-child{border-top:0}.nl a.l::after{display:none}}
+@media(max-width:380px){.top .wrap>a img{width:104px;height:auto}.top nav{gap:8px}.mb{padding:0 10px}.top .cta{padding:0 12px}}
+
+/* ---------- hero ---------- */
+#top{padding:clamp(22px,3vw,44px) 0 0}
+.hero{display:flex;flex-direction:column}
+#top .k{font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.08em;color:var(--em);margin-bottom:clamp(12px,1.4vw,20px)}
+#top h1{font-size:clamp(40px,5.7vw,86px)}
+#top .stage{height:clamp(140px,41vw,300px);margin:clamp(12px,1.6vw,22px) 0 0}
+.hint{font-size:17px;font-weight:500;color:var(--s3);margin-top:clamp(12px,1.4vw,18px)}
+#top .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;margin-top:clamp(18px,2vw,26px)}
+#top .btns{display:flex;gap:12px;flex-direction:column;align-items:stretch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ch)}
+.facts div{padding:18px 16px 22px 0;font-weight:500;font-size:17px}
+.facts b{display:block;font-weight:900;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;line-height:1.1}
+/* on a wide screen the hero fills the first screen exactly: the soil lettering takes whatever height is left */
+@media(min-width:761px){
+  .hero{min-height:calc(100vh - var(--top) - 2px - clamp(22px,3vw,44px));min-height:calc(100svh - var(--top) - 2px - clamp(22px,3vw,44px));padding-bottom:clamp(22px,2.6vw,36px)}
+  #top .stage{flex:1 1 auto;height:auto;min-height:clamp(170px,19vw,270px);max-height:min(37vw,500px)}
+}
+@media(max-width:760px){
+  #top .row{grid-template-columns:1fr;gap:22px}
+  #top .btns{flex-direction:row;flex-wrap:wrap}
+  .facts{grid-template-columns:1fr 1fr;margin-top:40px}
+  .facts div:nth-child(n+3){border-top:2px solid var(--line)}
+}
+/* opening sequence: the headline is wiped in, the soil writes the answer, then the rest arrives */
+.js #top .k{animation:rise .7s var(--ease) both}
+.js #top h1{animation:wipe 1s var(--ease) .08s both}
+.js #top .row{animation:rise .8s var(--ease) .5s both}
+.js #top .hint{animation:rise .8s var(--ease) 1.9s both}
+.js #top .facts>div{animation:rise .7s var(--ease) calc(.75s + var(--i,0)*90ms) both}
+
+/* ---------- 01 manifesto ---------- */
+#manifesto .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;margin-top:44px}
+.ringbox{position:relative;max-width:520px;width:100%;margin:0 auto}
+.ringbox .stage{aspect-ratio:1}
+.node{position:absolute;transform:translate(-50%,-50%);min-width:clamp(76px,21vw,96px);min-height:clamp(76px,21vw,96px);padding:0 4px;border-radius:50%;border:2px solid var(--ch);background:var(--bn);color:var(--ch);font:900 16px "Public Sans",sans-serif;text-transform:uppercase;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .3s,transform .45s var(--ease),box-shadow .3s}
+@media(hover:hover){.node:hover{box-shadow:0 0 0 6px var(--soft)}}
+.node[aria-pressed=true]{background:var(--gd);transform:translate(-50%,-50%) scale(1.14)}
+.node:active{transform:translate(-50%,-50%) scale(.96)}
+.readout{font:400 clamp(22px,2.4vw,32px)/1.3 "Fraunces",Georgia,serif;min-height:4.2em;border-left:6px solid var(--gd);padding-left:20px;margin-top:28px}
+.out{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px}
+.out span{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+.out span::before{content:"";width:12px;height:12px;border-radius:2px;background:var(--em)}
+#manifesto .big{margin-top:clamp(56px,8vw,110px)}
+@media(max-width:860px){#manifesto .grid{grid-template-columns:1fr}.readout{min-height:5.4em}}
+
+/* ---------- 02 rewrite ---------- */
+#rewrite .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;margin-top:40px}
+#rewrite .stage{aspect-ratio:1.15;max-width:520px;margin:0 auto}
+#rewrite .em,#apply .em{color:var(--em)}
+#rewrite .act{margin-top:28px}
+#rewrite .call{margin-top:clamp(56px,8vw,100px);border-top:2px solid var(--ch);padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+#rewrite .call h3{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-size:clamp(28px,3.6vw,48px)}
+@media(max-width:860px){#rewrite .grid,#rewrite .call{grid-template-columns:1fr}}
+
+/* ---------- 03 operating code ---------- */
+#code details{border-top:2px solid var(--ch)}
+#code details:last-of-type{border-bottom:2px solid var(--ch)}
+#code summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:clamp(40px,7vw,110px) 1fr auto;align-items:center;gap:8px 12px;padding:clamp(18px,2.6vw,34px) 0;-webkit-tap-highlight-color:transparent}
+#code summary::-webkit-details-marker{display:none}
+#code summary i{font:900 18px "Public Sans",sans-serif;color:var(--em);font-style:normal}
+#code summary b{font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:1;font-size:clamp(28px,5vw,68px);transition:color .2s,transform .4s var(--ease)}
+/* the plus sign is drawn, so it stays centred in its ring; it turns into a cross when the row is open */
+#code summary u{position:relative;width:48px;height:48px;border:2px solid var(--ch);border-radius:50%;font-size:0;text-decoration:none;transition:transform .45s var(--ease),background-color .25s,color .25s}
+#code summary u::before,#code summary u::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:3px;margin:-1.5px 0 0 -9px;background:currentColor}
+#code summary u::after{transform:rotate(90deg)}
+#code details[open] summary u{transform:rotate(45deg);background:var(--ch);color:var(--bn)}
+#code details[open] summary b{color:var(--em)}
+@media(hover:hover){
+  #code summary:hover b{color:var(--em);transform:translateX(6px)}
+  #code details:not([open]) summary:hover u{background:var(--gd)}
+}
+#code details p{margin:0 0 30px clamp(48px,7vw,122px);max-width:30em}
+#code details[open]>p{animation:rise .5s var(--ease) both}
+@supports (interpolate-size:allow-keywords){
+  #code details{interpolate-size:allow-keywords}
+  #code details::details-content{block-size:0;overflow:clip;transition:block-size .5s var(--ease),content-visibility .5s allow-discrete}
+  #code details[open]::details-content{block-size:auto}
+}
+@media(max-width:560px){#code details p{margin-left:0}}
+
+/* ---------- 04 honest test ---------- */
+#fit{background:var(--soft)}
+#fit .cols{margin-top:36px}
+#fit .cols>div{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:stretch}
+#fit .cols h3{grid-column:1/-1}
+#fit h3{font-weight:900;text-transform:uppercase;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.02em;margin-bottom:14px}
+.tk{display:block;position:relative;cursor:pointer;margin-bottom:10px;-webkit-tap-highlight-color:transparent}
+.tk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tk span{display:block;border:2px solid var(--ch);border-radius:6px;padding:16px 18px 16px 56px;font-weight:500;font-size:clamp(18px,1.6vw,21px);line-height:1.35;position:relative;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.tk span::before{content:"";position:absolute;left:16px;top:50%;width:24px;height:24px;margin-top:-12px;border:2px solid currentColor;border-radius:4px;transition:background-color .2s,border-color .2s}
+.tk span::after{content:"";position:absolute;left:25px;top:50%;width:7px;height:13px;margin-top:-9px;border:solid var(--ch);border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .3s var(--ease)}
+@media(hover:hover){.tk:hover span{background:#fff}}
+.tk:active span{transform:scale(.985)}
+.tk input:checked+span{background:var(--em);border-color:var(--em);color:#fff}
+.tk input:checked+span::before{background:var(--gd);border-color:var(--gd)}
+.tk input:checked+span::after{transform:rotate(45deg) scale(1)}
+.tk input:focus-visible+span{outline:3px solid var(--ch);outline-offset:3px}
+#fit .rule{margin-top:26px;max-width:none}
+.pips{display:flex;gap:8px;margin-top:30px}
+.pips i{width:clamp(34px,6vw,58px);height:12px;border:2px solid var(--ch);border-radius:2px;transition:background-color .3s,border-color .3s,transform .45s var(--ease)}
+.pips i.on{background:var(--em);border-color:var(--em);transform:translateY(-3px)}
+#fitOut{font-weight:900;text-transform:uppercase;font-size:clamp(22px,3vw,40px);letter-spacing:-.02em;line-height:1.1;margin-top:14px;min-height:1.3em}
+@media(max-width:760px){#fit .cols>div{grid-template-columns:1fr}}
+
+/* ---------- 05 choose your problem: four layers, dug one under the other ---------- */
+#problems{padding-bottom:0}
+#problems .stage{height:clamp(150px,30vw,380px);margin:4px 0 20px}
+#problems .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:start}
+#problems .gap{font-weight:900;text-transform:uppercase;font-size:clamp(24px,3vw,40px);letter-spacing:-.02em;line-height:1.02}
+.dig{position:relative;margin-top:clamp(40px,6vw,80px)}
+.ly{position:relative;background:var(--bg);color:var(--fg);padding:clamp(30px,4.4vw,62px) 0 clamp(44px,6.5vw,84px)}
+.l1{--bg:#E5A93C;--fg:#141A17;z-index:4}
+.l2{--bg:#B9791F;--fg:#141A17;z-index:3}
+.l3{--bg:#7A4B12;--fg:#F7F5F0;z-index:2}
+.l4{--bg:#4A3320;--fg:#F7F5F0;z-index:1}
+/* each layer carries its own torn edges: a cap above the first one, a skirt under every one */
+.ly svg{position:absolute;left:0;display:block;width:100%;height:clamp(18px,3vw,40px);pointer-events:none}
+.ly svg.cap{bottom:calc(100% - 1px)}
+.ly svg.skirt{top:calc(100% - 1px)}
+.ly svg path{fill:var(--bg)}
+/* a quiet grain in each layer, drawn with dots and lines */
+.ly::before{content:"";position:absolute;inset:0;pointer-events:none}
+.l1::before{background:radial-gradient(circle,rgba(20,26,23,.13) 1.5px,transparent 2px) 0 0/26px 26px,radial-gradient(circle,rgba(20,26,23,.09) 1px,transparent 1.5px) 13px 9px/18px 18px}
+.l2::before{background:repeating-linear-gradient(0deg,transparent 0 26px,rgba(247,245,240,.13) 26px 28px)}
+.l3::before{background:radial-gradient(circle,rgba(247,245,240,.14) 1.5px,transparent 2px) 0 0/34px 34px}
+.l4::before{background:radial-gradient(circle,rgba(247,245,240,.07) 3px,transparent 3.5px) 0 0/46px 46px,radial-gradient(circle,rgba(0,0,0,.2) 2px,transparent 2.5px) 23px 17px/34px 34px}
+.ly .in2{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:end}
+.ly .d{font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.ly h3{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.96;font-size:clamp(34px,5.6vw,80px);text-wrap:balance}
+.ly p.q{font:400 clamp(20px,2.2vw,28px)/1.35 "Fraunces",Georgia,serif;margin-top:14px;max-width:24em}
+/* digging: a deeper layer waits under the one above and is uncovered as that one lifts away.
+   --u is how much of the layer is uncovered (0 to 1); the script keeps it up to date. */
+@media(prefers-reduced-motion:no-preference){
+  .js .dig:not(.flat) .ly{position:sticky;bottom:0}
+  .js .dig:not(.flat) .in2{opacity:calc((var(--u,1) - .2)*2.2);transform:translateY(calc((1 - var(--u,1))*34px))}
+}
+.pk{position:relative;display:inline-block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pk span{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 24px;border-radius:6px;background:#fff;color:var(--ch);border:2px solid var(--ch);font-weight:900;font-size:16px;text-transform:uppercase;white-space:nowrap;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media(hover:hover){.pk:hover span{transform:translateY(-3px);box-shadow:0 3px 0 var(--ch)}}
+.pk:active span{transform:scale(.97);box-shadow:none}
+.pk input:checked+span{background:var(--ch);color:var(--bn);border-color:var(--bn)}
+.pk input:checked+span::before{content:"✓";color:var(--gd);font-size:20px}
+.pk input:focus-visible+span{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 4px var(--ch)}
+#problems .after{padding-top:clamp(64px,9vw,110px);padding-bottom:clamp(56px,8vw,100px)}
+#problems .after .hx{font-size:clamp(30px,4.4vw,60px)}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ch);margin-top:20px}
+.q3 div{padding:22px 20px 0 0;font:400 clamp(21px,2.3vw,30px)/1.25 "Fraunces",Georgia,serif}
+.q3 b{display:block;font:900 16px "Public Sans",sans-serif;color:var(--em);margin-bottom:8px}
+@media(max-width:760px){#problems .two,.q3{grid-template-columns:1fr}.ly .in2{grid-template-columns:1fr}.q3 div{padding-bottom:6px}}
+
+/* ---------- 06 four ways in ---------- */
+#ways{padding-top:0}
+.open{margin-top:26px;border:2px solid var(--ch);border-top:12px solid var(--em);border-radius:6px;background:#fff;padding:clamp(22px,3vw,44px)}
+.open-k{display:inline-block;background:var(--gd);color:var(--ch);font:900 16px/1 "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:9px 12px;border-radius:4px;margin:0}
+.open h3{font:900 clamp(30px,4.4vw,64px)/.98 "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:-.03em;margin:18px 0 10px}
+.open-t{font:800 18px/1.3 "Public Sans",sans-serif;color:var(--em);margin:0}
+.open-lead{font:400 clamp(20px,1.7vw,26px)/1.4 "Fraunces",Georgia,serif;max-width:44em;margin:18px 0 0}
+.open-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:30px}
+.open h4{font:900 17px/1.2 "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.open h4+p+h4{margin-top:24px}
+.open ul{list-style:none;margin:0;padding:0}
+.open li,.open-p{font:400 18px/1.45 "Public Sans",sans-serif;margin:0;padding:11px 0;border-top:1px solid rgba(20,26,23,.2)}
+.open dl{margin:0}.open dt{font:800 16px/1.3 "Public Sans",sans-serif;padding-top:11px;border-top:1px solid rgba(20,26,23,.2);margin-top:11px}.open dt:first-child{margin-top:0}
+.open dd{margin:2px 0 0;font:400 18px/1.45 "Public Sans",sans-serif}
+.open .cta{margin-top:30px}
+.open .cta.on{background:var(--em);color:#fff}
+.open{scroll-margin-top:calc(var(--top) + 14px)}
+.k-open{display:inline-flex;align-items:center;min-height:44px;margin-left:12px;padding:0 14px;border-radius:4px;background:var(--gd);color:var(--ch);font:900 16px/1 "Public Sans",sans-serif;letter-spacing:.06em;text-decoration:none;vertical-align:middle}.k-open::after{content:" ↓"}.k-open:hover{background:#f0b955}
+@media(max-width:560px){.k-open{display:flex;width:max-content;margin:10px 0 0}}
+@media(max-width:900px){.open-cols{grid-template-columns:1fr;gap:26px}}
+
+#ways .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.way{position:relative;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+.way input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.way span{position:relative;display:flex;flex-direction:column;gap:16px;height:100%;min-height:clamp(220px,24vw,340px);border:2px solid var(--ch);border-radius:6px;padding:22px 20px;background:var(--bn);transition:background-color .25s,color .25s,border-color .25s,transform .3s var(--ease),box-shadow .3s var(--ease)}
+/* a drawn radio mark shows that a card can be picked, and which one is */
+.way span::before{content:"";flex:none;width:28px;height:28px;border:2px solid currentColor;border-radius:50%;transition:border-color .2s,box-shadow .3s var(--ease)}
+.way b{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-size:clamp(20px,1.85vw,30px)}
+.way em{font:400 19px/1.4 "Fraunces",Georgia,serif;font-style:normal;margin-top:auto;padding-top:12px}
+@media(hover:hover){.way:hover span{transform:translateY(-6px);box-shadow:0 6px 0 var(--ch)}}
+.way:active span{transform:scale(.985);box-shadow:none}
+.way input:checked+span{background:var(--em);border-color:var(--em);color:#fff}
+.way input:checked+span::before{border-color:var(--gd);background:var(--gd);box-shadow:inset 0 0 0 5px var(--gd),inset 0 0 0 14px var(--ch)}
+.way input:focus-visible+span{outline:3px solid var(--ch);outline-offset:3px}
+@media(max-width:980px){#ways .cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#ways .cards{grid-template-columns:1fr}.way span{min-height:0}.way span::before{position:absolute;right:16px;top:16px}.way b{font-size:24px;padding-right:44px}}
+
+/* ---------- 07 how we hire ---------- */
+#hire{background:var(--em);color:#fff;position:relative;z-index:1}
+#hire .no{color:var(--bn)}
+#hire .no::after{background:#fff}
+#hire .intro{margin-top:22px}
+#hire .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:2px solid #fff}
+#hire .steps div{padding:26px 26px 0 0}
+#hire .steps i{font:900 clamp(56px,8vw,120px)/1 "Public Sans",sans-serif;font-style:normal;color:var(--gd);display:block}
+#hire .steps b{display:block;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-size:clamp(24px,2.6vw,36px);margin:10px 0 12px}
+#hire .rest{margin-top:clamp(50px,7vw,90px);display:grid;grid-template-columns:1.1fr 2fr;gap:30px;align-items:start}
+#hire .rest h3{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-size:clamp(28px,3.6vw,48px)}
+#hire .get{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+#hire .get div{border-top:2px solid rgba(255,255,255,.6);padding:14px 0 18px}
+#hire .get b{display:block;font-weight:900;text-transform:uppercase;font-size:19px}
+@media(max-width:860px){#hire .steps,#hire .rest{grid-template-columns:1fr}#hire .steps div{padding-bottom:10px}}
+@media(max-width:520px){#hire .get{grid-template-columns:1fr}}
+
+/* ---------- 08 plain facts ---------- */
+#facts dl{margin:36px 0 0;border-top:2px solid var(--ch)}
+#facts .f{display:grid;grid-template-columns:1fr 1.6fr;gap:10px 40px;border-bottom:2px solid var(--ch);padding:clamp(18px,2.4vw,30px) 0}
+#facts dt{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;font-size:clamp(22px,2.6vw,34px);text-wrap:balance}
+#facts dd{margin:0;font:400 clamp(20px,2vw,26px)/1.35 "Fraunces",Georgia,serif;max-width:30em}
+@media(max-width:760px){#facts .f{grid-template-columns:1fr}}
+
+/* ---------- 09 apply ---------- */
+#apply .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,80px);align-items:start;margin-top:36px}
+#apply .stage{aspect-ratio:1;max-width:380px;margin-top:20px}
+form .f{display:block;font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.04em;margin:22px 0 8px}
+form .f:first-child{margin-top:0}
+form input[type=text],form textarea{display:block;width:100%;min-height:58px;border:2px solid var(--ch);border-radius:6px;background:#fff;color:var(--ch);font:400 19px/1.4 "Public Sans",sans-serif;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+form textarea{min-height:130px;resize:vertical}
+form #ab{min-height:96px}
+form ::placeholder{color:#5A655E;opacity:1}
+@media(hover:hover){form input[type=text]:hover,form textarea:hover{box-shadow:0 3px 0 var(--ch)}}
+form input[type=text]:focus-visible,form textarea:focus-visible{outline:3px solid var(--em);outline-offset:2px;border-color:var(--em)}
+form [aria-invalid=true]{border-color:var(--err);box-shadow:inset 0 0 0 2px var(--err)}
+.err{color:var(--err);font-weight:500;font-size:17px;line-height:1.3;min-height:1.3em;margin-top:8px}
+.err:not(:empty)::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--err);transform:rotate(45deg)}
+#form{scroll-margin-top:calc(var(--top) + 12px)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;align-items:center}
+#chips span{background:var(--ch);color:var(--bn);border-radius:99px;padding:8px 16px;font-weight:500;font-size:16px;animation:rise .4s var(--ease) both}
+#chips em{font-style:normal;color:var(--ink2)}
+#chips button{font:500 16px/1.2 "Public Sans",sans-serif;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer;text-align:left}
+#chips button.rm{background:var(--ch);color:var(--bn);border:2px solid var(--ch)}#chips button.rm::after{content:"  ✕"}
+#chips button.add{background:transparent;color:var(--ch);border:2px dashed var(--ch)}
+#chips em{flex-basis:100%}
+form .send{margin-top:24px}
+#ready{display:none;margin-top:22px;border:2px solid var(--em);border-radius:6px;padding:18px;background:#fff;animation:rise .5s var(--ease) both}
+#ready .state{font-weight:900;text-transform:uppercase}
+#ready pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 17px/1.5 "Public Sans",sans-serif;margin:12px 0}
+#ready .note,#form>.note{font-weight:500;border-left:6px solid var(--gd);padding-left:12px}
+#copy{min-height:48px;font-size:16px}
+.small{font-size:17px;line-height:1.5;margin-top:10px}
+form .after{margin-top:22px}
+form .after a{color:var(--em);font-weight:500;text-underline-offset:3px;text-decoration-thickness:2px}
+@media(max-width:860px){#apply .grid{grid-template-columns:1fr}#apply .stage{max-width:240px}}
+
+/* ---------- 10 the loop, footer ---------- */
+#end{text-align:left;padding-bottom:clamp(120px,16vw,220px)}
+#end .lead{margin:26px 0 30px}
+#end .btns{display:flex;flex-wrap:wrap;gap:12px}
+footer{position:relative;z-index:1;border-top:2px solid var(--ch);padding:22px 0 96px;font-size:17px}
+
+/* ---------- fixed parts ---------- */
+/* the picks bar: slides up when something is picked; hidden from the keyboard while it is away */
+#picks{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(94vw,760px);background:var(--ch);color:var(--bn);border-radius:10px;box-shadow:0 0 0 2px var(--bn);padding:8px 8px 8px 18px;transform:translate(-50%,170%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+#picks.on{transform:translate(-50%,0);visibility:visible;transition:transform .5s var(--ease),visibility 0s}
+#picks p{font-weight:500;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#picks .cta{min-height:48px;padding:0 16px;font-size:16px;white-space:nowrap}
+#picks .cta:focus-visible{outline-color:#fff}
+/* the depth gauge: a soil core at the edge of the screen while the layers are in view */
+#depth{position:fixed;right:clamp(5px,1.5vw,22px);top:50%;z-index:19;width:10px;height:min(40vh,230px);margin-top:calc(min(40vh,230px)/-2);display:grid;grid-template-rows:repeat(4,1fr);gap:3px;opacity:0;transition:opacity .4s;pointer-events:none}
+#depth.on{opacity:1}
+#depth i{position:relative;border:2px solid var(--bn);border-radius:3px;transform-origin:right center;transition:transform .4s var(--ease)}
+#depth i:nth-child(1){background:#E5A93C}#depth i:nth-child(2){background:#B9791F}#depth i:nth-child(3){background:#7A4B12}#depth i:nth-child(4){background:#4A3320}
+#depth i.on{transform:scaleX(1.8)}
+#depth i.on::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:8px;margin:-4px 0 0 -2px;border-radius:2px;background:var(--bn)}
+#depth b{position:absolute;left:50%;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--bn);border:4px solid var(--ch)}
+@media(max-width:760px){#depth{width:8px}#depth b{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:3px}}
+
+/* ---------- without script: the words the soil would have written are set as type ---------- */
+.nojs .stage[data-shape=text]{height:auto!important;min-height:0!important;flex:none!important}
+.nojs #gridStage,.nojs #apply .stage,.nojs #soil,.nojs #depth{display:none}
+.nojs .stage .sr,.nojs #problems h2.sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;font-weight:900;font-size:clamp(40px,8.2vw,124px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
+
+@supports not (aspect-ratio:1){.ringbox .stage{min-height:min(86vw,520px)}#rewrite .stage{min-height:min(74vw,450px)}#apply .stage{min-height:min(80vw,380px)}}
+.nojs .mb,.nojs #rw,.nojs #form .send{display:none}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top{position:static}.top nav,#soil,#depth,#picks,#bar,.hint,#gridStage,#apply .stage,.act{display:none!important}
+ .js .rv,.js .hx.rv,.js .rv.kids>*{opacity:1!important;transform:none!important;clip-path:none!important}
+ .stage[data-shape=text]{height:auto!important;min-height:0!important;flex:none!important}
+ .stage .sr,#problems h2.sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;font-weight:900;font-size:44px;line-height:.98;letter-spacing:-.03em;text-transform:uppercase}
+ *{animation:none!important;transition:none!important}
+ .ly{position:static!important}.ly .in2,#code details>p{opacity:1!important;transform:none!important}
+ .open,.f,.way,.tk,details{break-inside:avoid}
+}
+
+/* ---------- reduced motion: nothing animates, nothing is hidden waiting for an animation ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .rv,.js .hx.rv,.js .rv.kids>*{opacity:1;transform:none;clip-path:none}
+  .js .rv .mark{background-size:100% 100%}
+  .js .no.rv::after{transform:none}
+}
+</style>
+</head>
+<body class="nojs">
+<canvas id="soil" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" aria-label="Vital Agri Nutrients, home"><img src="flagship/img/brand/van-logo.svg" alt="Vital Agri Nutrients" width="139" height="38"></a>
+    <nav aria-label="On this page"><button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="nl">Menu</button><div class="nl" id="nl"><a class="l" href="#manifesto">Manifesto</a><a class="l" href="#problems">Problems</a><a class="l" href="#open">Openings</a><a class="l" href="#hire">How we hire</a><a class="l" href="#facts">Facts</a></div><a class="cta" href="#apply">Apply</a></nav>
+  </div>
+  <div id="bar"></div>
+</header>
+
+<main>
+<section id="top">
+  <div class="wrap hero">
+    <p class="k">Careers at Vital Agri Nutrients <a class="k-open" href="#open">1 opening now</a></p>
+    <h1 class="hx">The world needs<span class="sr"> to eat.</span></h1>
+    <div class="stage" data-shape="text" data-lines="TO EAT." data-lines-narrow="TO EAT."><p class="sr" aria-hidden="true">To eat.</p></div>
+    <p class="hint">This is one handful of soil. Touch it. It stays with you to the end of the page.</p>
+    <div class="row">
+      <p class="lead">Come and build the agriculture, crop and food system that feeds it. The problems are hard, and people’s food depends on them. They are problems of chemistry, biology, engineering and supply chains, and every one of them starts in the soil.</p>
+      <div class="btns"><a class="cta" href="#problems">Choose your problem</a><a class="cta gh" href="#manifesto">Read the manifesto</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts kids">
+      <div><b>Understand</b>the soil and the crop</div><div><b>Create</b>the nutrition they need</div><div><b>Test</b>it in the lab and the field</div><div><b>Make</b>it, get it to the farmer, and measure what it did</div>
+    </div>
+  </div>
+</section>
+
+<section id="manifesto" class="sec">
+  <div class="wrap">
+    <p class="no rv">01 Why we exist</p>
+    <h2 class="hx h2 rv">So the soil must stay alive.</h2>
+    <div class="grid">
+      <div class="rv">
+        <p class="lead">Our business is a loop: read the soil, feed the crop, bring in the harvest, and give back to the soil what the harvest took, with less lost at every step.</p>
+        <p class="readout" id="loopText" aria-live="polite" aria-atomic="true">Soil first. We read the soil before we make anything.</p>
+        <div class="out"><span>Prosperity</span><span>Enough food</span><span>Cleaner water and air</span></div>
+      </div>
+      <div class="ringbox rv">
+        <div class="stage" data-shape="ring"></div>
+        <button class="node" type="button" style="left:50%;top:88%" aria-pressed="true" data-i="0">Soil</button>
+        <button class="node" type="button" style="left:17%;top:69%" aria-pressed="false" data-i="1">Crop</button>
+        <button class="node" type="button" style="left:17%;top:31%" aria-pressed="false" data-i="2">Bag</button>
+        <button class="node" type="button" style="left:50%;top:12%" aria-pressed="false" data-i="3">Field</button>
+        <button class="node" type="button" style="left:83%;top:31%" aria-pressed="false" data-i="4">Harvest</button>
+        <button class="node" type="button" style="left:83%;top:69%" aria-pressed="false" data-i="5">Return</button>
+      </div>
+    </div>
+    <p class="hx h2 big rv">Living soil is <span class="mark">where prosperity starts.</span></p>
+  </div>
+</section>
+
+<section id="rewrite" class="sec">
+  <div class="wrap">
+    <p class="no rv">02 Who we need</p>
+    <h2 class="hx h2 rv">Anyone can follow instructions. <span class="em">We need people who rewrite them.</span></h2>
+    <div class="grid">
+      <div class="rv">
+        <div class="stage" data-shape="grid" id="gridStage"></div>
+      </div>
+      <div class="rv">
+        <p class="lead">Question what we do and how we do it. Test a better way. Prove it with data. Be bold in the experiment, and stay inside our values.</p>
+        <p class="act"><button class="cta" type="button" id="rw" aria-pressed="false">Rewrite them</button></p>
+      </div>
+    </div>
+    <div class="call rv">
+      <h3>Data, finance and tech disruptors. Chemists. Agronomists. Builders.</h3>
+      <p class="lead">We are looking for people who will drive our research and product development through data, chemistry, agronomy and technology. Agriculture is a skill. It takes courage to learn, and it treats nobody as an outsider.</p>
+    </div>
+  </div>
+</section>
+
+<section id="code" class="sec">
+  <div class="wrap">
+    <h2 class="no rv">03 Our operating code</h2>
+    <details open><summary><i>01</i><b>Obsession beats pedigree.</b><u aria-hidden="true">+</u></summary><p class="lead">If you have spent nights working out why a formulation fails in high-pH soil, or how to fix a broken supply chain from scratch, you belong here. A PhD is welcome. So is someone who never set foot in a university.</p></details>
+    <details><summary><i>02</i><b>Mud on your boots.</b><u aria-hidden="true">+</u></summary><p class="lead">Strategy is made in the field. From code to chemistry to commercial, everyone here stays close to the farmer and the soil.</p></details>
+    <details><summary><i>03</i><b>Science over hype.</b><u aria-hidden="true">+</u></summary><p class="lead">Write the hypothesis. Say why you believe it. Test it in the lab and the field, beside an untreated strip. The data decides the argument.</p></details>
+    <details><summary><i>04</i><b>Obsessive ownership.</b><u aria-hidden="true">+</u></summary><p class="lead">You get the goal and the trust. You own the problem, you own the execution, and you own the harvest.</p></details>
+    <details><summary><i>05</i><b>Relentless curiosity.</b><u aria-hidden="true">+</u></summary><p class="lead">Ask why. Ask it of the soil, of the data, and of us.</p></details>
+    <details><summary><i>06</i><b>Time on the balcony.</b><u aria-hidden="true">+</u></summary><p class="lead">When it is needed, step off the dance floor and look at the whole of it.</p></details>
+    <details><summary><i>07</i><b>Radical candor.</b><u aria-hidden="true">+</u></summary><p class="lead">We value truth over comfort. We debate ideas fiercely and without ego. Once a decision is made, we execute as one unit.</p></details>
+  <div class="rv" style="margin-top:clamp(44px,6vw,84px)"><p class="lead">Knowledge we can teach. Skill we can build. Your values you bring with you.</p><p class="hx h2" style="margin-top:14px">We value you most <span class="mark">for your values.</span></p></div>
+</div>
+</section>
+
+<section id="fit" class="sec">
+  <div class="wrap">
+    <p class="no rv">04 The honest test</p>
+    <h2 class="hx h2 rv">Is this you?</h2>
+    <div class="cols rv">
+      <div>
+        <h3>You belong here if</h3>
+        <label class="tk"><input type="checkbox" id="f1" class="fit"><span>You get restless when things move too slowly.</span></label>
+        <label class="tk"><input type="checkbox" id="f2" class="fit"><span>You care more about solving the farmer’s problem than winning an argument.</span></label>
+        <label class="tk"><input type="checkbox" id="f3" class="fit"><span>You treat failure as data, not as a verdict. You adjust the formula and go again.</span></label>
+        <label class="tk"><input type="checkbox" id="f4" class="fit"><span>You want your work to change real acres and real livelihoods.</span></label>
+        <label class="tk"><input type="checkbox" id="f5" class="fit"><span>An unclear problem pulls you in. You work out the first step yourself.</span></label>
+      </div>
+    </div>
+    <p class="lead rule">On safety and quality we follow the procedure exactly. Everything else is open to question.</p>
+    <div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="fitOut" aria-live="polite" aria-atomic="true">Tick the lines that are true of you.</p>
+    <p class="small">This test is for you alone. Your ticks stay on your screen.</p>
+  </div>
+</section>
+
+<section id="problems" class="sec">
+  <div class="wrap">
+    <p class="no rv">05 Choose your problem</p>
+    <h2 class="sr">Keep the soil alive.</h2>
+    <div class="stage" data-shape="text" data-lines="KEEP THE SOIL ALIVE." data-lines-narrow="KEEP THE|SOIL ALIVE." data-alive="1"></div>
+    <div class="two rv">
+      <p class="lead">It is soil, and it is alive. Everything we do starts here and comes back here: soil, crop, bag, field, harvest, and the soil again. Dig down and pick the problems you would work on.</p>
+      <p class="gap">The gap between what our fields give and what they can give <span class="mark">is the work.</span></p>
+    </div>
+  </div>
+  <div class="dig">
+    <div class="ly l1">
+      <svg class="cap" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q100 0 200 20T400 20T600 20T800 20T1000 20T1200 20V40H0Z"/></svg>
+      <div class="wrap"><div class="in2"><div><p class="d">Layer one · living soil</p><h3>It is alive, and underfed.</h3><p class="q">How do we build up the organic matter and the life in our soils?</p></div>
+      <label class="pk"><input type="checkbox" class="prob" id="p1" value="Living soil"><span>I want to work on this</span></label></div></div>
+      <svg class="skirt" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20Q1100 0 1000 20T800 20T600 20T400 20T200 20T0 20Z"/></svg>
+    </div>
+    <div class="ly l2">
+      <div class="wrap"><div class="in2"><div><p class="d">Layer two · water and climate · a new field to open</p><h3>Every drop has to do more.</h3><p class="q">Water carries each nutrient to the root, or past it. How do we grow more with less water, through harder seasons?</p></div>
+      <label class="pk"><input type="checkbox" class="prob" id="p2" value="Water and climate"><span>I want to work on this</span></label></div></div>
+      <svg class="skirt" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20Q1100 40 1000 20T800 20T600 20T400 20T200 20T0 20Z"/></svg>
+    </div>
+    <div class="ly l3">
+      <div class="wrap"><div class="in2"><div><p class="d">Layer three · data and precision</p><h3>Every field is different.</h3><p class="q">How do we read each field, and turn the reading into a decision the farmer can use?</p></div>
+      <label class="pk"><input type="checkbox" class="prob" id="p3" value="Data and precision"><span>I want to work on this</span></label></div></div>
+      <svg class="skirt" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20Q1100 0 1000 20T800 20T600 20T400 20T200 20T0 20Z"/></svg>
+    </div>
+    <div class="ly l4">
+      <div class="wrap"><div class="in2"><div><p class="d">The base · chemistry and agronomy</p><h3>Feed the soil and plants, not the air.</h3><p class="q">How do we get more of every nutrient into the crop, and lose less nitrogen to water and air, at a cost the farmer can afford?</p></div>
+      <label class="pk"><input type="checkbox" class="prob" id="p4" value="Chemistry and agronomy"><span>I want to work on this</span></label></div></div>
+      <svg class="skirt" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20Q1100 40 1000 20T800 20T600 20T400 20T200 20T0 20Z"/></svg>
+    </div>
+  </div>
+  <div class="wrap after">
+    <h3 class="hx rv">Every idea is tested against three questions.</h3>
+    <div class="q3 rv kids"><div><b>01</b>Does the farmer earn more?</div><div><b>02</b>Does the soil test better?</div><div><b>03</b>Is less lost to water and air?</div></div>
+  </div>
+</section>
+
+<section id="ways" class="sec">
+  <div class="wrap">
+    <p class="no rv">06 Four ways in</p>
+    <h2 class="hx h2 rv">Pick your way in.</h2>
+    <div class="cards rv kids" role="radiogroup" aria-label="Your way in">
+      <label class="way"><input type="radio" name="way" id="w1" value="Soil and formulation"><span><b>Soil and formulation</b><em>Get more of each nutrient into the crop, and show it in the field.</em></span></label>
+      <label class="way"><input type="radio" name="way" id="w2" value="Field and value chain"><span><b>Field and value chain</b><em>Cut the losses between factory and field, and leave more profit with the farmer.</em></span></label>
+      <label class="way"><input type="radio" name="way" id="w3" value="Operations and scale"><span><b>Operations and scale</b><em>Build manufacturing and logistics that keep running.</em></span></label>
+      <label class="way"><input type="radio" name="way" id="w4" value="My own role"><span><b>Pitch your own role</b><em>Have a role of your own in mind, and sure you can grow VAN many times over? Tell us what you will build in your first 90 days.</em></span></label>
+    </div>
+    <p class="lead rv" style="margin-top:30px;max-width:none">When a named opening exists, it is listed here. The invitation is open all year.</p>
+    <article class="open rv" id="open" aria-labelledby="open1h">
+      <p class="open-k">Open now</p>
+      <h3 id="open1h">An analytical chemistry mind</h3>
+      <p class="open-t">Analytical chemist, quality lab</p>
+      <p class="open-lead">Production makes it. You test it. You run the tests on incoming material, on the product while it is being made, and on every batch before it goes out, and you keep the record of every test. Your results go to the quality manager, who decides on each batch.</p>
+      <div class="open-cols">
+        <div>
+          <h4>What you will do</h4>
+          <ul>
+            <li>Test incoming material, the product during production, and every finished batch.</li>
+            <li>Issue and keep a live digital record of every test on incoming and outgoing material.</li>
+            <li>Manage and analyse the data from your sample runs. The data is a main part of this job.</li>
+            <li>When a result looks wrong, find out why with the production team.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>You will fit if</h4>
+          <ul>
+            <li>You trust a result after you have checked it twice.</li>
+            <li>A number that looks wrong makes you curious.</li>
+            <li>You follow the test method exactly, and you tell us when the method can be better.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>What we give you</h4>
+          <p class="open-p">Training from your first day, the tools, and people to learn from.</p>
+          <h4>Plain facts</h4>
+          <dl>
+            <dt>Qualification</dt><dd>A degree in chemistry.</dd>
+            <dt>Experience</dt><dd>Fresh graduates are welcome. We train you.</dd>
+            <dt>Where</dt><dd>At our plant.</dd>
+            <dt>Pay</dt><dd>HR tells you the pay range in the first conversation.</dd>
+          </dl>
+        </div>
+      </div>
+      <input type="checkbox" class="opn" id="o1" value="Analytical chemist, quality lab" tabindex="-1" aria-hidden="true" hidden><a class="cta open-apply" href="#apply" data-for="o1">Apply for this opening</a>
+    </article>
+  </div>
+</section>
+
+<section id="hire" class="sec">
+  <div class="wrap">
+    <p class="no rv">07 How we hire</p>
+    <h2 class="hx h2 rv">Earn your seat in three steps.</h2>
+    <p class="lead intro rv">We look at what you have built and how you think. Three steps take you from your first message to a seat at the table.</p>
+    <div class="steps rv kids">
+      <div><i>01</i><b>Show us what you have built.</b><p>Send a project you are proud of, a problem you cracked, a field trial you ran, or your plan to fix something in our industry. Skip the cover letter.</p></div>
+      <div><i>02</i><b>Work a real problem with us.</b><p>Take on a live, messy problem we are facing now, with our team, for half a day at most, in person or online. We pay your travel. Straight questions only. We want to see how you think. Your ideas stay yours.</p></div>
+      <div><i>03</i><b>Start with real responsibility.</b><p>If the fit is real on both sides, we make a written offer with the role, the place and the pay. You carry real responsibility from day one.</p></div>
+    </div>
+    <div class="rest rv">
+      <h3>Bring the problem. We take care of the rest.</h3>
+      <div class="get">
+        <div><b>Tools</b>To test your idea.</div><div><b>Knowledge</b>Of soil, crop and farmer.</div>
+        <div><b>The right resources</b>To take a good idea further.</div><div><b>Flexible, agile working</b>So the work can move as you learn.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="facts" class="sec">
+  <div class="wrap">
+    <p class="no rv">08 Plain facts</p>
+    <h2 class="hx h2 rv">What you need to know.</h2>
+    <dl>
+      <div class="f rv"><dt>Is there a list of openings?</dt><dd>We hire for the problem you want to solve. Write to us at any time. When a named opening exists, it is listed on this page.</dd></div>
+      <div class="f rv"><dt>What is the work?</dt><dd>Research, product development, manufacturing and work with farmers. Each opening says what the role does. HR tells you where it is based in the first conversation.</dd></div>
+      <div class="f rv"><dt>When do we talk about pay?</dt><dd>In the first conversation. HR tells you the pay range before you spend a day with us. The written offer states the role, the place and the pay.</dd></div>
+      <div class="f rv"><dt>What happens after I write?</dt><dd>Every applicant gets an answer. A person from HR replies within 3 working days. In the first conversation, HR tells you the role, where it is based and the pay range. When your work fits a problem we are working on now, we invite you to work on it with our team, for half a day at most, in person or online. We pay your travel. After the session you get our decision in writing, with feedback on your work.</dd></div>
+      <div class="f rv"><dt>Who is welcome?</dt><dd>Anyone with the drive to do this work. We decide on two things: what you can do and the values you bring. People of every gender, religion, province, language and ability are welcome. Women work at VAN today and are welcome to apply for every role. Tell us what you need to do the work, and we will tell you honestly what we have.</dd></div>
+      <div class="f rv"><dt>What about safety?</dt><dd>Everyone gets safety training before working on the plant floor. Safety and quality procedures are followed exactly.</dd></div>
+      <div class="f rv"><dt>What do you do with what I send?</dt><dd>Our HR team reads it. When you are shortlisted, the head of the team you would join reads it too. We use it only for hiring.</dd></div>
+      <div class="f rv"><dt>Does it cost anything?</dt><dd>Applying is free, at every stage. If anyone asks you for a fee in our name, tell us at hr@van.com.pk.</dd></div>
+    <div class="f rv"><dt>Can I apply while studying or working?</dt><dd>Yes. Tell us when you can start. We contact your employer only with your yes.</dd></div>
+      <div class="f rv"><dt>Do I need English?</dt><dd>Write in any language. We read for the idea.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="apply" class="sec">
+  <div class="wrap">
+    <p class="no rv">09 Apply</p>
+    <h2 class="hx h2 rv">We hire the hunger <span class="em">to feed the world.</span></h2>
+    <div class="grid">
+      <div>
+        <p class="lead rv">The drive to discover. The curiosity to understand. The commitment to walk the path.</p>
+        <div class="stage" data-shape="sprout"></div>
+        <p class="small">Send us whatever you want us to read, in any language. We read for substance.</p>
+        <p class="small">Some roles ask for a qualification, and each opening will say so.</p>
+        <p class="small">Applying is free. When you apply, keep your CNIC, bank details and passwords to yourself.</p>
+      </div>
+      <form id="form" novalidate>
+        <label class="f" for="nm">Your name (needed)</label>
+        <input type="text" id="nm" name="Name" dir="auto" autocomplete="name" autocapitalize="words" required aria-describedby="e1"><div class="err" id="e1" aria-live="polite"></div>
+        <label class="f" for="rc">How can we reach you? (needed)</label>
+        <input type="text" id="rc" name="Reach me at" placeholder="Phone or email" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="e2"><div class="err" id="e2" aria-live="polite"></div>
+        <p class="f" id="chipsLabel">What you picked on this page</p>
+        <div id="chips" role="group" aria-labelledby="chipsLabel" aria-live="polite"><em>Nothing picked yet. Pick above, or simply write to us.</em></div>
+        <label class="f" for="bt">What have you built, cracked or noticed?</label>
+        <textarea id="bt" name="What I have built, cracked or noticed" dir="auto"></textarea>
+        <label class="f" for="ab">About you</label>
+        <p class="small" id="abHint" hidden>For this opening, tell us your degree and the year you finished.</p>
+        <textarea id="ab" name="About me" aria-describedby="abHint" dir="auto"></textarea>
+        <p class="small">You can attach any file in your email app before you press Send.</p>
+        <p class="send"><button class="cta" type="submit" id="go">Write my email to HR</button></p>
+        <noscript><p class="small"><b>Write to us at <a href="mailto:hr@van.com.pk">hr@van.com.pk</a>.</b> Tell us your name, how to reach you, and what you have built, cracked or noticed.</p></noscript>
+        <p class="small note" id="stale" hidden>You changed your answers. Press “Write my email to HR” again, so the email and the copy carry your latest answers.</p>
+        <div id="ready" aria-live="polite">
+          <b class="state">Your message is ready.</b>
+          <p class="small">It is sent when you press Send in your email app. If no app opened, copy this message and send it to <b>hr@van.com.pk</b>. Attach any file you want us to see.</p>
+          <p class="small note" id="longNote" hidden>Your message is long, so we copied it for you. Paste it into the email.</p>
+          <button class="cta gh" type="button" id="copy">Copy the message</button>
+          <pre id="msg" dir="auto"></pre>
+        </div>
+        <p class="small after"><b>A person from HR replies within 3 working days.</b> You can also write to us at <a href="mailto:hr@van.com.pk">hr@van.com.pk</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="end" class="sec">
+  <div class="wrap">
+    <p class="no rv">10 The loop</p>
+    <h2 class="hx h2 rv">Let’s grow enough food <span class="mark">for you and the world.</span></h2>
+    <p class="lead rv">The loop ends where it started: in the soil.</p>
+    <p class="btns"><a class="cta" href="#apply">Apply</a> <a class="cta gh" href="#top">Back to the soil</a></p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Vital Agri Nutrients · Careers · hr@van.com.pk</div></footer>
+<div id="depth" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+<div id="picks" role="status"><p id="picksText"></p><a class="cta" href="#apply">Apply with these</a></div>
+
+<script>
+(function(){
+'use strict';
+const D=document,B=D.body,R=D.documentElement;B.classList.replace('nojs','js');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
+const EASE='cubic-bezier(.22,1,.36,1)';
+/* a short one-off animation that needs no class juggling and no forced layout */
+const nudge=(el,frames,ms)=>{if(!RM&&el.animate)el.animate(frames,{duration:ms||400,easing:EASE})};
+
+/* ---------- entrances ---------- */
+$$('.kids').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(e=>io.observe(e));
+ /* text a fast scroll or a jump has passed is shown too, never left hidden */
+ let rvT=0;addEventListener('scroll',()=>{if(rvT)return;rvT=requestAnimationFrame(()=>{rvT=0;$$('.rv:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight){e.classList.add('in');io.unobserve(e)}})})},{passive:true});
+ /* mark the section being read in the header */
+ const links=$$('.top a.l');
+ const spy=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(l=>l.hash==='#'+e.target.id);if(!a)return;if(e.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -50% 0px'});
+ links.forEach(l=>{const s=$(l.hash);if(s)spy.observe(s)});
+}else $$('.rv').forEach(e=>e.classList.add('in'));
+
+/* ---------- 01 the loop: soil, crop, bag, and back to soil ---------- */
+const LOOP=['Soil first. We read the soil before we make anything.','Then the crop. What this crop needs, in this soil, at this stage.','Then the bag. We make the nutrition that answers both.','Then the farmer’s field. Right dose, right time, right place, with the water.','The harvest feeds people and pays the farmer. It also carries nutrients out of the field.','Back to the soil. We measure what the harvest took and what escaped, and begin again.'];
+const nodes=$$('.node'),lt=$('#loopText');let li=0,auto=!RM;
+/* while the loop plays by itself the line is not read out again and again; it is read out once the visitor takes over */
+lt.setAttribute('aria-live',auto?'off':'polite');
+function loop(i){li=i;lt.textContent=LOOP[i];nudge(lt,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}]);nodes.forEach(n=>n.setAttribute('aria-pressed',String(+n.dataset.i===i)))}
+nodes.forEach(n=>n.addEventListener('click',()=>{auto=false;lt.setAttribute('aria-live','polite');loop(+n.dataset.i);pulse()}));
+setInterval(()=>{if(auto&&!D.hidden&&T&&T.kind==='ring')loop((li+1)%6)},3200);
+
+/* ---------- 02 rewrite the instructions ---------- */
+const rw=$('#rw'),gs=$('#gridStage');
+rw.addEventListener('click',()=>{const on=rw.getAttribute('aria-pressed')!=='true';rw.setAttribute('aria-pressed',String(on));rw.textContent=on?'Put them back':'Rewrite them';gs.dataset.shape=on?'sprout':'grid';retarget(true)});
+
+/* ---------- 04 the honest test ---------- */
+const fo=$('#fitOut'),pips=$$('.pips i');
+function fit(){const n=$$('.fit').filter(c=>c.checked).length;fo.textContent=n===0?'Tick the lines that are true of you.':n<5?n+' of 5. Keep going.':'5 of 5. You belong here.';pips.forEach((p,i)=>p.classList.toggle('on',i<n));return n}
+$$('.fit').forEach(c=>c.addEventListener('change',()=>{if(fit()===5)hop(1)}));
+
+/* ---------- picks: problems and a way in, carried to the application ---------- */
+const chips=$('#chips'),pk=$('#picks'),pt=$('#picksText'),cores=$$('#depth i'),opn=$$('.opn'),oas=$$('.open-apply'),mqS=matchMedia('(max-width:760px)');
+let nearApply=false,inDig=false,made=false;
+function picks(){const o=opn.filter(c=>c.checked).map(c=>'Opening: '+c.value),p=$$('.prob').filter(c=>c.checked).map(c=>c.value),w=$$('input[name=way]').filter(c=>c.checked).map(c=>c.value);return{o,p,w}}
+function barOn(n){pk.classList.toggle('on',n>0&&!nearApply&&!(inDig&&mqS.matches))}
+function showPicks(){const {o,p,w}=picks(),all=o.concat(p,w);chips.textContent='';
+ if(!all.length){const e=D.createElement('em');e.textContent='Nothing picked yet. Pick above, or simply write to us.';chips.appendChild(e)}
+ opn.forEach(c=>{const b=D.createElement('button');b.type='button';b.className=c.checked?'rm':'add';b.textContent=(c.checked?'Opening: ':'Add the opening: ')+c.value;b.setAttribute('aria-label',(c.checked?'Remove from my application: ':'Add to my application: ')+c.value);
+  b.addEventListener('click',()=>{c.checked=!c.checked;showPicks();changed();const n=chips.querySelector('button');if(n)n.focus()});chips.appendChild(b)});
+ p.concat(w).forEach(t=>{const s=D.createElement('span');s.textContent=t;chips.appendChild(s)});
+ oas.forEach(a=>{const c=$('#'+a.dataset.for),on=!!(c&&c.checked);a.classList.toggle('on',on);a.textContent=on?'Picked. Go to the form':'Apply for this opening'});
+ const ah=$('#abHint');if(ah)ah.hidden=!o.length;
+ pt.textContent=mqS.matches?all.length+' picked':'Your picks: '+all.join(' · ');barOn(all.length);
+ $$('.prob').forEach((c,i)=>cores[i].classList.toggle('on',c.checked))}
+$$('.prob,input[name=way]').forEach(c=>c.addEventListener('change',()=>{showPicks();nudge(pk,[{scale:1},{scale:1.05},{scale:1}],450);if(c.checked)hop(.5)}));
+
+oas.forEach(a=>a.addEventListener('click',e=>{const c=$('#'+a.dataset.for);if(c&&!c.checked){c.checked=true;showPicks();changed()}e.preventDefault();form.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}));
+{const n=opn.length,k=$('.k-open');if(k)k.textContent=n+(n===1?' opening now':' openings now')}
+opn.forEach(c=>c.addEventListener('change',()=>{showPicks();changed()}));
+/* a way in can be put down again: a second press on the picked card clears it */
+$$('input[name=way]').forEach(r=>{const l=r.closest('label');if(l)l.addEventListener('click',e=>{if(e.target!==r&&r.checked){e.preventDefault();r.checked=false;showPicks();changed()}})});
+/* the browser puts ticks and text back after Back or a reload: read them again once it has */
+addEventListener('pageshow',()=>setTimeout(()=>{showPicks();fit()},0));
+
+/* ---------- 09 the application: an email the visitor sends from their own account ---------- */
+const form=$('#form');
+function message(){const {o,p,w}=picks(),v=i=>$('#'+i).value.trim();
+ return['Name: '+v('nm'),'Reach me at: '+v('rc'),o.join('\n'),p.length?'I want to work on: '+p.join(', '):'',w.length?'My way in: '+w.join(', '):'','','What I have built, cracked or noticed:',v('bt'),'','About me:',v('ab')].filter((l,i,a)=>!(l===''&&a[i-1]==='')).join('\n')}
+const okReach=t=>/\S+@\S+\.\S+/.test(t)||(t.match(/[\d\u0660-\u0669\u06F0-\u06F9]/g)||[]).length>=7;
+const clean=t=>{try{encodeURIComponent(t);return t}catch(_){return t.toWellFormed?t.toWellFormed():t.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g,'$1')}};
+const oldCopy=t=>new Promise((ok,no)=>{const a=D.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0';B.appendChild(a);a.select();a.setSelectionRange(0,t.length);let d=false;try{d=D.execCommand('copy')}catch(_){}a.remove();d?ok():no()});
+const copyText=t=>(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>oldCopy(t));
+/* once a message has been written, any later change keeps the shown message true and says a new email is needed */
+function changed(){if(!made)return;$('#msg').textContent=clean(message());$('#copy').textContent='Copy the message';$('#stale').hidden=false;$('#longNote').hidden=true;$('#go').textContent='Write my email to HR again'}
+form.addEventListener('input',changed);$$('.prob,input[name=way]').forEach(c=>c.addEventListener('change',changed));
+/* Enter in a one-line field moves on to the next field; the email is written only by its button */
+['nm','rc'].forEach((i,k)=>$('#'+i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#'+['rc','bt'][k]).focus()}}));
+let sentAt=0;
+form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+ [['nm','e1','Tell us your name.',t=>!!t],['rc','e2','Give us a phone number or an email.',okReach]].forEach(([i,er,m,test])=>{const f=$('#'+i),bad=!test(f.value.trim());$('#'+er).textContent=bad?m:'';if(bad)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');if(bad&&ok){f.focus();ok=false}});
+ if(!ok)return;if(Date.now()-sentAt<800)return;sentAt=Date.now();
+ const m=clean(message()),rd=$('#ready'),{o}=picks(),nm=clean($('#nm').value.trim());
+ $('#msg').textContent=m;$('#copy').textContent='Copy the message';$('#stale').hidden=true;$('#go').textContent='Write my email to HR';rd.style.display='block';made=true;burst();
+ if(rd.scrollIntoView)rd.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+ const subj='Application'+(o.length?' for '+o.map(x=>x.replace('Opening: ','')).join(' and '):'')+' from '+nm,head='mailto:hr@van.com.pk?subject='+encodeURIComponent(subj)+'&body=';
+ /* some mail apps cut a long link short: a long message travels by copy and paste, and the page says so */
+ const long=encodeURIComponent(m).length>(matchMedia('(pointer:coarse)').matches?6000:1800);$('#longNote').hidden=!long;
+ if(long)copyText(m).then(()=>{$('#copy').textContent='Copied';$('#longNote').textContent='Your message is long, so we copied it for you. Paste it into the email.'},()=>{$('#longNote').textContent='Your message is long. Press “Copy the message”, then paste it into the email.'});
+ const short=['Name: '+nm,'Reach me at: '+clean($('#rc').value.trim())].concat(o,['','(Paste your message here. It is copied from the careers page.)']).join('\n');
+ try{location.href=head+encodeURIComponent(long?short:m)}catch(_){}});
+['nm','rc'].forEach((i,k)=>$('#'+i).addEventListener('input',e=>{$('#e'+(k+1)).textContent='';e.target.removeAttribute('aria-invalid')}));
+/* the phone menu */
+const mb=$('#mb'),nv=mb.parentNode;mb.addEventListener('click',()=>{const on=!nv.classList.contains('nav-open');nv.classList.toggle('nav-open',on);mb.setAttribute('aria-expanded',on)});
+const shut=()=>{nv.classList.remove('nav-open');mb.setAttribute('aria-expanded','false')};$$('.nl a,.top a.cta').forEach(a=>a.addEventListener('click',shut));
+D.addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('nav-open')){shut();mb.focus()}});D.addEventListener('click',e=>{if(nv.classList.contains('nav-open')&&!nv.contains(e.target))shut()});
+$('#copy').addEventListener('click',()=>{const b=$('#copy');copyText($('#msg').textContent).then(()=>{b.textContent='Copied'},()=>{const r=D.createRange();r.selectNodeContents($('#msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Now copy it.'})});
+
+/* =====================================================================
+   The handful of soil.
+   One set of grains lives on a fixed canvas for the whole page. Each
+   element with class "stage" names a shape (text, ring, grid, sprout).
+   The stage nearest the middle of the screen is the target; with no
+   stage in view the grains rest as a bed along the bottom edge.
+   Per grain we keep position, velocity and a target. A target is stored
+   relative to its stage, and the stage's place on the page is measured
+   only on load, resize and layout change, so the frame loop does no
+   layout work. The loop stops when the grains are at rest or the tab is
+   hidden, and starts again on scroll, pointer or a new target.
+   ===================================================================== */
+const cv=$('#soil'),cx=cv.getContext('2d');
+const PAL=['#141A17','#4A3320','#7A4B12','#B9791F','#E5A93C','#1B5E20'],GREEN=5,BASE=255;
+const MIX=[0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,4,4,5]; /* how often each colour turns up in a handful */
+let W=0,H=0,CH=0,dpr=1,N=0,M=0,small=false;       /* N grains exist, the first M are simulated and drawn */
+let X,Y,VX,VY,TX,TY,U,J,PH,SW,C,CC,NC,EN;         /* per grain: place, speed, target, size, two random numbers, start time, base / shown / next colour, engaged flag */
+let stages=[],SR=[],LY=[],cache=new Map(),T=null,curKey;
+let last=0,lastY=0,raf=0,calm=0,phase=0,unit=3,t0=0,slowAcc=0,slowN=0,slowHits=0;
+const ptr={x:-9999,y:-9999,vx:0,vy:0,down:0};
+const geo={apply:1e9,max:1,digTop:1e9,digH:1,gauge:1};
+const dig=$('.dig'),depth=$('#depth'),marker=$('#depth b');
+
+function count(){small=W<760||(matchMedia('(pointer:coarse)').matches&&W<1100);
+ const weak=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=2;
+ const lo=small?2000:3200,hi=small?(weak?2000:2600):(weak?4200:9000);
+ return Math.round(Math.max(lo,Math.min(hi,W*H/(small?165:150))))}
+function alloc(n){N=M=n;cv.dataset.grains=n;   /* the live grain count, readable from outside for testing */
+ const F=()=>new Float32Array(n),I=()=>new Uint8Array(n);
+ X=F();Y=F();VX=F();VY=F();TX=F();TY=F();U=F();J=F();PH=F();SW=new Float64Array(n);C=I();CC=I();NC=I();EN=I();
+ for(let i=0;i<n;i++){X[i]=Math.random()*W;Y[i]=H-1-Math.random()*Math.random()*12;U[i]=.62+Math.random()*.46;J[i]=Math.random();PH[i]=Math.random()*6.283;C[i]=CC[i]=NC[i]=MIX[(Math.random()*MIX.length)|0]}}
+function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth||innerWidth;H=innerHeight;CH=Math.max(H,cv.clientHeight);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(CH*dpr);const n=count();if(n!==N)alloc(n);cache.clear();measure()}
+
+/* where things are on the page: the only place that reads layout */
+function measure(){const sy=scrollY,top=e=>e.getBoundingClientRect().top+sy;
+ SR=stages.map(el=>{const r=el.getBoundingClientRect();return{el,x:r.left+scrollX,y:r.top+sy,w:r.width,h:r.height}});
+ geo.apply=top($('#apply'));geo.max=Math.max(1,R.scrollHeight-H);geo.gauge=depth.clientHeight;
+ let y=geo.digTop=top(dig);LY=$$('.ly').map(el=>{const o={el,top:y,h:el.offsetHeight,u:-1};y+=o.h;return o});geo.digH=Math.max(1,y-geo.digTop);
+ dig.classList.toggle('flat',RM||LY.some(l=>l.h>H*.86));
+ /* the live target keeps pointing at fresh numbers; if its stage changed size the shape is sampled again */
+ if(T&&T.st){const s=SR.find(s=>s.el===T.st.el);if(s){const grew=Math.abs(s.w-T.w)>2||Math.abs(s.h-T.h)>2;T.st=s;if(grew)retarget(true)}}}
+
+/* ---------- shapes ---------- */
+const DRAW={
+ text(g,w,h,el){const opts=[el.dataset.lines,el.dataset.linesNarrow].filter(Boolean).map(s=>s.split('|'));
+  g.font='900 100px "Public Sans",system-ui,sans-serif';if('letterSpacing' in g)g.letterSpacing='-3px';
+  const cap=(g.measureText('H').actualBoundingBoxAscent||72)/100,lh=.87;let best=null;
+  for(const lines of opts){const mw=Math.max(...lines.map(l=>g.measureText(l).width)),fs=Math.min(100*w*.985/mw,h/(cap+lh*(lines.length-1)));if(!best||fs>best.fs)best={lines,fs}}
+  const {lines,fs}=best;g.font='900 '+fs+'px "Public Sans",system-ui,sans-serif';if('letterSpacing' in g)g.letterSpacing=(-fs*.03)+'px';g.textBaseline='alphabetic';
+  const y0=(h-fs*(cap+lh*(lines.length-1)))/2+fs*cap;lines.forEach((l,i)=>g.fillText(l,0,y0+i*fs*lh));
+  /* where the soil is alive, a few grains turn green */
+  return el.dataset.alive==='1'?()=>Math.random()<.1?GREEN:BASE:null},
+ grid(g,w,h){const n=9,m=7,cw=w/n,chh=h/m,s=Math.min(cw,chh)*.5;for(let i=0;i<n;i++)for(let j=0;j<m;j++)g.fillRect(i*cw+(cw-s)/2,j*chh+(chh-s)/2,s,s);return null},
+ sprout(g,w,h){const s=Math.min(w,h),ox=w/2,by=h*.86;g.lineWidth=s*.05;g.lineCap='round';
+  g.beginPath();g.moveTo(ox,by);g.bezierCurveTo(ox-s*.04,by-s*.25,ox+s*.05,by-s*.4,ox,by-s*.6);g.stroke();
+  g.beginPath();g.moveTo(ox,by-s*.5);g.bezierCurveTo(ox-s*.36,by-s*.5,ox-s*.42,by-s*.76,ox-s*.36,by-s*.82);g.bezierCurveTo(ox-s*.14,by-s*.82,ox,by-s*.66,ox,by-s*.5);g.fill();
+  g.beginPath();g.moveTo(ox,by-s*.58);g.bezierCurveTo(ox+s*.3,by-s*.56,ox+s*.4,by-s*.78,ox+s*.34,by-s*.9);g.bezierCurveTo(ox+s*.12,by-s*.88,ox,by-s*.74,ox,by-s*.58);g.fill();
+  g.fillRect(w*.08,by,w*.84,s*.07);
+  /* the plant is green, the ground it stands in stays soil */
+  return (x,y)=>y<by-1&&Math.random()<.9?GREEN:BASE}
+};
+/* Turn a drawn mask into one target per grain. The points sit on a close-packed lattice whose pitch is
+   chosen so the shape takes almost exactly N grains: every grain has its own place, edges stay crisp. */
+function sample(kind,el,w,h){w=Math.max(40,Math.round(w));h=Math.max(40,Math.round(h));
+ const c=D.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=g.strokeStyle='#000';
+ const tint=DRAW[kind](g,w,h,el),d=g.getImageData(0,0,w,h).data,ins=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[((y|0)*w+(x|0))*4+3]>128;
+ let area=0;for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2)if(d[(y*w+x)*4+3]>128)area+=4;
+ let st=Math.max(1.2,Math.sqrt(Math.max(area,400)/(N*.866))),pts=[];
+ for(let pass=0;pass<4;pass++){pts=[];const e=st*.26;let row=0;
+  for(let y=st*.5;y<h;y+=st*.866,row++)for(let x=row&1?st:st*.5;x<w;x+=st)if(ins(x,y)&&ins(x-e,y-e)&&ins(x+e,y-e)&&ins(x-e,y+e)&&ins(x+e,y+e))pts.push(x,y);
+  const n=pts.length/2;if(n&&Math.abs(n-N)/N<.03)break;st=Math.max(1.2,st*(n?Math.sqrt(n/N):.7))}
+ if(!pts.length)pts=[w/2,h/2];
+ const n=pts.length/2,order=new Uint32Array(n);for(let i=0;i<n;i++)order[i]=i;
+ for(let i=n-1;i>0;i--){const k=(Math.random()*(i+1))|0,t=order[i];order[i]=order[k];order[k]=t}
+ const lx=new Float32Array(N),ly=new Float32Array(N),col=tint?new Uint8Array(N):null;
+ for(let i=0;i<N;i++){const p=order[i%n]*2,jit=st*(i<n?.16:.5);lx[i]=pts[p]+(Math.random()-.5)*jit;ly[i]=pts[p+1]+(Math.random()-.5)*jit;if(col)col[i]=tint(pts[p],pts[p+1])}
+ return{kind,lx,ly,col,w,h,unit:Math.max(1.8,Math.min(7,st*1.04))}}
+/* The loop is not a plain circle: three streams chase each other round it, thick at the head and
+   thinning to a tail, so the eye can see which way it flows (soil, then crop, then bag).
+   One grain in four keeps to a thin unbroken band, so the loop is always closed. */
+function ringShape(w,h){const S=Math.min(w,h),r0=S*.38,wd=S*.08,lx=new Float32Array(N),ly=new Float32Array(N);
+ for(let i=0;i<N;i++){const s=i%4?Math.pow(Math.random(),1.5):Math.random(),a=(i%3)*2.0944-s*2.0944,g=(Math.random()+Math.random()+Math.random()-1.5)*.8,r=r0+g*wd*(i%4?1-.74*s:.3);lx[i]=Math.cos(a)*r;ly[i]=Math.sin(a)*r}
+ return{kind:'ring',lx,ly,col:null,w,h,unit:Math.max(2.2,Math.sqrt(.15*S*S/N)*1.3)}}
+/* The resting bed: a thin, uneven line of soil along the bottom edge. At the end of the page it gathers into a deeper heap. */
+function bedShape(heap){const lx=new Float32Array(N),ly=new Float32Array(N);
+ for(let i=0;i<N;i++){const x=Math.random()*W,th=heap?20+12*Math.sin(x/97)+7*Math.sin(x/41+2)+34*Math.exp(-Math.pow((x-W*.5)/(W*.24),2)):6+2.5*Math.sin(x/97)+1.5*Math.sin(x/41+2);
+  lx[i]=x;ly[i]=-1-Math.pow(Math.random(),heap?1.4:2)*th}
+ return{kind:'bed',lx,ly,col:null,w:W,h:0,unit:small?2.6:3.2}}
+
+/* ---------- choosing and setting the target ---------- */
+function pick(sy){let best=null,bd=1e9;for(const s of SR){const t=s.y-sy,b=t+s.h;if(b<H*.14||t>H*.9||s.w<10)continue;const d=Math.abs((t+b)/2-H*.5);if(d<bd){bd=d;best=s}}return best}
+function shapeFor(s){const el=s.el,kind=el.dataset.shape,k=kind+'|'+Math.round(s.w)+'x'+Math.round(s.h)+'|'+stages.indexOf(el);
+ if(!cache.has(k))cache.set(k,kind==='ring'?ringShape(s.w,s.h):sample(DRAW[kind]?kind:'grid',el,s.w,s.h));return cache.get(k)}
+function retarget(force,intro){const sy=scrollY,s=pick(sy),heap=!s&&sy>geo.max-48,key=s?s.el:heap?'heap':'bed';
+ if(!force&&key===curKey)return;curKey=key;
+ let sh;if(s)sh=shapeFor(s);else{const k=key+W;if(!cache.has(k))cache.set(k,bedShape(heap));sh=cache.get(k)}
+ T={kind:sh.kind,st:s,w:sh.w,h:sh.h,unit:sh.unit,alive:!!s&&s.el.dataset.alive==='1',sag:intro?0:.05};
+ /* grains do not all leave at once: text is written left to right, a plant grows from the ground up */
+ const now=performance.now(),w=sh.w||1,h=sh.h||1,k=sh.kind;
+ for(let i=0;i<N;i++){const lx=sh.lx[i],ly=sh.ly[i],r=Math.random();TX[i]=lx;TY[i]=ly;NC[i]=sh.col&&sh.col[i]!==BASE?sh.col[i]:C[i];EN[i]=0;
+  SW[i]=now+(intro?520+lx/w*1150+r*260:k==='text'?lx/w*420+r*160:k==='sprout'?(1-ly/h)*620+r*120:k==='grid'?(lx/w+ly/h)*240+r*100:k==='ring'?r*320:r*260)}
+ wake()}
+
+/* ---------- pushes ---------- */
+function burst(){for(let i=0;i<M;i++){const a=Math.random()*6.283,f=6+Math.random()*16;VX[i]+=Math.cos(a)*f;VY[i]+=Math.sin(a)*f-6}wake()}
+function hop(k){for(let i=0;i<M;i++){VY[i]-=(3+Math.random()*9)*k;VX[i]+=(Math.random()-.5)*5*k}wake()}
+function pulse(){if(!T||T.kind!=='ring'||!T.st)return;const ox=T.st.x+T.w/2,oy=T.st.y-scrollY+T.h/2;
+ for(let i=0;i<M;i++){const dx=X[i]-ox,dy=Y[i]-oy,d=Math.sqrt(dx*dx+dy*dy)||1;VX[i]+=dx/d*4;VY[i]+=dy/d*4}wake()}
+
+/* ---------- drawing ---------- */
+function draw(){cx.clearRect(0,0,cv.width,cv.height);const u=unit*dpr*(M===N?1:Math.sqrt(N/M)),top=-12*dpr,bot=cv.height+12*dpr;
+ for(let c=0;c<PAL.length;c++){cx.fillStyle=PAL[c];
+  for(let i=0;i<M;i++){if(CC[i]!==c)continue;const s=Math.max(1,(U[i]*u+.5)|0),y=Y[i]*dpr-s*.5;if(y<top||y>bot)continue;
+   const x=X[i]*dpr-s*.5,vx=VX[i],vy=VY[i];cx.fillRect(Math.round(x),Math.round(y),s,s);
+   /* a fast grain leaves a short streak */
+   if(vx*vx+vy*vy>24)cx.fillRect(Math.round(x-vx*dpr*.8),Math.round(y-vy*dpr*.8),s,s)}}}
+
+/* ---------- the frame loop ---------- */
+function frame(now){raf=0;const fresh=!last;let dt=fresh?16.7:now-last;last=now;if(dt>100)dt=16.7;const f=dt/16.667;
+ const sy=scrollY;let dS=sy-lastY;lastY=sy;if(dS>H*.5||dS<-H*.5)dS=0;
+ const s=T.st,anch=!!s,ring=T.kind==='ring',alive=T.alive,sag=T.sag;
+ const ox=anch?s.x+(ring?T.w/2:0):0,oy=anch?s.y-sy+(ring?T.h/2:0):H;
+ if(ring)phase+=dt*.00055;const cs=Math.cos(phase),sn=Math.sin(phase),tw=now*.0019;
+ const dE=Math.pow(.8,f),dW=Math.pow(.94,f),sw=anch?.3:0,amp=T.unit*.45;   /* the living text stirs by less than one grain, so it stays readable */
+ const pon=ptr.x>-999,pr=ptr.down?175:115,pf=ptr.down?5.5:2.8,pr2=pr*pr,px=ptr.x,py=ptr.y,pvx=ptr.vx*.1,pvy=ptr.vy*.1;
+ let energy=0,pending=0;
+ for(let i=0;i<M;i++){let x=X[i],y=Y[i],vx=VX[i],vy=VY[i];
+  if(!EN[i]){if(now>=SW[i]){EN[i]=1;CC[i]=NC[i]}else pending++}
+  if(anch)y-=dS;
+  if(EN[i]){let tx=TX[i],ty=TY[i];
+   if(ring){const bx=tx;tx=bx*cs-ty*sn;ty=bx*sn+ty*cs}
+   if(alive){tx+=Math.sin(tw+PH[i])*amp*J[i];ty+=Math.cos(tw*.85+PH[i])*amp*J[i]}
+   const dx=tx+ox-x,dy=ty+oy-y,k=(.05+J[i]*.05)*f;vx+=dx*k;vy+=dy*k;
+   /* far from home a grain curls in on an arc instead of flying straight */
+   if(sw&&dx*dx+dy*dy>900){const q=sw*k*(i&1?1:-1);vx-=dy*q;vy+=dx*q}
+   if(!anch&&dS)vy-=dS*.014*J[i];
+   vx*=dE;vy*=dE}
+  else{vy+=sag*f;vx*=dW;vy*=dW}
+  if(pon){const ex=x-px,ey=y-py,d2=ex*ex+ey*ey;if(d2<pr2&&d2>.01){const d=Math.sqrt(d2),q=(1-d/pr)*f;vx+=(ex/d*pf+pvx)*q;vy+=(ey/d*pf+pvy)*q}}
+  if(vx>60)vx=60;else if(vx<-60)vx=-60;if(vy>60)vy=60;else if(vy<-60)vy=-60;
+  x+=vx*f;y+=vy*f;X[i]=x;Y[i]=y;VX[i]=vx;VY[i]=vy;energy+=vx*vx+vy*vy}
+ ptr.vx*=.8;ptr.vy*=.8;unit+=(T.unit-unit)*Math.min(1,.1*f);
+ draw();
+ /* if the device cannot keep up, carry fewer grains (never during the first seconds, when the page itself is busy) */
+ if(!fresh&&now-t0>2500){slowAcc+=dt;if(++slowN>=40){if(slowAcc/slowN>26){if(++slowHits>=2&&M>900){M=Math.max(900,Math.round(M*.78));cv.dataset.grains=M;slowHits=0}}else slowHits=0;slowAcc=slowN=0}}
+ /* rest when nothing moves; the ring and the living text never rest while they are on screen */
+ if(pending||ring||alive||energy/M>4e-4||Math.abs(T.unit-unit)>.02)calm=0;else calm++;
+ if(calm<24&&!D.hidden)raf=requestAnimationFrame(frame);else last=0}
+/* reduced motion: no loop, the grains are simply set in place */
+function still(){const s=T.st,anch=!!s,ring=T.kind==='ring',ox=anch?s.x+(ring?T.w/2:0):0,oy=anch?s.y-scrollY+(ring?T.h/2:0):H;
+ for(let i=0;i<M;i++){X[i]=TX[i]+ox;Y[i]=TY[i]+oy;VX[i]=VY[i]=0;CC[i]=NC[i];EN[i]=1}unit=T.unit;draw()}
+function wake(){calm=0;if(RM){if(T)still();return}if(!raf&&!D.hidden&&T)raf=requestAnimationFrame(frame)}
+
+/* ---------- scroll: target, progress bar, picks bar, digging ---------- */
+const bar=$('#bar');
+function onScroll(){const sy=scrollY;retarget(false);
+ bar.style.transform='scaleX('+Math.min(1,Math.max(0,sy/geo.max))+')';
+ nearApply=geo.apply-sy<H*.7;inDig=sy+H>geo.digTop&&sy<geo.digTop+geo.digH;{const k=picks();barOn(k.o.length+k.p.length+k.w.length)}
+ /* how far each layer is uncovered, and where the marker sits on the depth gauge */
+ for(const l of LY){const u=Math.min(1,Math.max(0,(sy+H-l.top)/l.h));if(Math.abs(u-l.u)>.004){l.u=u;l.el.style.setProperty('--u',u.toFixed(3))}}
+ const d=(sy+H*.62-geo.digTop)/geo.digH,on=d>0&&sy+H*.45<geo.digTop+geo.digH;depth.classList.toggle('on',on);
+ if(on)marker.style.transform='translateY('+(Math.min(1,Math.max(0,d))*geo.gauge).toFixed(1)+'px)';
+ wake()}
+/* a layer that is still waiting under the one above cannot be seen: bring it out before the keyboard lands on it */
+$$('.prob').forEach((c,i)=>c.addEventListener('focus',()=>{const l=LY[i];let fv=true;try{fv=c.matches(':focus-visible')}catch(_){}if(!l||dig.classList.contains('flat')||!fv)return;
+ const need=l.top+l.h-H+24;if(scrollY<need)scrollTo({top:need,behavior:RM?'auto':'smooth'})}));
+
+function start(){stages=$$('.stage');size();lastY=scrollY;t0=performance.now();
+ retarget(true,!RM&&scrollY<40);onScroll();showPicks();fit();
+ let sc=false;addEventListener('scroll',()=>{if(!sc){sc=true;requestAnimationFrame(()=>{sc=false;onScroll()})}},{passive:true});
+ let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{
+  /* a phone hiding its address bar changes the height only: keep the grains, just move the floor */
+  if((cv.clientWidth||innerWidth)===W&&matchMedia('(pointer:coarse)').matches){H=innerHeight;measure()}else{size();retarget(true)}showPicks();onScroll()},160)});
+ if('ResizeObserver' in window)new ResizeObserver(()=>{measure();onScroll()}).observe(B);
+ addEventListener('pointermove',e=>{if(ptr.x>-999){ptr.vx+=e.clientX-ptr.x;ptr.vy+=e.clientY-ptr.y}ptr.x=e.clientX;ptr.y=e.clientY;wake()},{passive:true});
+ addEventListener('pointerdown',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.down=1;
+  for(let i=0;i<M;i++){const dx=X[i]-ptr.x,dy=Y[i]-ptr.y,d2=dx*dx+dy*dy;if(d2<32400&&d2>.01){const d=Math.sqrt(d2),q=(1-d/180)*9;VX[i]+=dx/d*q;VY[i]+=dy/d*q}}wake()},{passive:true});
+ const up=e=>{ptr.down=0;if(e.pointerType!=='mouse'){ptr.x=ptr.y=-9999;ptr.vx=ptr.vy=0}wake()};
+ addEventListener('pointerup',up,{passive:true});addEventListener('pointercancel',up,{passive:true});
+ D.addEventListener('pointerleave',()=>{ptr.x=ptr.y=-9999;ptr.down=0;wake()});
+ D.addEventListener('visibilitychange',()=>{if(D.hidden){if(raf)cancelAnimationFrame(raf);raf=0;last=0}else wake()});
+ /* sample the other shapes while the browser is idle, so the first scroll does not hitch */
+ (window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>SR.forEach(s=>{if(s.w>10)shapeFor(s)}))}
+/* wait for the heavy face so the soil can write in it, but never hold the page for it; if it lands late, write again */
+let started=false;const go=()=>{if(!started){started=true;start()}};
+const face=()=>D.fonts&&D.fonts.load?D.fonts.load('900 100px "Public Sans"'):Promise.resolve();
+const gf=$('#gf'),faceIn=()=>{if(gf)gf.media='all';face().then(()=>{if(started){cache.clear();retarget(true)}else go()},go)};
+if(gf&&!gf.sheet){gf.addEventListener('load',faceIn);gf.addEventListener('error',go)}else faceIn();setTimeout(go,1500);
+/* paper: everything shown, every row open */
+let wasOpen=[],wasFlat=false;addEventListener('beforeprint',()=>{wasFlat=dig.classList.contains('flat');dig.classList.add('flat');wasOpen=$$('details').map(d=>d.open);$$('details').forEach(d=>d.open=true);$$('.rv').forEach(e=>e.classList.add('in'))});
+addEventListener('afterprint',()=>{$$('details').forEach((d,i)=>d.open=!!wasOpen[i]);dig.classList.toggle('flat',wasFlat)});
+})();
+</script>
+</body>
+</html>
