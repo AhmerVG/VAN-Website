@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(location.protocol==='http:'&&/(^|\.)van\.com\.pk$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Careers · Vital Agri Nutrients</title>
 <meta name="description" content="Careers at Vital Agri Nutrients. The world needs to eat, so the soil must stay alive. Choose the problem you want to work on in chemistry, agronomy, data or operations, and write to our HR team.">
@@ -344,6 +345,25 @@ form [aria-invalid=true]{border-color:var(--err);box-shadow:inset 0 0 0 2px var(
 #chips button.add{background:transparent;color:var(--ch);border:2px dashed var(--ch)}
 #chips em{flex-basis:100%}
 form .send{margin-top:24px}
+#form [hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hpf{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.docf{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px}
+.docf .pick{min-height:52px}
+.docf input:focus-visible+.pick{outline:3px solid var(--em);outline-offset:3px}
+.docf input:disabled+.pick{opacity:.55;pointer-events:none}
+.lk[disabled]{opacity:.55;cursor:default}
+#docName{font-weight:500;font-size:17px;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+.lk{background:none;border:0;padding:0;min-height:44px;font:500 17px/1.4 "Public Sans",sans-serif;color:var(--ch);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}
+.lk:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+@media(hover:hover){.lk:hover{color:var(--em)}}
+form .alt{margin-top:6px}
+#go[disabled]{opacity:.55;cursor:default;transform:none;box-shadow:none}
+#sent{margin-top:22px;border:2px solid var(--em);border-radius:6px;padding:18px;background:#fff;animation:rise .5s var(--ease) both}
+#sent .state{font-weight:900;text-transform:uppercase}
+#sent:focus{outline:none}#sent:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+#sent .note{font-weight:500;border-left:6px solid var(--gd);padding-left:12px}
+#form [readonly]{opacity:.7}
 #ready{display:none;margin-top:22px;border:2px solid var(--em);border-radius:6px;padding:18px;background:#fff;animation:rise .5s var(--ease) both}
 #ready .state{font-weight:900;text-transform:uppercase}
 #ready pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 17px/1.5 "Public Sans",sans-serif;margin:12px 0}
@@ -383,7 +403,7 @@ footer{position:relative;z-index:1;border-top:2px solid var(--ch);padding:22px 0
 .nojs .stage .sr,.nojs #problems h2.sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;font-weight:900;font-size:clamp(40px,8.2vw,124px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
 
 @supports not (aspect-ratio:1){.ringbox .stage{min-height:min(86vw,520px)}#rewrite .stage{min-height:min(74vw,450px)}#apply .stage{min-height:min(80vw,380px)}}
-.nojs .mb,.nojs #rw,.nojs #form .send{display:none}
+.nojs .mb,.nojs #rw,.nojs #form .send,.nojs #form .docx,.nojs #form .alt{display:none}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .top{position:static}.top nav,#soil,#depth,#picks,#bar,.hint,#gridStage,#apply .stage,.act{display:none!important}
@@ -664,17 +684,37 @@ footer{position:relative;z-index:1;border-top:2px solid var(--ch);padding:22px 0
         <p class="f" id="chipsLabel">What you picked on this page</p>
         <div id="chips" role="group" aria-labelledby="chipsLabel" aria-live="polite"><em>Nothing picked yet. Pick above, or simply write to us.</em></div>
         <label class="f" for="bt">What have you built, cracked or noticed?</label>
-        <textarea id="bt" name="What I have built, cracked or noticed" dir="auto"></textarea>
+        <textarea id="bt" name="What I have built, cracked or noticed" dir="auto" aria-describedby="e4"></textarea><div class="err" id="e4" aria-live="polite"></div>
         <label class="f" for="ab">About you</label>
         <p class="small" id="abHint" hidden>For this opening, tell us your degree and the year you finished.</p>
         <textarea id="ab" name="About me" aria-describedby="abHint" dir="auto"></textarea>
-        <p class="small">You can attach any file in your email app before you press Send.</p>
-        <p class="send"><button class="cta" type="submit" id="go">Write my email to HR</button></p>
+        <p class="f docx" id="docL">Attach a document</p>
+        <p class="small docx" id="docHint">Attach anything you want us to read. Word or PDF, 1 file, up to 5 MB.</p>
+        <div class="docf docx">
+          <input type="file" class="vh" id="doc" name="doc" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-labelledby="docL docBtn" aria-describedby="docHint e3">
+          <label class="cta gh pick" for="doc" id="docBtn">Choose a file</label>
+          <span id="docName" aria-live="polite"></span>
+          <button type="button" class="lk" id="docRm" hidden>Remove the file</button>
+        </div>
+        <div class="err docx" id="e3" aria-live="polite"></div>
+        <div class="hpf" aria-hidden="true"><label for="hp">Leave this field empty</label><input type="text" id="hp" name="hp_note" tabindex="-1" autocomplete="off"></div>
+        <p class="send"><button class="cta" type="submit" id="go">Send to HR</button></p>
+        <p class="small note" id="prog" role="status" aria-live="polite" hidden></p>
+        <p class="small alt"><button type="button" class="lk" id="viaMail">Use my email app instead</button></p>
         <noscript><p class="small"><b>Write to us at <a href="mailto:hr@van.com.pk">hr@van.com.pk</a>.</b> Tell us your name, how to reach you, and what you have built, cracked or noticed.</p></noscript>
-        <p class="small note" id="stale" hidden>You changed your answers. Press “Write my email to HR” again, so the email and the copy carry your latest answers.</p>
+        <div id="sent" role="status" aria-live="polite" tabindex="-1" hidden>
+          <b class="state">Sent to HR.</b>
+          <p class="small">Your reference is <b id="ref"></b>. Note it down. <span id="sentDoc"></span></p>
+          <p class="small">A person from HR replies within 3 working days. Give this reference when you write to us at <b>hr@van.com.pk</b>.</p>
+          <p class="small note" id="older" hidden>This reference belongs to the version you sent before your last change.</p>
+          <p class="small note" id="late" hidden>You changed your answers while this was being sent. HR has the earlier version. Press “Send to HR again” to send the new one.</p>
+        </div>
+        <p class="small note" id="fail" role="alert" hidden>The website could not send your application. Please send it from your email app. Your message is ready below.</p>
+        <p class="small note" id="stale" hidden>You changed your answers. Press “Use my email app instead” again, so the email and the copy carry your latest answers.</p>
         <div id="ready" aria-live="polite">
           <b class="state">Your message is ready.</b>
-          <p class="small">It is sent when you press Send in your email app. If no app opened, copy this message and send it to <b>hr@van.com.pk</b>. Attach any file you want us to see.</p>
+          <p class="small">It is sent when you press Send in your email app. If no app opened, copy this message and send it to <b>hr@van.com.pk</b>. Attach the document you want us to read, Word or PDF.</p>
+          <p class="small note" id="docNote" hidden>Your document stays on your device. Attach it in the email before you press Send.</p>
           <p class="small note" id="longNote" hidden>Your message is long, so we copied it for you. Paste it into the email.</p>
           <button class="cta gh" type="button" id="copy">Copy the message</button>
           <pre id="msg" dir="auto"></pre>
@@ -761,9 +801,9 @@ opn.forEach(c=>c.addEventListener('change',()=>{showPicks();changed()}));
 /* a way in can be put down again: a second press on the picked card clears it */
 $$('input[name=way]').forEach(r=>{const l=r.closest('label');if(l)l.addEventListener('click',e=>{if(e.target!==r&&r.checked){e.preventDefault();r.checked=false;showPicks();changed()}})});
 /* the browser puts ticks and text back after Back or a reload: read them again once it has */
-addEventListener('pageshow',()=>setTimeout(()=>{showPicks();fit()},0));
+addEventListener('pageshow',()=>setTimeout(()=>{showPicks();fit();showDoc();recall()},0));
 
-/* ---------- 09 the application: an email the visitor sends from their own account ---------- */
+/* ---------- 09 the application: the website sends it to HR with one document; the visitor's own email app is the second route ---------- */
 const form=$('#form');
 function message(){const {o,p,w}=picks(),v=i=>$('#'+i).value.trim();
  return['Name: '+v('nm'),'Reach me at: '+v('rc'),o.join('\n'),p.length?'I want to work on: '+p.join(', '):'',w.length?'My way in: '+w.join(', '):'','','What I have built, cracked or noticed:',v('bt'),'','About me:',v('ab')].filter((l,i,a)=>!(l===''&&a[i-1]==='')).join('\n')}
@@ -772,23 +812,99 @@ const clean=t=>{try{encodeURIComponent(t);return t}catch(_){return t.toWellForme
 const oldCopy=t=>new Promise((ok,no)=>{const a=D.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0';B.appendChild(a);a.select();a.setSelectionRange(0,t.length);let d=false;try{d=D.execCommand('copy')}catch(_){}a.remove();d?ok():no()});
 const copyText=t=>(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>oldCopy(t));
 /* once a message has been written, any later change keeps the shown message true and says a new email is needed */
-function changed(){if(!made)return;$('#msg').textContent=clean(message());$('#copy').textContent='Copy the message';$('#stale').hidden=false;$('#longNote').hidden=true;$('#go').textContent='Write my email to HR again'}
+function changed(){if(busy){late=true;return}
+ if(done){done=false;goB.disabled=false;goB.textContent='Send to HR again';$('#viaMail').hidden=false;$('#older').hidden=false}
+ if(!made)return;{const fl=theDoc();$('#msg').textContent=clean(message()+(fl&&!docFault(fl)?'\n\nDocument: '+fl.name+'. I am attaching it to this email.':''))}$('#copy').textContent='Copy the message';$('#stale').hidden=false;$('#longNote').hidden=true}
 form.addEventListener('input',changed);$$('.prob,input[name=way]').forEach(c=>c.addEventListener('change',changed));
 /* Enter in a one-line field moves on to the next field; the email is written only by its button */
 ['nm','rc'].forEach((i,k)=>$('#'+i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#'+['rc','bt'][k]).focus()}}));
-let sentAt=0;
-form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+let sentAt=0,busy=false,done=false,late=false,rateUntil=0,stop=null;
+const T0=Date.now(),goB=$('#go'),doc=$('#doc'),MAXDOC=5*1048576;
+const fieldsOk=()=>{let ok=true;
  [['nm','e1','Tell us your name.',t=>!!t],['rc','e2','Give us a phone number or an email.',okReach]].forEach(([i,er,m,test])=>{const f=$('#'+i),bad=!test(f.value.trim());$('#'+er).textContent=bad?m:'';if(bad)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');if(bad&&ok){f.focus();ok=false}});
- if(!ok)return;if(Date.now()-sentAt<800)return;sentAt=Date.now();
- const m=clean(message()),rd=$('#ready'),{o}=picks(),nm=clean($('#nm').value.trim());
- $('#msg').textContent=m;$('#copy').textContent='Copy the message';$('#stale').hidden=true;$('#go').textContent='Write my email to HR';rd.style.display='block';made=true;burst();
+ return ok};
+/* the document: one file, Word or PDF, 5 MB at most; the server checks the same again */
+const theDoc=()=>doc.files&&doc.files[0]||null;
+const docFault=f=>!f?'':!/\.(pdf|docx?)$/i.test(f.name)?'This file is not Word or PDF. Choose a Word or PDF file, or remove the file and send without it.':f.size>MAXDOC?'The document is larger than 5 MB. Choose a smaller file, or remove the file and send without it.':f.size<1?'This file is empty. Choose another file, or remove the file and send without it.':'';
+const kb=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+function showDoc(){const f=theDoc(),bad=docFault(f);$('#e3').textContent=bad;$('#docName').textContent=f?f.name+' · '+kb(f.size):'';$('#docBtn').textContent=f?'Change the file':'Choose a file';$('#docRm').hidden=!f;$('#docNote').hidden=!f||!!bad;return !bad}
+doc.addEventListener('change',()=>{showDoc();changed()});
+$('#docRm').addEventListener('click',()=>{doc.value='';showDoc();changed();doc.focus()});
+/* route 2: the message goes into the visitor's own email app. A web page cannot place a file in that email, so the page says to attach it there */
+function byMail(){
+ const fl=theDoc(),dl=fl&&!docFault(fl)?'Document: '+fl.name+'. I am attaching it to this email.':'';
+ const m=clean(message()+(dl?'\n\n'+dl:'')),rd=$('#ready'),{o}=picks(),nm=clean($('#nm').value.trim());
+ $('#msg').textContent=m;$('#copy').textContent='Copy the message';$('#stale').hidden=true;$('#docNote').hidden=!dl;rd.style.display='block';made=true;burst();
  if(rd.scrollIntoView)rd.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
  const subj='Application'+(o.length?' for '+o.map(x=>x.replace('Opening: ','')).join(' and '):'')+' from '+nm,head='mailto:hr@van.com.pk?subject='+encodeURIComponent(subj)+'&body=';
  /* some mail apps cut a long link short: a long message travels by copy and paste, and the page says so */
  const long=encodeURIComponent(m).length>(matchMedia('(pointer:coarse)').matches?6000:1800);$('#longNote').hidden=!long;
  if(long)copyText(m).then(()=>{$('#copy').textContent='Copied';$('#longNote').textContent='Your message is long, so we copied it for you. Paste it into the email.'},()=>{$('#longNote').textContent='Your message is long. Press “Copy the message”, then paste it into the email.'});
- const short=['Name: '+nm,'Reach me at: '+clean($('#rc').value.trim())].concat(o,['','(Paste your message here. It is copied from the careers page.)']).join('\n');
- try{location.href=head+encodeURIComponent(long?short:m)}catch(_){}});
+ const short=['Name: '+nm,'Reach me at: '+clean($('#rc').value.trim())].concat(o,['','(Paste your message here. It is copied from the careers page.)'],dl?['',dl]:[]).join('\n');
+ try{location.href=head+encodeURIComponent(long?short:m)}catch(_){}}
+$('#viaMail').addEventListener('click',()=>{if(busy){if(stop)stop();return}if(done||!fieldsOk())return;if(Date.now()-sentAt<800)return;sentAt=Date.now();$('#fail').hidden=true;byMail()});
+/* route 1: the website sends the message and the document to HR. Any answer but a clear "sent" hands the message to route 2, so an application is never lost */
+const lockable=['nm','rc','bt','ab'];
+const setBusy=on=>{busy=on;goB.disabled=on;goB.setAttribute('aria-busy',on);lockable.forEach(i=>$('#'+i).readOnly=on);doc.disabled=on;$('#docRm').disabled=on;$('#viaMail').disabled=false;$('#viaMail').textContent=on?'Stop and use my email app instead':'Use my email app instead';const p=$('#prog');p.hidden=!on;if(on)p.textContent='Sending to HR…'};
+const LONG='Your answers are longer than the website can send. Shorten them, or put them in a document and attach it.',MAXTEXT=60000;
+/* a send is remembered for this browser tab, so that Back or a reload shows it as sent instead of offering it again. Only a number made from the text is kept, with the reference */
+const sig=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h+':'+t.length};
+const showSent=(ref,docLine)=>{done=true;goB.disabled=true;goB.textContent='Sent';$('#viaMail').hidden=true;$('#ref').textContent=ref;$('#sentDoc').textContent=docLine;$('#older').hidden=true;$('#sent').hidden=false;$('#ready').style.display='none';$('#stale').hidden=true;$('#fail').hidden=true;made=false};
+const docKey=f=>f?f.name+':'+f.size:'';
+/* shown again only for the same answers, and only when the file now in the form is the one that went (or the browser put no file back) */
+function recall(){if(busy||done)return;try{const k=JSON.parse(sessionStorage.getItem('vanApplication')||'null'),f=theDoc();if(k&&k.ref&&k.sig===sig(clean(message()))&&$('#nm').value.trim()&&(!f||docKey(f)===k.file))showSent(k.ref,k.doc||'')}catch(_){}}
+form.addEventListener('submit',e=>{e.preventDefault();if(busy||done)return;
+ if(!fieldsOk())return;if(!showDoc()){doc.focus();return}
+ const text=clean(message());
+ if(text.length>MAXTEXT){$('#e4').textContent=LONG;$('#bt').focus();return}
+ if(Date.now()-sentAt<800)return;sentAt=Date.now();
+ const fail=$('#fail');
+ /* after the server said "many applications in the last hour", the next presses go straight to the email app instead of uploading again */
+ if(Date.now()<rateUntil){fail.hidden=false;byMail();return}
+ const f=theDoc(),{o}=picks(),fd=new FormData(),x=new XMLHttpRequest();
+ fd.append('name',clean($('#nm').value.trim()));fd.append('reach',clean($('#rc').value.trim()));
+ fd.append('opening',o.map(t=>t.replace('Opening: ','')).join(' and '));fd.append('message',text);
+ fd.append('hp',$('#hp').value);fd.append('openedMs',Date.now()-T0);
+ /* an earlier "Sent to HR" with its reference stays on screen until a new send succeeds */
+ fail.hidden=true;fail.textContent='The website could not send your application. Please send it from your email app. Your message is ready below.';$('#late').hidden=true;late=false;setBusy(true);
+ const begin=()=>{
+ /* a slow line is given time as long as the upload keeps moving: 90 s with no movement ends the try. Once the browser reports the upload as left, the answer is given 120 s:
+    on a slow line the last part can still be on its way. If no answer comes then, the application may have arrived, and the note says so */
+ const MAYBE='The website did not confirm that your application arrived. To be sure, send it from your email app too. Your message is ready below.';
+ let moved=Date.now(),over=false,wait=90000,gone=false;const watch=setInterval(()=>{if(Date.now()-moved>wait)x.abort()},2000);
+ const end=()=>{over=true;clearInterval(watch);stop=null;setBusy(false)};
+ const toMail=(t,quiet)=>{if(over)return;end();if(t)fail.textContent=t;fail.hidden=!!quiet;byMail()};
+ /* the candidate may stop a send while the upload is still leaving the device: the message then goes to the email app, with no failure note.
+    Once the whole upload has left, the server may already have it, so the stop is withdrawn and the page waits for the answer */
+ stop=()=>{x.onabort=null;try{x.abort()}catch(_){}toMail('',true)};
+ x.open('POST','api/apply.php');x.responseType='text';
+ const left=()=>{if(over||!stop)return;moved=Date.now();wait=120000;gone=true;stop=null;$('#viaMail').disabled=true;$('#prog').textContent='Sending to HR… almost done'};
+ /* some browsers report the upload as finished only when the answer arrives, so the last progress report counts as "it has left" too */
+ x.upload.onprogress=v=>{moved=Date.now();if(v.lengthComputable&&v.loaded>=v.total){left();return}if(v.lengthComputable&&f)$('#prog').textContent='Sending to HR… '+Math.min(99,Math.round(v.loaded/v.total*100))+'%'};
+ x.upload.onload=left;
+ x.onerror=x.ontimeout=x.onabort=()=>toMail(gone?MAYBE:'');
+ x.onload=()=>{if(over)return;let r=null;try{r=JSON.parse(x.responseText)}catch(_){}
+  if(x.status===200&&r&&r.ok&&r.ref){end();
+   /* what the page says about the document is what the server says it attached */
+   const dl=r.doc?'Your document went with it: '+(f?f.name:r.doc.name)+'.':f?'Your document did not go with it. Send it to hr@van.com.pk with this reference.':'';
+   showSent(r.ref,dl);burst();try{sessionStorage.setItem('vanApplication',JSON.stringify({ref:r.ref,sig:sig(text),doc:dl,file:r.doc?docKey(f):''}))}catch(_){}
+   if(late){late=false;$('#late').hidden=false;done=false;goB.disabled=false;goB.textContent='Send to HR again';$('#viaMail').hidden=false}
+   const s=$('#sent');if(s.scrollIntoView)s.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});try{s.focus({preventScroll:true})}catch(_){}return}
+  if(x.status===422&&r&&r.message&&{name:1,reach:1,doc:1,message:1}[r.field]){end();const[i,er]={name:['nm','e1'],reach:['rc','e2'],doc:['doc','e3'],message:['bt','e4']}[r.field];$('#'+er).textContent=r.message;if(i==='nm'||i==='rc')$('#'+i).setAttribute('aria-invalid','true');$('#'+i).focus();return}
+  if(x.status===429){rateUntil=Date.now()+15*60000;toMail(r&&r.message||'');return}
+  toMail()};
+ try{x.send(fd)}catch(_){toMail()}};
+ /* the document is read into memory first and that copy is sent, so a file that is saved again during the send cannot break it.
+    A file that changed after it was chosen cannot be read, or comes back at another size: the page says so before anything is sent */
+ const unread=t=>{stop=null;setBusy(false);$('#e3').textContent=t||'This file changed after you chose it. Choose the file again.';doc.focus()};
+ if(!f)begin();
+ else if(f.arrayBuffer){
+  /* while the device reads the file the candidate can stop, and a read that has not ended after 30 s is given up, so the form is never left locked */
+  let off=false;const tooLong=setTimeout(()=>{if(off)return;off=true;unread('The website could not read this file. Choose it again, or use your email app.')},30000);
+  stop=()=>{if(off)return;off=true;clearTimeout(tooLong);stop=null;setBusy(false);fail.hidden=true;byMail()};
+  f.arrayBuffer().then(b=>{if(off)return;off=true;clearTimeout(tooLong);stop=null;if(b.byteLength!==f.size||!b.byteLength){unread();return}fd.append('doc',new Blob([b],{type:f.type||'application/octet-stream'}),f.name);begin()},()=>{if(off)return;off=true;clearTimeout(tooLong);unread()})}
+ else{fd.append('doc',f,f.name);begin()}});
+['bt','ab'].forEach(i=>$('#'+i).addEventListener('input',()=>{$('#e4').textContent=''}));
 ['nm','rc'].forEach((i,k)=>$('#'+i).addEventListener('input',e=>{$('#e'+(k+1)).textContent='';e.target.removeAttribute('aria-invalid')}));
 /* the phone menu */
 const mb=$('#mb'),nv=mb.parentNode;mb.addEventListener('click',()=>{const on=!nv.classList.contains('nav-open');nv.classList.toggle('nav-open',on);mb.setAttribute('aria-expanded',on)});
