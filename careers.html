@@ -846,6 +846,12 @@ $('#viaMail').addEventListener('click',()=>{if(busy){if(stop)stop();return}if(do
 /* route 1: the website sends the message and the document to HR. Any answer but a clear "sent" hands the message to route 2, so an application is never lost */
 const lockable=['nm','rc','bt','ab'];
 const setBusy=on=>{busy=on;goB.disabled=on;goB.setAttribute('aria-busy',on);lockable.forEach(i=>$('#'+i).readOnly=on);doc.disabled=on;$('#docRm').disabled=on;$('#viaMail').disabled=false;$('#viaMail').textContent=on?'Stop and use my email app instead':'Use my email app instead';const p=$('#prog');p.hidden=!on;if(on)p.textContent='Sending to HR…'};
+/* The host answers some requests to a script with a short check: a 1-line page that sets a cookie and reloads, which a browser passes by itself
+   when it opens a page, but which a background request cannot pass. So the page opens the send script's check address in a hidden frame first:
+   if the host asks, the browser answers there, and the upload that follows goes through. It ends 0.7 s after the frame's last load, or after 8 s */
+const hostCheck=()=>new Promise(res=>{let fr,t1,t2,fin=()=>{if(!fr)return;clearTimeout(t1);clearTimeout(t2);try{fr.remove()}catch(_){}fr=null;res()};
+ try{fr=document.createElement('iframe');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;fr.title='';fr.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';
+  t1=setTimeout(fin,8000);fr.onload=()=>{clearTimeout(t2);t2=setTimeout(fin,700)};fr.onerror=fin;fr.src='api/apply.php?check=1&t='+Date.now();document.body.appendChild(fr)}catch(_){fin();res()}});
 const LONG='Your answers are longer than the website can send. Shorten them, or put them in a document and attach it.',MAXTEXT=60000;
 /* a send is remembered for this browser tab, so that Back or a reload shows it as sent instead of offering it again. Only a number made from the text is kept, with the reference */
 const sig=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h+':'+t.length};
@@ -861,13 +867,13 @@ form.addEventListener('submit',e=>{e.preventDefault();if(busy||done)return;
  const fail=$('#fail');
  /* after the server said "many applications in the last hour", the next presses go straight to the email app instead of uploading again */
  if(Date.now()<rateUntil){fail.hidden=false;byMail();return}
- const f=theDoc(),{o}=picks(),fd=new FormData(),x=new XMLHttpRequest();
+ const f=theDoc(),{o}=picks(),fd=new FormData();
  fd.append('name',clean($('#nm').value.trim()));fd.append('reach',clean($('#rc').value.trim()));
  fd.append('opening',o.map(t=>t.replace('Opening: ','')).join(' and '));fd.append('message',text);
  fd.append('hp',$('#hp').value);fd.append('openedMs',Date.now()-T0);
  /* an earlier "Sent to HR" with its reference stays on screen until a new send succeeds */
  fail.hidden=true;fail.textContent='The website could not send your application. Please send it from your email app. Your message is ready below.';$('#late').hidden=true;late=false;setBusy(true);
- const begin=()=>{
+ const begin=again=>{const x=new XMLHttpRequest();
  /* a slow line is given time as long as the upload keeps moving: 90 s with no movement ends the try. Once the browser reports the upload as left, the answer is given 120 s:
     on a slow line the last part can still be on its way. If no answer comes then, the application may have arrived, and the note says so */
  const MAYBE='The website did not confirm that your application arrived. To be sure, send it from your email app too. Your message is ready below.';
@@ -891,19 +897,23 @@ form.addEventListener('submit',e=>{e.preventDefault();if(busy||done)return;
    if(late){late=false;$('#late').hidden=false;done=false;goB.disabled=false;goB.textContent='Send to HR again';$('#viaMail').hidden=false}
    const s=$('#sent');if(s.scrollIntoView)s.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});try{s.focus({preventScroll:true})}catch(_){}return}
   if(x.status===422&&r&&r.message&&{name:1,reach:1,doc:1,message:1}[r.field]){end();const[i,er]={name:['nm','e1'],reach:['rc','e2'],doc:['doc','e3'],message:['bt','e4']}[r.field];$('#'+er).textContent=r.message;if(i==='nm'||i==='rc')$('#'+i).setAttribute('aria-invalid','true');$('#'+i).focus();return}
+  /* the host's own short check came back in place of the script's answer: let the browser pass it, then send once more */
+  if(x.status===409&&!again&&/humans_\d+/.test(x.responseText||'')){over=true;clearInterval(watch);stop=null;$('#prog').textContent='Sending to HR…';pre(true);return}
   if(x.status===429){rateUntil=Date.now()+15*60000;toMail(r&&r.message||'');return}
   toMail()};
  try{x.send(fd)}catch(_){toMail()}};
  /* the document is read into memory first and that copy is sent, so a file that is saved again during the send cannot break it.
     A file that changed after it was chosen cannot be read, or comes back at another size: the page says so before anything is sent */
+ /* before the upload starts, the browser passes the host's short check in a hidden frame (see hostCheck). The candidate can stop here too */
+ const pre=again=>{let off=false;stop=()=>{if(off)return;off=true;stop=null;setBusy(false);fail.hidden=true;byMail()};hostCheck().then(()=>{if(off)return;off=true;stop=null;begin(again)})};
  const unread=t=>{stop=null;setBusy(false);$('#e3').textContent=t||'This file changed after you chose it. Choose the file again.';doc.focus()};
- if(!f)begin();
+ if(!f)pre(false);
  else if(f.arrayBuffer){
   /* while the device reads the file the candidate can stop, and a read that has not ended after 30 s is given up, so the form is never left locked */
   let off=false;const tooLong=setTimeout(()=>{if(off)return;off=true;unread('The website could not read this file. Choose it again, or use your email app.')},30000);
   stop=()=>{if(off)return;off=true;clearTimeout(tooLong);stop=null;setBusy(false);fail.hidden=true;byMail()};
-  f.arrayBuffer().then(b=>{if(off)return;off=true;clearTimeout(tooLong);stop=null;if(b.byteLength!==f.size||!b.byteLength){unread();return}fd.append('doc',new Blob([b],{type:f.type||'application/octet-stream'}),f.name);begin()},()=>{if(off)return;off=true;clearTimeout(tooLong);unread()})}
- else{fd.append('doc',f,f.name);begin()}});
+  f.arrayBuffer().then(b=>{if(off)return;off=true;clearTimeout(tooLong);stop=null;if(b.byteLength!==f.size||!b.byteLength){unread();return}fd.append('doc',new Blob([b],{type:f.type||'application/octet-stream'}),f.name);pre(false)},()=>{if(off)return;off=true;clearTimeout(tooLong);unread()})}
+ else{fd.append('doc',f,f.name);pre(false)}});
 ['bt','ab'].forEach(i=>$('#'+i).addEventListener('input',()=>{$('#e4').textContent=''}));
 ['nm','rc'].forEach((i,k)=>$('#'+i).addEventListener('input',e=>{$('#e'+(k+1)).textContent='';e.target.removeAttribute('aria-invalid')}));
 /* the phone menu */
