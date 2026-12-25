@@ -260,7 +260,7 @@ const LOSS=JSON.parse(JSON.stringify(Content.LOSS));
 const sceneSrc=[...document.querySelectorAll("link[data-scene][href]")].map(l=>l.getAttribute("href"));
 const sceneHere=()=>{try{return typeof Scene!=="undefined"&&!!Scene&&typeof Scene.init==="function"}catch(_){return false}};
 let hasScene=sceneHere();
-const lazy=!hasScene&&sceneSrc.length>0;
+const lazy=!hasScene&&sceneSrc.length>0,SCENE_WAIT=25000;
 let ok=(hasScene||lazy)&&(()=>{try{const c=document.createElement("canvas"),g=c.getContext("webgl2")||c.getContext("webgl"),x=g&&g.getExtension("WEBGL_lose_context");
  if(x)x.loseContext();return !!g}catch(_){return false}})();
 let live3=false,queue=[];
@@ -585,12 +585,13 @@ if(!(st0&&st0.vn)){const h=parse(cur).k==="home"?"":cur;cur="";put("",true);if(h
 let starting=false;
 function startScene(){if(live3||!ok||starting)return;starting=true;
  const done=good=>{starting=false;if(strawName)LOSSNAME.straw=strawName;
-  if(!good){ok=false;queue=[];app.classList.add("no3d");return render(parse(cur),{})}
+  if(!good){ok=false;queue=[];app.classList.add("no3d");const y=scrollY;render(parse(cur),{});return restore(y)}     /* the reader keeps the place */
   live3=true;const q=queue;queue=[];q.forEach(([n,a])=>S(n,...a))};
  const go=()=>{try{if(Scene.init.length)Scene.init(done);else done(!!Scene.init())}catch(err){console.error(err);done(false)}};
  if(hasScene)return go();
- let i=0;const next=()=>{if(i===sceneSrc.length){hasScene=sceneHere();return hasScene?go():done(false)}
-  const el=document.createElement("script");el.src=sceneSrc[i++];el.onload=next;el.onerror=()=>done(false);document.head.appendChild(el)};
+ let i=0,over=false;const fail=()=>{if(over)return;over=true;clearTimeout(limit);done(false)},limit=setTimeout(fail,SCENE_WAIT);
+ const next=()=>{if(over)return;if(i===sceneSrc.length){over=true;clearTimeout(limit);hasScene=sceneHere();return hasScene?go():done(false)}
+  const el=document.createElement("script");el.src=sceneSrc[i++];el.onload=next;el.onerror=fail;document.head.appendChild(el)};
  next()}
 const start=()=>{render(parse(cur),{});
  const idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:2000}):f=>setTimeout(f,300);

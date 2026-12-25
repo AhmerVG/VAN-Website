@@ -401,3 +401,4 @@
  #app .btn:active{transform:none}
 }
 .has-cursor #app,.has-cursor #app *{cursor:none!important}
+@media (max-width:1000px){#nav:not(.has-toggle)~main #app .hero__txt{margin-top:72px}}
