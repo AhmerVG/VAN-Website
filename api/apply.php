@@ -21,7 +21,7 @@
  *   1. /api/ping.php says "ok", and /api/apply.php?check=1 says maxFileBytes 5242880 and uploads true.
  *   2. cPanel > Email > Email Routing for van.com.pk is REMOTE Mail Exchanger (the inboxes are on Zoho).
  *      On "Local", mail() reports success and the message lands in a mailbox on this server that nobody reads.
- *   3. website@van.com.pk exists on Zoho and somebody reads it: bounces go there.
+ *   3. info@van.com.pk (the sender, Ahmer 27 Dec 2026) exists on Zoho and somebody reads it: bounces go there.
  *   4. 1 test application with a PDF and 1 with a Word file arrive at hr@van.com.pk, in the Inbox and
  *      not in Spam, and each document opens.
  * applications.log (in ~/van-enquiries, one level above public_html) lists every reference this script
@@ -35,7 +35,7 @@ mb_internal_encoding('UTF-8');
 date_default_timezone_set('Asia/Karachi');
 
 $TO      = 'hr@van.com.pk';
-$FROM    = 'website@van.com.pk';
+$FROM    = 'info@van.com.pk';       // the sender and the bounce address (Ahmer, 27 Dec 2026; was website@)
 $MAXFILE = 5 * 1024 * 1024;
 $PER_IP  = 10;                                  // applications per connection per hour
 $PER_ALL = 40;                                  // applications in all per hour: protects the HR inbox and the host's send quota
