@@ -34,7 +34,7 @@ header('X-Content-Type-Options: nosniff');
 mb_internal_encoding('UTF-8');
 date_default_timezone_set('Asia/Karachi');
 
-$TO      = 'hr@van.com.pk';
+$TO      = 'info@van.com.pk';      // TEST ONLY (Ahmer, 27 Dec 2026): put back to 'hr@van.com.pk' once the test mails arrive
 $FROM    = 'info@van.com.pk';       // the sender and the bounce address (Ahmer, 27 Dec 2026; was website@)
 $MAXFILE = 5 * 1024 * 1024;
 $PER_IP  = 10;                                  // applications per connection per hour
