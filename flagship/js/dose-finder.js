@@ -44,7 +44,7 @@
   function withPrices(base, cb) {
     if (window.VAN_DOSE_PRICES) return cb();
     priceWait.push(cb); if (priceWait.length > 1) return;
-    var s = document.createElement('script'); s.src = base + 'prices.js?v=20261216c';
+    var s = document.createElement('script'); s.src = base + 'prices.js?v=60553619';
     function done() { var w = priceWait; priceWait = []; w.forEach(function (f) { f(); }); }
     s.onload = done;
     s.onerror = function () { s.parentNode && s.parentNode.removeChild(s); done(); }; // the price box then says the price could not be loaded
