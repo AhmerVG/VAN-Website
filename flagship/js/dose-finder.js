@@ -30,6 +30,7 @@
   function qtyPlain(row, a) { var lo = row.units * a; return row.unitsHi ? count(lo, a) + ' to ' + count(row.unitsHi * a, a) + ' ' + word(row, row.unitsHi * a, a) : count(lo, a) + ' ' + word(row, lo, a); }
   function doseText(row) {
     var t = String(row.rate).replace(/\s*dose$/i, '').replace(/(\d)(kg|g|ml|L)\b/g, '$1 $2');
+    if (row.sprays) return row.sprays + ' sprays, ' + t + ' of ' + num(row.size) + ' ' + row.measure + ' each';
     if (row.basis === 'plant') return t + ' per plant';
     if (row.basis === 'per200L') return t + ' in 1 tank of 200 litres of spray water';
     return t; // the label already says "Dose per acre" (editor fault 3)
@@ -101,6 +102,8 @@
       var isVG = st.p === D.slow.slug;
       if (isVG && (st.slow || st.c === OTHER)) rows.unshift(D.slow.row);
       if (BOTTLE[st.p]) rows = rows.map(function (r) { return r.unit === 'pack' ? Object.assign({}, r, { unit: 'bottle' }) : r; }); // row VG9: "1 bottle of 5 L"
+      // 27 Dec 2026: 2 identical sprays at 1 stage print as 1 line, "2 sprays, 1 pack of 1 L each"; the quantity and price still count both.
+      rows = rows.reduce(function (acc, r) { var p = acc[acc.length - 1]; if (p && r.basis !== 'plant' && !r.unitsHi && /spray/i.test(r.method) && p.stage === r.stage && p.method === r.method && p.rate === r.rate && p.size === r.size && p.measure === r.measure && p.unit === r.unit) { p.sprays = (p.sprays || 1) + 1; p.units += r.units; } else acc.push(Object.assign({}, r)); return acc; }, []);
       var age = st.c !== OTHER && D.crops[st.c].age;
       var cropName = st.c === OTHER ? 'a crop growing slowly after sowing' : low(D.crops[st.c].name);
       var lines = [], plant = [], spray = false, w100 = false, totals = {}, msg = [], hasRange = false;
