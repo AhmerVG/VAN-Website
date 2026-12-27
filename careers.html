@@ -857,6 +857,12 @@ const LONG='Your answers are longer than the website can send. Shorten them, or 
 const sig=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h+':'+t.length};
 const showSent=(ref,docLine)=>{done=true;goB.disabled=true;goB.textContent='Sent';$('#viaMail').hidden=true;$('#ref').textContent=ref;$('#sentDoc').textContent=docLine;$('#older').hidden=true;$('#sent').hidden=false;$('#ready').style.display='none';$('#stale').hidden=true;$('#fail').hidden=true;made=false};
 const docKey=f=>f?f.name+':'+f.size:'';
+/* 28 Dec 2026 (Ahmer): after a send that HR has, the form empties, so it does not sit there full of what went. The "Sent to HR"
+   box with the reference stays. The page's picks above (openings, problems, ways in) are cleared too, so the next person starts clean */
+function clearForm(){['nm','rc','bt','ab'].forEach(i=>{const f=$('#'+i);f.value='';f.removeAttribute('aria-invalid')});['e1','e2','e3','e4'].forEach(i=>$('#'+i).textContent='');
+ doc.value='';showDoc();$$('.opn,.prob,input[name=way]').forEach(c=>c.checked=false);showPicks();
+ done=false;made=false;goB.disabled=false;goB.textContent='Send to HR';$('#viaMail').hidden=false;$('#older').hidden=true;$('#stale').hidden=true;
+ try{sessionStorage.removeItem('vanApplication')}catch(_){}}
 /* shown again only for the same answers, and only when the file now in the form is the one that went (or the browser put no file back) */
 function recall(){if(busy||done)return;try{const k=JSON.parse(sessionStorage.getItem('vanApplication')||'null'),f=theDoc();if(k&&k.ref&&k.sig===sig(clean(message()))&&$('#nm').value.trim()&&(!f||docKey(f)===k.file))showSent(k.ref,k.doc||'')}catch(_){}}
 form.addEventListener('submit',e=>{e.preventDefault();if(busy||done)return;
@@ -895,6 +901,7 @@ form.addEventListener('submit',e=>{e.preventDefault();if(busy||done)return;
    const dl=r.doc?'Your document went with it: '+(f?f.name:r.doc.name)+'.':f?'Your document did not go with it. Send it to hr@van.com.pk with this reference.':'';
    showSent(r.ref,dl);burst();try{sessionStorage.setItem('vanApplication',JSON.stringify({ref:r.ref,sig:sig(text),doc:dl,file:r.doc?docKey(f):''}))}catch(_){}
    if(late){late=false;$('#late').hidden=false;done=false;goB.disabled=false;goB.textContent='Send to HR again';$('#viaMail').hidden=false}
+   else clearForm();
    const s=$('#sent');if(s.scrollIntoView)s.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});try{s.focus({preventScroll:true})}catch(_){}return}
   if(x.status===422&&r&&r.message&&{name:1,reach:1,doc:1,message:1}[r.field]){end();const[i,er]={name:['nm','e1'],reach:['rc','e2'],doc:['doc','e3'],message:['bt','e4']}[r.field];$('#'+er).textContent=r.message;if(i==='nm'||i==='rc')$('#'+i).setAttribute('aria-invalid','true');$('#'+i).focus();return}
   /* the host's own short check came back in place of the script's answer: let the browser pass it, then send once more */
