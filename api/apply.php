@@ -54,6 +54,62 @@ function line($s, $max) {                       // 1 line of plain text: no line
 }
 function hdr($s) { return mb_encode_mimeheader($s, 'UTF-8', 'B', "\r\n", 9); }   // a mail header that may hold Urdu, folded as RFC 2047 asks
 
+/* Sending through a mail account that logs in (27 Dec 2026, Ahmer). PHP's mail() hands the message to the host's own mail
+ * program, which sends it without logging in anywhere; Zoho, which holds the van.com.pk inboxes, took those messages as
+ * forged and they never arrived (applications.log said "sent", the inbox had nothing). With a settings file in place the
+ * script logs in to a real mail server (Gmail or Zoho) and sends from there.
+ *
+ * The settings file is van-enquiries/mail-login.ini, one level above the website folder (the same private folder as
+ * applications.log; it is never in GitHub and never in the website folder). It holds, one per line:
+ *     host = smtppro.zoho.com        (Zoho, the same server as the VAN Platform's emails; Ahmer, 27 Dec 2026)
+ *     port = 465                     (465: encrypted from the start; 587: STARTTLS)
+ *     user = the full email address that logs in
+ *     pass = that mailbox's password, or a Zoho app password if the mailbox has two-step sign-in
+ *     from = the address shown as the sender (optional; Zoho sends only as the login mailbox or one of its aliases)
+ * No file, or a line missing: the script sends with mail() as before. A login that fails is logged without any password,
+ * and the page then offers the applicant's own email app, so no application is lost. */
+function mailLogin() {
+    $f = dirname((string)$_SERVER['DOCUMENT_ROOT']) . '/van-enquiries/mail-login.ini';
+    if (!is_file($f) || !is_readable($f)) return null;
+    $c = @parse_ini_file($f, false, INI_SCANNER_RAW);
+    if (!is_array($c)) return null;
+    $c = array_map(function ($v) { return trim((string)$v, " \t\"'"); }, $c);
+    foreach (['host', 'port', 'user', 'pass'] as $k) if (!isset($c[$k]) || $c[$k] === '') return null;
+    if (!isset($c['from']) || !filter_var($c['from'], FILTER_VALIDATE_EMAIL)) $c['from'] = $c['user'];
+    $c['port'] = (int)$c['port'];
+    return $c;
+}
+/* 1 message through the login server. Returns '' when the server accepted it, or a short reason (no password in it). */
+function smtpSend($c, $to, $data, $probeOnly = false) {
+    $tls = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $c['host']]]);
+    $wrap = $c['port'] === 465 ? 'ssl://' : 'tcp://';
+    $s = @stream_socket_client($wrap . $c['host'] . ':' . $c['port'], $en, $es, 20, STREAM_CLIENT_CONNECT, $tls);
+    if (!$s) return 'connect ' . $c['host'] . ':' . $c['port'] . ' failed (' . $en . ')';
+    stream_set_timeout($s, 30);
+    $read = function () use ($s) { $all = ''; while (($l = fgets($s, 1024)) !== false) { $all .= $l; if (strlen($l) < 4 || $l[3] === ' ') break; } return $all; };
+    $say  = function ($cmd, $want) use ($s, $read) { if ($cmd !== null) fwrite($s, $cmd . "\r\n"); $r = $read(); return strpos($r, $want) === 0 ? '' : trim(substr($r, 0, 120)); };
+    $host = preg_replace('/[^a-z0-9.-]/i', '', (string)($_SERVER['SERVER_NAME'] ?? 'van.com.pk')) ?: 'van.com.pk';
+    $fail = function ($why) use ($s) { @fwrite($s, "QUIT\r\n"); fclose($s); return $why; };
+    if (($e = $say(null, '220')) !== '') return $fail('greeting: ' . $e);
+    if (($e = $say("EHLO $host", '250')) !== '') return $fail('EHLO: ' . $e);
+    if ($c['port'] !== 465) {
+        if (($e = $say('STARTTLS', '220')) !== '') return $fail('STARTTLS: ' . $e);
+        if (!@stream_socket_enable_crypto($s, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) return $fail('TLS failed');
+        if (($e = $say("EHLO $host", '250')) !== '') return $fail('EHLO after TLS: ' . $e);
+    }
+    if ($probeOnly) return $fail('');
+    if (($e = $say('AUTH LOGIN', '334')) !== '') return $fail('AUTH: ' . $e);
+    if (($e = $say(base64_encode($c['user']), '334')) !== '') return $fail('login name refused');
+    if (($e = $say(base64_encode($c['pass']), '235')) !== '') return $fail('login refused: ' . preg_replace('/[^ -~]/', '', substr($e, 0, 60)));
+    if (($e = $say('MAIL FROM:<' . $c['user'] . '>', '250')) !== '') return $fail('MAIL FROM: ' . $e);
+    if (($e = $say('RCPT TO:<' . $to . '>', '25')) !== '') return $fail('RCPT TO: ' . $e);
+    if (($e = $say('DATA', '354')) !== '') return $fail('DATA: ' . $e);
+    $data = preg_replace('/^\./m', '..', str_replace(["\r\n", "\r"], "\n", $data));          // a line that starts with a dot is doubled, as SMTP asks
+    fwrite($s, str_replace("\n", "\r\n", $data) . "\r\n.\r\n");
+    if (($e = $say(null, '250')) !== '') return $fail('not accepted: ' . $e);
+    return $fail('');
+}
+
 function bytes($v) {                            // "64M" from the server settings, as a number of bytes
     $v = trim((string)$v); if ($v === '') return 0;
     $n = (float)$v; $u = strtolower(substr($v, -1));
@@ -68,6 +124,13 @@ $tooBig  = "The document is larger than $limitMb MB. Choose a smaller file, or r
 $notDoc  = 'This file is not Word or PDF. Choose a Word or PDF file, or remove the file and send without it.';
 $uploads = (bool)ini_get('file_uploads');
 
+// /api/apply.php?check=mail says which way mail goes (login server or the host's mail program) and whether the login
+// server answers. It does not log in and shows no address or password.
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['check'] ?? '') === 'mail') {
+    $c = mailLogin();
+    out(200, ['ok' => true, 'via' => $c ? 'login' : 'host mail program', 'server' => $c ? $c['host'] . ':' . $c['port'] : null,
+              'answers' => $c ? smtpSend($c, '', '', true) === '' : null]);
+}
 // The go-live check: /api/apply.php?check=1 says the script runs, uploads are on, and how large a document it takes.
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['check'])) out(200, ['ok' => true, 'maxFileBytes' => $uploads ? $limit : 0, 'uploads' => $uploads]);
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(405, ['ok' => false]);
@@ -169,6 +232,8 @@ $body = "Application from the careers page\nReference: $ref\nSent: " . date('j M
       . ($message !== '' ? $message : "Name: $name\nReach me at: $reach") . "\n";
 $subject = 'Application' . ($opening !== '' ? ' for ' . $opening : '') . ' from ' . $name . ' [' . $ref . ']';
 $bnd = 'van-' . md5(uniqid((string)mt_rand(), true));
+$login = mailLogin();
+if ($login) $FROM = $login['from'];             // the login server sends only as its own account (or a verified alias)
 $headers = "From: VAN website <$FROM>\r\n"
          . 'Reply-To: ' . ($replyTo !== '' ? $replyTo : $TO) . "\r\n"      // with no applicant email, Reply stays inside HR instead of going to the website's own address
          . "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$bnd\"\r\n";
@@ -181,7 +246,15 @@ if ($att) {
 }
 $mime .= "--$bnd--\r\n";
 
-$sent = @mail($TO, hdr($subject), $mime, $headers, "-f$FROM");
-if ($canWrite) @file_put_contents("$dir/applications.log", date('c') . " $ref " . ($sent ? 'sent' : 'FAILED') . ' doc=' . ($att ? $att['size'] : 0) . "\n", FILE_APPEND | LOCK_EX);
+$why = '';
+if ($login) {
+    $msgId = '<' . strtolower($ref) . '.' . bin2hex(random_bytes(6)) . '@van.com.pk>';
+    $full  = "Date: " . date('r') . "\r\nMessage-ID: $msgId\r\nTo: <$TO>\r\nSubject: " . hdr($subject) . "\r\n" . $headers . "\r\n" . $mime;
+    $why   = smtpSend($login, $TO, $full);
+    $sent  = $why === '';
+} else {
+    $sent = @mail($TO, hdr($subject), $mime, $headers, "-f$FROM");
+}
+if ($canWrite) @file_put_contents("$dir/applications.log", date('c') . " $ref " . ($sent ? 'sent' : 'FAILED') . ' via=' . ($login ? 'login' : 'mail') . ' doc=' . ($att ? $att['size'] : 0) . ($why !== '' ? ' why=' . preg_replace('/\s+/', ' ', $why) : '') . "\n", FILE_APPEND | LOCK_EX);
 if (!$sent) out(500, ['ok' => false]);
 out(200, ['ok' => true, 'ref' => $ref, 'doc' => $att ? ['name' => $att['given'], 'bytes' => $att['size']] : null]);
