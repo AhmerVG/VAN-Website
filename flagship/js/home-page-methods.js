@@ -10,7 +10,7 @@ function fmInit() {
   const NS = "http://www.w3.org/2000/svg";
   document.querySelectorAll("[data-fm]").forEach((root, ri) => {
     root.innerHTML = `<div class="fm__field"><svg class="fm__ov" viewBox="150 56 540 572" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
-      <div class="fm__card" aria-live="polite"><p class="fm__n"></p><h3></h3><p><b>The product must be:</b> <span data-m></span></p><p><b>Most useful for:</b> <span data-u></span></p></div>
+      <div class="fm__card" aria-live="polite"><p class="fm__n"></p><h3></h3><p><b>The product must be:</b> <span data-m></span></p><p><b>Most useful for:</b> <span data-u></span></p><p class="fm__lk"><a class="lnk" href="products.html">See all 24 brands →</a> <a class="lnk" href="partner/index.html">Launch your own brand →</a></p></div>
       <div class="fm__bar"><div class="fm__top"><label for="fm-range-${ri}"><b>5 ways to apply a nutrient</b></label><span>Choose a method</span></div>
       <div class="fm__rng fm__rng--in"><input id="fm-range-${ri}" type="range" min="0" max="4" step="1" value="0"></div><div class="fm__rng"><div class="fm__stops"></div></div></div>`;
     const svg = root.querySelector("svg"), card = root.querySelector(".fm__card"), bar = root.querySelector(".fm__bar"), field = root.querySelector(".fm__field");
@@ -119,6 +119,9 @@ function fmInit() {
     const seat = () => { root.prepend(bar); field.after(card); };
     mq.addEventListener("change", seat); seat();
     set(0);
+    /* the card takes the height of its longest text, so nothing below it moves when the method changes */
+    const fit = () => { const k = cur < 0 ? 0 : cur, put = d => { ch.textContent = d.h; cm.textContent = d.m; cu.textContent = d.u; }; card.setAttribute("aria-live", "off"); card.style.minHeight = "0px"; let m = 0; M.forEach(d => { put(d); m = Math.max(m, card.offsetHeight); }); put(M[k]); card.style.minHeight = m + "px"; card.setAttribute("aria-live", "polite"); };
+    fit(); addEventListener("resize", fit); addEventListener("load", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     if (!reduce && "IntersectionObserver" in window) {
       new IntersectionObserver((es, ob) => { es.forEach(e => { if (e.isIntersecting && !played) { played = true; ob.disconnect(); let i = 0; demo = setInterval(() => { if (rest) return; i++; set(i); if (i >= 4) halt(); }, 8000); } }); }, { threshold: .45 }).observe(root);
     }

@@ -66,3 +66,17 @@
   .fm__stop[aria-pressed="true"]{background:var(--fm-accent);border-color:var(--fm-accent);color:#16130A}
   .fm__card{align-content:start;padding-top:clamp(40px,7vh,72px)}
 }
+
+/* 28 Dec 2026, home page: the 2 links sit at the foot of the text card, so the card is filled */
+.fm__lk{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;padding-top:14px;border-top:1px solid rgba(15,31,23,.2);font-size:15.5px}
+.fm__lk .lnk{color:#1B6B3A;white-space:nowrap;font-weight:700;text-underline-offset:4px}
+@media (min-width:861px){
+  .fm__card{display:flex;flex-direction:column;gap:12px;padding-top:clamp(18px,2.4vw,36px)}
+  .fm__card .fm__n{margin-top:auto}
+  .fm__card .fm__lk{margin-top:auto}
+  .fm__card h3{font-size:clamp(24px,2.3vw,34px)}
+  .fm__card p{font-size:clamp(16px,1.25vw,18.5px)}
+  .fm__card .fm__n{font-size:12px}
+  .fm__card .fm__lk{font-size:15.5px}
+}
+@media (max-width:860px){.fm__card{min-height:300px}.fm__lk{align-self:start}}
