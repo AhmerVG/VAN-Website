@@ -2,8 +2,8 @@ function fmInit() {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const M = [
     { s: "In the soil", h: "Drill, kera, beside the crop or close to the seed", m: "strong, even granules that pass through the drill without breaking. Close to the seed, it must be low in salt, so that it does not harm the seed or the young root.", u: "field crops, for the main fertiliser, and early growth, when the plant needs phosphorus close to its roots." },
-    { s: "Fertigation: drip", h: "Fertigation through drip", m: "fully soluble, with nothing left that can block the small outlets of the drip line.", u: "orchards and vegetables." },
-    { s: "Fertigation: centre pivot", h: "Fertigation through a centre pivot, or with canal or tubewell water", m: "able to dissolve or mix fully in the water, without forming solids.", u: "field crops, in several small doses during the season." },
+    { s: "Fertigation: drum or drip", h: "Fertigation through a drum or a drip line", m: "fully soluble in water. The farmer dissolves it in a drum that runs into the irrigation water from the canal or tubewell, or it goes through a drip line, where nothing may be left to block the small outlets.", u: "field crops under flood irrigation (drum), and orchards and vegetables (drip)." },
+    { s: "Fertigation: centre pivot", h: "Fertigation through a centre pivot", m: "able to dissolve or mix fully in the water, without forming solids.", u: "field crops, in several small doses during the season." },
     { s: "Leaf spray", h: "Spraying on the leaf", m: "very fine or fully dissolved, and weak enough not to burn the leaf.", u: "crops short of a micronutrient such as zinc or boron, which the leaf takes in directly." },
     { s: "Drone", h: "Spraying by drone", m: "concentrated, because a drone carries little water, and fine enough not to settle in the tank or block the nozzle.", u: "tall or dense crops that a tractor cannot enter, such as sugarcane, maize, rice and cotton." }
   ];
@@ -47,18 +47,33 @@ function fmInit() {
 
     g = layer(1);
     ground(g);
-    mk(g, "line", { x1: -40, y1: 38, x2: 760, y2: 38, stroke: "#0B5E8A", "stroke-width": 11 });
-    for (let x = 30, k = 0; x < 760; x += 104, k++) {
-      mk(g, "line", { x1: x + 34, y1: 38, x2: x + 34, y2: 660, stroke: "#39B3EE", "stroke-width": 5 });
-      for (let y = 112; y < 540; y += 104) {
-        mk(g, "circle", { cx: x + 5, cy: y + 6, r: 40, fill: "rgba(60,40,10,.22)" });
-        mk(g, "circle", { cx: x, cy: y, r: 40, fill: "#2E7D46", stroke: "#1B5A32", "stroke-width": 3 });
-        mk(g, "circle", { cx: x - 10, cy: y - 10, r: 17, fill: "#3F9A57" });
-        mk(g, "circle", { cx: x + 34, cy: y, r: 15, fill: "#0F6FAE", class: "fm-pulse", style: `animation-delay:${-((k * 7 + y) % 24) / 10}s` });
+    /* drum on the bank of the watercourse; the water carries the solution into a flooded, bunded field */
+    mk(g, "rect", { x: -70, y: 250, width: 388, height: 40, fill: "#2B8BC4" });
+    mk(g, "rect", { x: 18, y: 312, width: 300, height: 268, rx: 10, fill: "#6FB6D9", stroke: "#8A6438", "stroke-width": 14 });
+    for (let x = 54; x < 300; x += 42) mk(g, "line", { x1: x, y1: 334, x2: x, y2: 562, stroke: "#2E7D46", "stroke-width": 9, "stroke-dasharray": "3 17", "stroke-linecap": "round" });
+    mk(g, "rect", { x: 134, y: 286, width: 68, height: 36, fill: "#2B8BC4" });
+    mk(g, "path", { d: "M168 292V560", fill: "none", stroke: "#DDF3FD", "stroke-width": 7, "stroke-dasharray": "12 20", "stroke-linecap": "round", class: "fm-march" });
+    mk(g, "line", { x1: -60, y1: 270, x2: 312, y2: 270, stroke: "#BFE6FA", "stroke-width": 5, "stroke-dasharray": "14 18", "stroke-linecap": "round", class: "fm-march" });
+    mk(g, "rect", { x: 108, y: 140, width: 92, height: 104, rx: 14, fill: "#1F5FA8", stroke: "#0C2318", "stroke-width": 4 });
+    [168, 216].forEach(y => mk(g, "line", { x1: 108, y1: y, x2: 200, y2: y, stroke: "#7FB0E6", "stroke-width": 5 }));
+    mk(g, "ellipse", { cx: 154, cy: 140, rx: 46, ry: 15, fill: "#7FD0F5", stroke: "#0C2318", "stroke-width": 4 });
+    mk(g, "path", { d: "M200 226H228V240", fill: "none", stroke: "#0C2318", "stroke-width": 11 });
+    mk(g, "line", { x1: 228, y1: 242, x2: 228, y2: 270, stroke: "#FFB703", "stroke-width": 9, "stroke-dasharray": "8 6", class: "fm-march" });
+    mk(g, "path", { d: "M62 114l44 -20 18 32 -40 20z", fill: "#F4EEDD", stroke: "#0C2318", "stroke-width": 3 });
+    for (let k = 0; k < 7; k++) mk(g, "circle", { cx: 122 + (k * 11) % 40, cy: 118 + (k * 7) % 20, r: 3.5, fill: "#FFB703" });
+    /* drip: pump line from the same watercourse, a main pipe and drip lines to trees */
+    mk(g, "path", { d: "M300 254V150H640", fill: "none", stroke: "#0B5E8A", "stroke-width": 11 });
+    for (let x = 376, k = 0; x < 600; x += 100, k++) {
+      mk(g, "line", { x1: x + 34, y1: 150, x2: x + 34, y2: 660, stroke: "#39B3EE", "stroke-width": 5 });
+      for (let y = 214; y < 540; y += 104) {
+        mk(g, "circle", { cx: x + 5, cy: y + 6, r: 36, fill: "rgba(60,40,10,.22)" });
+        mk(g, "circle", { cx: x, cy: y, r: 36, fill: "#2E7D46", stroke: "#1B5A32", "stroke-width": 3 });
+        mk(g, "circle", { cx: x - 9, cy: y - 9, r: 15, fill: "#3F9A57" });
+        mk(g, "circle", { cx: x + 34, cy: y, r: 14, fill: "#0F6FAE", class: "fm-pulse", style: `animation-delay:${-((k * 7 + y) % 24) / 10}s` });
         mk(g, "circle", { cx: x + 34, cy: y, r: 5, fill: "#fff" });
       }
     }
-    pill(g, 60, 604, "Drip line and its outlets");
+    pill(g, 176, 82, "Drum"); pill(g, 60, 604, "Flood water"); pill(g, 372, 604, "Drip line");
 
     g = layer(2);
     mk(g, "circle", { cx: 300, cy: 310, r: 230, fill: "#33924F", stroke: "#1B5A32", "stroke-width": 4 });

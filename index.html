@@ -517,6 +517,18 @@ html:not(.js) .bars i{transform:none}
 .nat__src p{max-width:none;margin-top:8px;line-height:1.5}
 /* short phone windows (small iPhones in Safari, older Android phones): a lower drawing and a smaller headline keep the 2 buttons above the tab bar */
 @media (max-width:820px) and (max-height:600px){.h6__field{height:164px}.h6__copy{padding-top:206px;gap:6px}.h6-step{font-size:min(8.8vw,34px);padding:1px 0 6px}}
+
+.h6__packs img.bag,.h6__packs img.bag:nth-child(2){height:100%;margin-left:-14px}
+.h6__packs img.btl,.h6__packs img.btl:nth-child(3){height:58%;margin-left:-16px;position:relative;z-index:1}
+.h6__packs img.btl:nth-child(4){height:65%}
+.h6__packs img.btl:nth-child(3){margin-left:-34px}
+.h6 .h6__steps{position:relative;width:max-content;max-width:100%}
+.h6__pp{pointer-events:auto;position:absolute;right:0;top:4px;z-index:2;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(9,28,19,.55) linear-gradient(#fff,#fff) 12px 11px/3px 10px no-repeat;cursor:pointer}
+.h6__pp::after{content:"";position:absolute;left:18px;top:11px;width:3px;height:10px;background:#fff}
+.h6__pp.is-paused{background-image:none}
+.h6__pp.is-paused::after{left:13px;top:10px;width:0;height:0;background:none;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.h6__packs img.btl:nth-child(5){margin-left:-4px}
+.exp{margin-top:14px;font-size:15px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -543,15 +555,15 @@ html:not(.js) .bars i{transform:none}
   <div class="h6__field" aria-hidden="true">
     <div class="h6__loam"></div><div class="h6__crop"></div>
     <svg class="h6__ov" id="h6-ov" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMin slice"></svg>
-    <div class="h6__packs"><img src="flagship/img/packs/vl-npk.webp?v=2" alt=""><img src="flagship/img/packs/vl-potash-liquid.webp?v=2" alt=""><img src="flagship/img/packs/vl-micro-mix.webp?v=2" alt=""></div>
+    <div class="h6__packs"><img class="bag" src="flagship/img/packs/vital-urea.webp?v=2" alt=""><img class="bag" src="flagship/img/packs/nitro-sulfur.webp?v=2" alt=""><img class="btl" src="flagship/img/packs/vl-npk.webp?v=2" alt=""><img class="btl" src="flagship/img/packs/vl-potash-liquid.webp?v=2" alt=""><img class="btl" src="flagship/img/packs/vl-micro-mix.webp?v=2" alt=""></div>
     <div class="h6__shade"></div>
   </div>
   <div class="w h6__copy">
     
-    <p class="h6__what">Crop nutrition manufacturer. <b>Made in Pakistan, for Pakistan's soil.</b></p>
+    <p class="h6__what">Crop nutrition manufacturer in Pakistan. <b>Built on soil science.</b></p>
     <h1 class="sr">Soil first. Then the crop. Then the bag.</h1>
-    <div class="h6__steps" role="group" aria-label="The 3 steps"><button class="h6-step is-on">Soil first.</button><button class="h6-step">Then the crop.</button><button class="h6-step">Then the bag.</button></div>
-    <p class="h6__line lead" aria-live="polite"><span id="h6-line">Soil is a living system.</span> <a class="lnk h6__more" id="h6-more" href="soil.html">Open the Soil Atlas →</a></p>
+    <div class="h6__steps" role="group" aria-label="The 3 steps"><button type="button" class="h6__pp" id="h6-pp" aria-label="Pause the 3 steps"></button><button class="h6-step is-on">Soil first.</button><button class="h6-step">Then the crop.</button><button class="h6-step">Then the bag.</button></div>
+    <p class="h6__line lead" aria-live="off"><span id="h6-line">Soil is a living system.</span> <a class="lnk h6__more" id="h6-more" href="soil.html">Open the Soil Atlas →</a></p>
     <div class="h6__cta">
       <a class="btn btn--a" href="partner/index.html">Launch your own brand</a>
       <a class="btn btn--o" href="become-a-dealer.html">Become a dealer</a>
@@ -578,7 +590,7 @@ html:not(.js) .bars i{transform:none}
           <li><b class="ab"><small>about</small>50,000 t</b><span>Our plant has an installed capacity of about 50,000 tonnes of product a year (as of July 2026).</span></li>
           <li><b>60 days</b><span>We make the first commercial batch within 60 days of the signed order, for a library formulation that already has a PSQCA licence.</span></li>
         </ul>
-        <a class="btn btn--a" href="partner/index.html">See how the partnership works</a>
+        <a class="btn btn--a" href="partner/index.html">See how the partnership works</a><p class="exp">Buying from outside Pakistan? We are open to export enquiries. <a class="lnk" href="mailto:partner@van.com.pk?subject=Export%20enquiry">Write to partner@van.com.pk</a></p>
       </div>
       <div class="door door--de" data-rv style="--dl:.12s">
         <p class="eb">For dealers</p>
@@ -715,7 +727,7 @@ html:not(.js) .bars i{transform:none}
   <p class="w ft__c">© 2026 Vital Agri Nutrients (Pvt) Ltd. VAN has been a full member of CropLife Pakistan since 2024.</p>
 </footer>
 
-<script src="flagship/js/home-page-methods.js?v=6591cdb7"></script>
+<script src="flagship/js/home-page-methods.js?v=a4aac5b8"></script>
 <script>
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
@@ -875,9 +887,9 @@ if (window.fmInit) fmInit();
   };
 
   const word = document.getElementById("h6-word"), line = document.getElementById("h6-line"), more = document.getElementById("h6-more"), steps = [...document.querySelectorAll(".h6-step")];
-  let cur = 0, timer = 0, shown = 0, on = !reduceMotion, raf = 0, t0 = 0;
+  let cur = 0, timer = 0, shown = 0, on = true, raf = 0, t0 = 0;
   function tick(ts) { if (cur !== 2) { raf = 0; return; } if (!t0) t0 = ts; const q = ((ts - t0) % 12000) / 12000; if (one) { if (q < .56) place(.03 + q / .56 * .97); else place(.03 + (1 - (q - .56) / .44) * .97, 1); } else place(.06 + q * .92); raf = requestAnimationFrame(tick); }
-  function adv() { const ae = document.activeElement; if (document.documentElement.classList.contains("sx-open") || document.querySelector("#nav.is-open") || (ae && ae.tagName === "A" && hero.contains(ae))) { clearTimeout(timer); timer = setTimeout(adv, 2000); return; } set(cur + 1); }
+  function adv() { hero.querySelector(".h6__line").setAttribute("aria-live", "off"); const ae = document.activeElement; if (document.documentElement.classList.contains("sx-open") || document.querySelector("#nav.is-open") || (ae && hero.contains(ae) && ae.id !== "h6-pp" && (ae.tagName === "A" || ae.matches(":focus-visible")))) { clearTimeout(timer); timer = setTimeout(adv, 2000); return; } set(cur + 1); }
   function set(i) {
     cur = (i + 3) % 3; const a = ACTS[cur];
     hero.dataset.act = cur;
@@ -886,16 +898,17 @@ if (window.fmInit) fmInit();
     steps.forEach((s, k) => { s.classList.toggle("is-on", k === cur); s.setAttribute("aria-pressed", k === cur); });
     if (cur === 2 && !reduceMotion && !raf) { t0 = 0; raf = requestAnimationFrame(tick); }
     clearTimeout(timer);
-    if (on) { const d = shown < 3 ? 7000 : 8000; shown++; hero.style.setProperty("--auto", d + "ms"); hero.classList.remove("is-timing"); void hero.offsetWidth; hero.classList.add("is-timing"); timer = setTimeout(adv, d); }
+    if (on) { const d = cur === 2 ? 6500 : 5000; hero.style.setProperty("--auto", d + "ms"); hero.classList.remove("is-timing"); void hero.offsetWidth; hero.classList.add("is-timing"); timer = setTimeout(adv, d); }
   }
-  const stop = () => { on = false; clearTimeout(timer); hero.classList.remove("is-timing"); };
-  steps.forEach((s, k) => s.addEventListener("click", () => { stop(); set(k); }));
-  hero.addEventListener("keydown", e => { if (e.key === "ArrowRight") { stop(); set(cur + 1); } if (e.key === "ArrowLeft") { stop(); set(cur - 1); } });
-  hero.addEventListener("touchstart", stop, { passive: true });
+  const hold = () => { if (!on) return; clearTimeout(timer); hero.classList.remove("is-timing"); timer = setTimeout(adv, 9000); };
+  const pick = k => { cp.setAttribute("aria-live", "polite"); set(k); hold(); };
+  steps.forEach((s, k) => s.addEventListener("click", () => pick(k)));
+  hero.addEventListener("keydown", e => { if (e.key === "ArrowRight") pick(cur + 1); if (e.key === "ArrowLeft") pick(cur - 1); });
+  const pp = document.getElementById("h6-pp"); pp.addEventListener("click", () => { on = !on; pp.classList.toggle("is-paused", !on); pp.setAttribute("aria-label", on ? "Pause the 3 steps" : "Play the 3 steps"); if (on) set(cur + 1); else { clearTimeout(timer); hero.classList.remove("is-timing"); } });
   const cp = hero.querySelector(".h6__line"); cp.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && on) { clearTimeout(timer); hero.classList.remove("is-timing"); } }); cp.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && on) { clearTimeout(timer); timer = setTimeout(adv, 2500); } });
   let sx = null;
   hero.addEventListener("pointerdown", e => { sx = e.pointerType === "mouse" ? null : e.clientX; });
-  hero.addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) { stop(); set(cur + (e.clientX < sx ? 1 : -1)); } sx = null; });
+  hero.addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) pick(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
   ready = true; lay(); addEventListener("load", lay); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
   set(0);
   if ("IntersectionObserver" in window) { let seen = false; new IntersectionObserver(es => es.forEach(e => { if (!seen) { seen = true; if (e.isIntersecting) return; } if (!on) return; clearTimeout(timer); hero.classList.remove("is-timing"); if (e.isIntersecting) timer = setTimeout(adv, 3000); }), { threshold: .3 }).observe(hero); }
