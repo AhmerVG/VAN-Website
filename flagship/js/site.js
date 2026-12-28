@@ -151,7 +151,10 @@
   }
 
   /* Pointer effects need a mouse. Touch devices keep native behaviour. */
-  if (finePointer && $('#cursor')) {
+  /* The drawn ring cursor is switched off: every page uses the browser's own pointer. */
+  var CUSTOM_CURSOR = false;
+  if (finePointer) {
+  if (CUSTOM_CURSOR && $('#cursor')) {
     var cursor = $('#cursor'), dot = $('.cursor__dot', cursor), ring = $('.cursor__ring', cursor), label = $('#cursorLabel');
     var cx = window.innerWidth / 2, cy = window.innerHeight / 2, rx = cx, ry = cy, moved = false;
     root.classList.add('has-cursor');
@@ -173,6 +176,7 @@
       ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
       requestAnimationFrame(follow);
     })();
+  }
 
     if (animate) {
       $$('.magnetic').forEach(function (btn) {
