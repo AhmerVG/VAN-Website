@@ -52,7 +52,7 @@ window.VAN_BRANDS = [
     about: ['Nitro Sulfur supplies nitrogen and sulfur.', 'The bag declares a minimum of 22% nitrogen and a minimum of 18% sulfur.'],
     guidance: ['The bag label gives 1 bag (25 kg) per acre at sowing for wheat, maize, cotton and vegetables.', 'For rice, the label gives 1 bag per acre at transplanting.', 'For sugarcane, the label gives 2 bags per acre. The label gives 1 bag at sowing and 1 bag at the first irrigation.', 'For banana, the label gives 2 bags per acre. The label gives 1 bag at flowering and 1 bag before the fruit sets.', 'At sowing, apply Nitro Sulfur in lines with the other fertilisers applied at sowing, by drill or kera.', 'The label also gives fertigation as a method for rice, sugarcane and banana. Fertigation means applying the nutrient through the irrigation water. The label says to put the fertiliser slowly into the water at the field inlet during irrigation.'],
     wheat: [],
-    registration: ['The Pakistan Standards and Quality Control Authority (PSQCA) licence for Nitro Sulfur is in process.'],
+    registration: [],
     img: 'nitro-sulfur', imgV: 3, imgAlt: 'The front of the 25 kg bag of Nitro Sulfur.'
   },
   {
