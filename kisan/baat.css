@@ -22,7 +22,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 .prov{background:var(--key);color:#fff;padding:12px 0 18px}.prov p{font-size:19px}.prov .set{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .prov button{display:flex;align-items:center;gap:8px;min-height:56px;background:#ffffff24;font-size:17px;line-height:1.7}.prov img{width:52px;height:56px;object-fit:cover;flex:none}.prov [aria-pressed=true]{background:#fff;color:#17301c;box-shadow:0 0 0 3px var(--mark)}
 /* dealer: the shop */
-.shop{position:relative;background:#6d5b47 center bottom/cover no-repeat;background-image:url(img/shop-phone.jpg?v=f23b0964);aspect-ratio:900/1640;min-height:650px;max-height:830px;width:100%;overflow:hidden}
+.shop{position:relative;background:#6d5b47 center bottom/cover no-repeat;background-image:url(img/shop-phone.jpg?v=f23b0964);aspect-ratio:900/1640;min-height:705px;max-height:830px;width:100%;overflow:hidden}
 .shop .up{display:flex;justify-content:flex-end;padding:8px 16px 0}
 .board{position:relative;margin:6px 12px 0;background:linear-gradient(168deg,#fff 40%,#eef1f2);border:6px solid #4f5a60;box-shadow:0 0 0 1px #2b3338,0 12px 22px #0000008c,inset 0 0 0 1px #fff}
 .board:before{content:"";position:absolute;top:4px;right:4px;bottom:4px;left:4px;border:1.5px solid #c8232c;pointer-events:none}
@@ -30,7 +30,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 .board .face{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 18px 0}.board .face img{order:2;width:clamp(84px,24vw,116px);min-width:0}
 .board h1{font-size:clamp(40px,11.6vw,58px);line-height:2.12;font-weight:650;color:#0d5994;white-space:nowrap}
 .board .line{background:#c8232c;color:#fff;margin:0 5px;text-align:center;font-size:17px;line-height:2.35;position:relative;z-index:1}
-.board .line{line-height:2.05}.board .line span{display:block;font-size:.88em;line-height:1.95;padding-bottom:3px}
+.board .line{line-height:2.05;padding:9px 0 5px}.board .line span{display:block;font-size:.88em;line-height:1.95;padding-bottom:3px}
 .board .kinds{display:flex;justify-content:center;margin:0 5px 5px;background:#0d5994;color:#fff;font-size:15px;line-height:2.3;position:relative;z-index:1}.kinds a{padding:0 11px;min-height:40px}.kinds a+a{border-right:1px solid #ffffff80}
 .shop .cont small{color:#b51d26}
 /* filters */
@@ -48,13 +48,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 .row{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;align-items:start}.lesson{position:relative;display:block}.lesson .pic{aspect-ratio:16/10}.lesson .tx{display:block;padding-top:6px;line-height:1.95}.lesson b{font-size:19px}
 .glabel{font-size:20px;margin-top:12px;color:var(--key)}.rack{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:4px 18px 8px}.product{display:block}.rack .product{flex:0 0 132px;background:#fff;border-bottom:3px solid var(--key)}.product .pic{height:122px}.product .tx{display:block;font-size:16px;line-height:1.9;text-align:center;padding:2px 6px 6px}
 .counter{background:var(--soft);padding-bottom:38px}.meet{display:grid;gap:20px}.meet .man{width:100%;aspect-ratio:1350/1005;object-fit:cover}.chat{display:grid;gap:24px;align-content:start}.chat a{display:grid;gap:8px}.chat .c,.chat .r{padding:6px 16px;max-width:92%;font-size:19px;line-height:2.05}.chat small{display:block;font-size:14px;line-height:1.8}.chat .c{background:#fff;justify-self:start;border-right:5px solid #c8232c}.chat .c small{color:#b51d26}.chat .r{background:var(--key);color:#fff;justify-self:end}
-.asked{display:grid;gap:10px}.asked a{background:#fff;padding:6px 16px;font-size:19px;min-height:54px;border-right:5px solid var(--key)}
+.asked{display:grid;gap:10px}.asked a{background:#fff;padding:6px 16px;font-size:19px;min-height:54px;border-right:5px solid var(--key)}.asked small{display:block;font-size:14px;line-height:1.8;color:var(--mute)}
 .last{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%;margin-top:20px}
 .foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center;padding:20px max(18px,(100% - 1180px)/2) 26px;background:#fff;border-top:3px solid var(--key);font-size:15px;margin:0;color:var(--ink);text-align:right}.foot img{width:110px}.foot .mail{font:500 15px Pub,sans-serif;direction:ltr;padding:10px 0}.foot .mem{flex-basis:100%;color:var(--mute)}.foot .mem button{color:var(--key);text-decoration:underline;text-underline-offset:8px;min-height:44px;padding:0 8px}
 /* inside pages */
 .mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(18px,(100% - 1180px)/2);background:#fff;border-bottom:3px solid var(--key);min-height:0}.mast a{color:var(--key)}.mast .logo{min-height:44px;display:flex;align-items:center}.mast .logo img{width:128px}
 .inner{--bg:#fff}.home-link{display:inline-block;font-size:17px;color:var(--key);min-height:44px}.home-link:before{content:"‹";font:700 20px Pub,sans-serif;margin-left:8px}
-.doc{max-width:760px;padding:14px 0 34px}.doc.book-page{max-width:1100px}.doc h1{font-size:clamp(34px,7.6vw,54px);line-height:1.95;font-weight:600;color:var(--key);text-align:right}.doc .lead{color:var(--mute);margin-top:-4px}
+.doc{max-width:796px;padding:14px 0 34px}.doc.book-page{max-width:1136px}.doc h1{font-size:clamp(34px,7.6vw,54px);line-height:1.95;font-weight:600;color:var(--key);text-align:right}.doc .lead{color:var(--mute);margin-top:-4px}
 .doc h2{font-size:23px;color:var(--key);margin-top:24px}.doc li{margin-right:30px}.doc ul,.doc ol{margin:0}
 .photos{display:grid;gap:12px 8px;margin-top:14px;grid-template-columns:repeat(2,1fr)}.photos img{width:100%;aspect-ratio:4/3;object-fit:cover}.photos figcaption{font-size:14px;line-height:1.9;color:var(--mute)}.photos.n1{grid-template-columns:1fr}.photos.n1 img{aspect-ratio:16/9}
 .box{background:var(--soft);padding:4px 18px 14px;margin-top:22px}.box h2{margin-top:6px}.box.tips ol{font-size:20px}.box.less{background:#f1f1ee}
@@ -67,7 +67,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 .dose{margin-top:20px;padding:6px 16px;border:2px solid var(--key);font-size:18px}.dose a{color:var(--key);text-decoration:underline;text-underline-offset:9px;white-space:nowrap}
 .minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin-top:8px}.minis .product{border-bottom:3px solid var(--key)}.minis .pic{height:auto;aspect-ratio:1}
 .wide{max-width:640px;display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:center;margin-top:10px;background:var(--soft)}
-main{overflow-x:clip}
+main{overflow-x:clip}main.doc{width:100%;padding-left:18px;padding-right:18px}/* full width, so the clip falls on the screen edge and not on the slide */
 .kinds-of{margin:0 0 10px}
 /* the slide book keeps its own styles (kisan.css); only its colours and buttons change here */
 .reader{direction:ltr;margin-top:16px}.nav,.full{font-family:Nast,serif;font-weight:400;font-size:18px;line-height:1.7;border-radius:0}.nav{border-color:var(--key);color:var(--key)}.full{background:var(--soft);color:var(--key)}.count{font-family:Pub,sans-serif}
@@ -87,5 +87,9 @@ main{overflow-x:clip}
 .strip{height:230px;margin-bottom:28px}.strip h2{font-size:58px;line-height:2.05}.row{grid-template-columns:repeat(4,1fr);gap:28px 22px}.two .row{grid-template-columns:1fr 1fr}.two .lesson{display:grid;grid-template-columns:46% 1fr;gap:18px;align-items:center}.lesson b{font-size:21px}
 .rack{margin-inline:0;padding-inline:0;gap:16px;flex-wrap:wrap}.rack .product{flex-basis:156px}.product .pic{height:150px}.chat{gap:26px 30px;grid-template-columns:1fr 1fr}.asked{grid-template-columns:1fr 1fr}.tabs button{font-size:21px;padding:0 22px}.chips{flex-wrap:wrap}.mast .logo img{width:150px}.photos.n4,.photos.n3,.photos.n5{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:350px){[data-kind=book] .mast h1{font-size:17px}[data-kind=book] .mast{gap:6px;padding-inline:12px}[data-kind=book] .mast .lg{width:72px}.range a{gap:12px}.range .btn2{padding:0 12px;font-size:17px}.kinds a{padding:0 7px}.cont{grid-template-columns:90px 1fr}}
+/* tablets: the wide shop photo, a little larger, so both faces stay below the sign */
+@media(min-width:560px) and (max-width:1199px){.shop{aspect-ratio:auto;min-height:0;max-height:none;height:706px;background-image:url(img/shop-wide.jpg?v=2b7fc272);background-size:auto 114%;background-position:70% 0}}
+@media(min-width:560px) and (max-width:799px){.shop{background-size:auto 121%}}
+@media(min-width:800px) and (max-width:1199px){.board{width:min(700px,calc(100% - 290px))}.board h1{font-size:66px}.board .face img{width:150px}.board .line{font-size:clamp(17px,2.05vw,21px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(min-width:800px){.range a{gap:44px}.range .btn2{padding:0 44px;font-size:23px;min-height:66px}.range .fan img{width:96px;margin-right:-34px}[data-kind=book] .mast h1{font-size:23px}[data-kind=book] .mast .lg{width:128px}}
