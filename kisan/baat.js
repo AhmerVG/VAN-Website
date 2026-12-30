@@ -22,10 +22,11 @@ if(kind==='khad'){keep('seen',id);return}
 if(kind==='book'){
   var flip=one('#flip'),back=one('[data-back]'),over=null;
   if(/^#page-\d+$/.test(m.book))flip.src=flip.getAttribute('src')+m.book;
+  var watch=function(f,go){f.addEventListener('load',go);var n=setInterval(function(){if(!f.isConnected)clearInterval(n);else go()},60)};
   var label=function(){back.textContent=over?back.dataset.step:back.dataset.home};
   var shut=function(){if(over){over.remove();over=null;label();flip.focus()}};
   var openIn=function(u){shut();over=D.createElement('iframe');over.className='over';over.title='VAN';over.src=u;
-    var o=over;o.addEventListener('load',function(){try{var x=o.contentDocument,s=x.createElement('style');s.textContent='body>.nav,body>header,body>footer,.tabbar,.site{display:none!important}';x.head.appendChild(s)}catch(e){}});flip.parentNode.appendChild(over);history.pushState({over:1},'');label()};
+    var o=over;watch(o,function(){try{var x=o.contentDocument;if(!x||!x.body||x.URL==='about:blank'||x.getElementById('inshop'))return;var s=x.createElement('style');s.id='inshop';s.textContent='body>.nav,body>header,body>footer,.tabbar,.site{display:none!important}';x.head.appendChild(s)}catch(e){}});flip.parentNode.appendChild(over);history.pushState({over:1},'');label()};
   addEventListener('popstate',function(e){if(over&&!(e.state&&e.state.over))shut()});
   back.addEventListener('click',function(){if(over)history.back();else location.href='./'});
   var save=function(){try{var h=flip.contentWindow.location.hash;if(h)keep('book',h)}catch(e){}};
@@ -35,7 +36,8 @@ if(kind==='book'){
     var s=d.createElement('style');s.id='inshop';s.textContent='.site,#menu a[href="/index.html"]{display:none!important}';d.head.appendChild(s);
     d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u=new URL(a.href);
       if(/(^|\.)van\.com\.pk$/.test(u.hostname)&&!a.hasAttribute('download')&&a.dataset.p===undefined){e.preventDefault();openIn(u.pathname+u.search+u.hash)}},true)};
-  flip.addEventListener('load',fit);fit();label();return}
+  /* do not wait for the last picture: on a slow line the book can be used long before its load event */
+  watch(flip,fit);label();return}
 
 /* the front page of each door */
 var talks=all('.lesson[data-n]'),items=all('[data-item]'),parts=all('.part[data-part]');
