@@ -1,0 +1,25 @@
+/* Grade or form switch on a product page: 1 page, 1 button for each grade. Without script every grade shows. */
+.gs-switch{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.gs-switch p{flex:0 0 100%;margin:0}
+.gs-switch button{flex:1 1 90px;min-height:48px;border-radius:999px;border:2px solid #0b3a63;background:#fff;color:#0b3a63;font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;cursor:pointer}
+.gs-switch button[aria-pressed="true"]{background:#0b3a63;color:#fff}
+.gs-panel+.gs-panel{margin-top:32px}
+html.gs-on .gs-panel{display:none}
+html.gs-on .gs-panel.is-on{display:block;margin-top:0}
+.gs-scroll{max-height:460px;overflow:auto}
+[data-only][hidden]{display:none!important}
+/* the dose finder now sits in the page body: keep its WhatsApp button text white and the 2 links in line */
+#quantity a.df-btn--wa,#quantity a.df-btn--wa:visited,#quantity a.df-btn--wa:hover{color:#fff;text-decoration:none}
+#quantity>.k-row{align-items:center}
+#quantity>.k-row .btn{margin:0}
+/* phone: each dose row is a small block, so the method is never cut off */
+@media (max-width:600px){
+  .gs-scroll table,.gs-scroll tbody{display:block}
+  .gs-scroll thead{display:none}
+  .gs-scroll tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:10px 14px;border-bottom:1px solid var(--hair)}
+  .gs-scroll tr:last-child{border-bottom:0}
+  .gs-scroll .k-table td{display:block;padding:2px 0;border:0}
+  .gs-scroll td:nth-child(3){grid-column:2;grid-row:1}
+  .gs-scroll td:nth-child(2),.gs-scroll td:nth-child(4){grid-column:1/-1}
+  .gs-scroll td:nth-child(4){color:var(--ink-soft)}
+}

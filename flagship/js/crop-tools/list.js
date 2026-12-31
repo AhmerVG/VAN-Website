@@ -59,14 +59,17 @@
     return ('' + (whole || '') + frac) || '0'
   }
   function fmtQty(n, unit) { return fmtUnits(n) + ' ' + unit + (n >= 1.125 ? 's' : '') }
+  /* 31 Dec 2026: a product sold in grades or forms gets 1 line for each grade */
+  function lineKey(r) { return r.product + '|' + r.pack + (r.grade ? '|' + r.grade : '') }
+  function named(l) { return l.product + (l.grade ? ', ' + l.grade : '') }
   function buildList(ticked, acres, rows) {
     var map = {}, order = []
     rows.forEach(function (r) {
       if (!ticked[r.stage]) return
       if (r.basis === 'plant') return
-      var key = r.product + '|' + r.pack
+      var key = lineKey(r)
       var line = map[key]
-      if (!line) { line = map[key] = { key: key, product: r.product, slug: r.slug, commodity: r.commodity, pack: r.pack, unit: r.unit, size: r.size, measure: r.measure, units: 0, stages: [] }; order.push(key) }
+      if (!line) { line = map[key] = { key: key, product: r.product, slug: r.slug, commodity: r.commodity, pack: r.pack, unit: r.unit, size: r.size, measure: r.measure, grade: r.grade || '', units: 0, stages: [] }; order.push(key) }
       line.units += r.units
       if (line.stages.indexOf(r.stage) < 0) line.stages.push(r.stage)
     })
@@ -249,13 +252,15 @@
         return o
       })
       var shown = lines.map(function (l) {
-        var fertigated = plan.some(function (r) { return tk[r.stage] && (r.product + '|' + r.pack) === l.key && !offersAlternative(r.method) })
+        var fertigated = plan.some(function (r) { return tk[r.stage] && lineKey(r) === l.key && !offersAlternative(r.method) })
         var alt = fertigated ? undefined : alternativeFor(l.slug)
         var o = {}; for (var p in l) o[p] = l[p]
         o.alt = alt; o.isAlt = false
-        if (alt && swapped[l.key]) { o.isAlt = true; o.product = alt.altName; o.slug = alt.altSlug }
+        if (alt && swapped[l.key]) { o.isAlt = true; o.product = alt.altName; o.slug = alt.altSlug; o.grade = '' }
         return o
       })
+      /* 31 Dec 2026: a sealed pack is bought whole, so a form split off into its own line lists whole packs and keeps the kg the plan needs */
+      shown.forEach(function (l) { l.need = l.units; if (l.grade && l.unit === 'pack') l.units = Math.ceil(l.units - 0.001) })
       var soilAdjusted = soil && (Object.keys(bumps).length > 0 || swaps.length > 0)
       var van = shown.filter(function (l) { return !l.commodity })
       var commodity = shown.filter(function (l) { return l.commodity })
@@ -267,7 +272,7 @@
         if (!pr) { unpriced.push({ product: l.product, why: D.price.noPrice[l.slug] || D.price.noPack }); return }
         var line = l.units * pr.pricePkr
         total += line
-        priced.push({ product: l.product, units: l.units, line: line })
+        priced.push({ product: named(l), units: l.units, line: line })
       })
       var calcShared = S.get('calc:' + slug)
       var knownDistrict = district || (calcShared && calcShared.district) || creatorDistrict() || ''
@@ -279,7 +284,7 @@
       var l1 = isAge
         ? 'Hello VAN. ' + what + ' ' + acres + ' acre' + pl + ' (orchard age: ' + (st.join(', ') || 'none') + '):'
         : 'Hello VAN. ' + what + ' ' + acres + ' acre' + pl + ' (stages: ' + (st.join(', ') || 'none') + '):'
-      var ls = van.map(function (l) { return '• ' + l.product + ', ' + fmtQty(l.units, l.unit) + ' of ' + l.size + ' ' + l.measure })
+      var ls = van.map(function (l) { return '• ' + named(l) + ', ' + fmtQty(l.units, l.unit) + ' of ' + l.size + ' ' + l.measure })
       var cs = commodity.map(function (l) { var u = l.size > 0 ? null : unpackedRate(plan, l.product, acres); return '(plus ' + l.product + ', not a VAN product: ' + (u != null ? u : fmtQty(l.units, l.unit) + ' of ' + l.size + ' ' + l.measure) + ')' })
       var soilNote = soilAdjusted
         ? ['(these quantities are adjusted for my soil reading: ' + Object.keys(soilInputs).map(function (k) { return k + ' ' + soilInputs[k] }).join(', ') + ')']
@@ -295,6 +300,8 @@
         active: acres !== 1 || tickedChanged || !!district || Object.keys(soilInputs).length > 0,
         plantDoses: buildPlantDoses(tk, plan), sprayBasis: hasSprayBasis(tk, plan) }
     }
+
+    function brands(lines) { var seen = {}; lines.forEach(function (l) { seen[l.product] = 1 }); return Object.keys(seen).length }
 
     function stageCount(s) {
       var seen = {}, n = 0
@@ -369,14 +376,14 @@
         '<input class="k-fig cp-input cp-c" aria-label="Acres" type="number" value="' + acres + '" min="1" max="50" data-act="acres" data-focus="acres">' +
         '<button class="cp-step" data-act="plus" data-focus="plus" aria-label="More acres"' + (acres >= 50 ? ' disabled' : '') + '>+</button><span class="k-cap">1 to 50</span></div>' +
         (soil ? '<div>' + soilPanelHtml() + '</div>' : '') + '</div><div>'
-      h += '<div class="k-row k-row--between"><div class="k-b">Your list · ' + acres + ' acre' + pl + '</div><div class="k-cap">' + R.van.length + ' VAN brand' + (R.van.length === 1 ? '' : 's') + '</div></div>'
+      h += '<div class="k-row k-row--between"><div class="k-b">Your list · ' + acres + ' acre' + pl + '</div><div class="k-cap">' + brands(R.van) + ' VAN brand' + (brands(R.van) === 1 ? '' : 's') + '</div></div>'
       if (!R.lines.length) h += '<p class="k-muted k-card k-card--soft lt-empty">' + (isAge ? 'Choose your orchard age to build a list.' : 'Tick at least 1 stage to build a list.') + '</p>'
       h += '<ul class="k-plain k-grid k-grid--1">'
       R.van.forEach(function (l) {
         var p = l.slug && D.products[l.slug]
-        var href = l.slug && p && p.page ? ' href="../brands/' + esc(l.slug) + '.html"' : ''
-        h += '<li class="k-step"><div class="k-stack"><div>' + packShot(l.slug) + '</div><div><a class="k-pull"' + href + '>' + esc(l.product) + '</a><div class="k-cap lt-wrap">' + esc(l.size + ' ' + l.measure + ' ' + l.unit + ' · ' + stageCap(l.stages)) + '</div></div>' +
-          '<div class="cp-r"><div class="k-fig">' + fmtUnits(l.units) + '</div><div class="k-cap">' + esc(l.unit + (l.units >= 1.125 ? 's' : '') + ' · ' + (Math.round(l.units * l.size * 100) / 100) + ' ' + l.measure) + '</div>'
+        var href = l.slug && p && p.page ? ' href="../brands/' + esc(l.slug) + '.html' + (({ 'Foliar grade': 'foliar', 'Fertigation grade': 'fertigation', '6:32 grade': '6-32', 'Granules': 'granules', 'Soluble powder': 'powder', 'Powder': 'powder' })[l.grade] ? '#' + ({ 'Foliar grade': 'foliar', 'Fertigation grade': 'fertigation', '6:32 grade': '6-32', 'Granules': 'granules', 'Soluble powder': 'powder', 'Powder': 'powder' })[l.grade] : '') + '"' : ''
+        h += '<li class="k-step"><div class="k-stack"><div>' + packShot(l.slug) + '</div><div><a class="k-pull"' + href + '>' + esc(l.product) + '</a><div class="k-cap lt-wrap">' + esc((l.grade ? l.grade + ' · ' : '') + l.size + ' ' + l.measure + ' ' + l.unit + ' · ' + stageCap(l.stages)) + '</div></div>' +
+          '<div class="cp-r"><div class="k-fig">' + fmtUnits(l.units) + '</div><div class="k-cap">' + esc(l.unit + (l.units >= 1.125 ? 's' : '') + ' · ' + (Math.round(l.need * l.size * 100) / 100) + ' ' + l.measure + (Math.abs(l.units - l.need) > 0.001 ? ' needed' : '')) + '</div>'
         if ('added' in l && Math.abs(l.added) > 0.01) h += '<div class="k-cap ' + (l.added > 0 ? 'lt-rust' : 'cp-green') + '">' + (l.added > 0 ? '+' : '−') + fmtUnits(Math.abs(l.added)) + ' for your soil</div>'
         h += '</div>'
         if (l.alt) {
@@ -409,7 +416,7 @@
       if (R.sprayBasis) h += '<p class="k-cap k-card k-card--soft">The spray rates in this plan are published <b>per 200 litres of water</b>. The list assumes 1 tank of 200 litres per acre. Larger trees need more spray to cover them, and so more product. Tell VAN your tree size and spray volume. VAN will then adjust the quantities.</p>'
       if (R.plantDoses.length > 0) {
         h += '<div class="k-card cp-panel lt-dashed"><span class="k-eyebrow cp-navy">Per-plant doses, not counted above</span><p class="k-small k-muted">These doses are published <b>per plant</b>, not per acre, so they cannot be converted into bags until the number of trees per acre is known. Send your tree count and row spacing, and <b>VAN will calculate the quantities for your own orchard</b>.</p><ul class="k-plain k-grid k-grid--1">' +
-          R.plantDoses.map(function (d) { return '<li class="k-step"><div class="k-stack"><span class="k-b">' + esc(d.product) + '</span><span class="k-fig">' + esc(d.rate.replace(/dose/i, '').trim().replace(/(\d)(kg|g|ml|L)\b/g, '$1 $2')) + ' per plant</span><span class="k-cap">' + esc(d.stage + ' · ' + d.method) + '</span></div></li>' }).join('') +
+          R.plantDoses.map(function (d) { return '<li class="k-step"><div class="k-stack"><span class="k-b">' + esc(named(d)) + '</span><span class="k-fig">' + esc(d.rate.replace(/dose/i, '').trim().replace(/(\d)(kg|g|ml|L)\b/g, '$1 $2')) + ' per plant</span><span class="k-cap">' + esc(d.stage + ' · ' + d.method) + '</span></div></li>' }).join('') +
           '</ul></div>' // 2 Dec 2026 (Tahir): one WhatsApp button per crop page; 'Send my orchard details' removed
       }
       if (showCost) {

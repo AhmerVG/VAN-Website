@@ -115,7 +115,7 @@ window.VAN_BRANDS = [
     about: ['V-Germinator Pro supplies phosphorus.'],
     guidance: ['If growth is slow after sowing, apply an extra 5 L per acre with the 1st irrigation.', 'Shake the bottle well before use. Mix 1 acre’s dose in a drum holding 200 L of water. While irrigating, pour this solution slowly into the flowing water at the field inlet.', 'Dealers sell V-Germinator Pro for fertigation.'],
     wheat: [],
-    registration: ['We hold Pakistan Standards and Quality Control Authority (PSQCA) licence CM/L-4300/2026 for V-Germinator Pro.', 'V-Germinator Pro is made to the standard PS 5469-2020.'],
+    registration: ['We hold Pakistan Standards and Quality Control Authority (PSQCA) licence CM/L-4300/2026 for V-Germinator Pro.', 'V-Germinator Pro is made to the standard PS 5469-2026.'],
     img: 'v-germinator-pro', imgV: 3, imgAlt: 'The front of the 5 L bottle of V-Germinator Pro.'
   },
   {
@@ -171,7 +171,7 @@ window.VAN_BRANDS = [
     packs: ['1 L', '3 L', '20 L', '200 L'],
     methods: ['Foliar spray', 'Fertigation'], filters: ['foliar', 'fertigation'],
     stages: ['Early growth', 'Grand growth', 'Maturity'],
-    about: ['VL-Potash Liquid supplies potassium.', 'It is applied as a foliar spray or by fertigation. Foliar spray means spraying the nutrient, mixed in water, on the leaves of the crop. Fertigation means applying the nutrient through the irrigation water.'],
+    about: ['VL-Potash Liquid supplies potassium.', 'VL-Potash Liquid is liquid potash in 3 grades: foliar, fertigation and drone. The 3 L pack is for fertigation only.', 'It is applied as a foliar spray or by fertigation. Foliar spray means spraying the nutrient, mixed in water, on the leaves of the crop. Fertigation means applying the nutrient through the irrigation water. The drone grade is applied by drone.'],
     guidance: [],
     wheat: [['Early growth', '1 pack', 'Foliar spray', '1 L'], ['Grand growth', '1 pack', 'Foliar spray', '1 L']],
     registration: ['We hold a Pakistan Standards and Quality Control Authority (PSQCA) licence for VL-Potash Liquid.'],

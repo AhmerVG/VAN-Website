@@ -31,6 +31,7 @@
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
   var SHOWN_NAME = { 'VL-Potash': 'VL-Potash Liquid', 'VL-NPK(Gurilla) (8:8:6)': 'VL-NPK(Gurilla)' }
   var shownName = function (p) { return SHOWN_NAME[p] != null ? SHOWN_NAME[p] : p }
+  var named = function (l) { return shownName(l.product) + (l.grade ? ', ' + l.grade : '') }
   var QUARTER = { '0.25': '¼', '0.5': '½', '0.75': '¾' }
   function fmtQty(n) {
     var r = Math.round(n * 100) / 100
@@ -178,7 +179,7 @@
     var lines = crop.rows.map(function (r, i) {
       var bump = r.slug && bumps[r.slug] ? bumps[r.slug].bagsPerAcre : 0
       var swap = swaps.reduce(function (a, w) { return a + (w.fromProduct === r.product ? w.fromDelta : 0) + (r.slug && w.toSlug === r.slug ? w.toDelta : 0) }, 0)
-      return { i: i, product: r.product, slug: r.slug, packKg: r.packKg, qty: r.qtyPerAcre * acres, soilBumpQtyPerAcre: bump, soilBumpQty: bump * acres,
+      return { i: i, product: r.product, grade: r.grade || '', split: r.split || '', slug: r.slug, packKg: r.packKg, qty: r.qtyPerAcre * acres, soilBumpQtyPerAcre: bump, soilBumpQty: bump * acres,
         swapQtyPerAcre: swap, swapQty: swap * acres, analysisPct: r.analysisPct, price: r.price, noPrice: r.noPrice }
     })
     var nutrientKg = {}
@@ -282,7 +283,7 @@
 
     function messageText(totals, a) {
       var l1 = 'Hello VAN. My ' + cropName + ' plan for ' + plural(a) + ':'
-      var ls = totals.lines.map(function (l) { return '• ' + shownName(l.product) + ', ' + fmtQty(shownQty(l)) + ' × ' + l.packKg + ' ' + packUnit(l.slug) })
+      var ls = totals.lines.map(function (l) { return '• ' + named(l) + ', ' + fmtQty(shownQty(l)) + ' × ' + l.packKg + ' ' + packUnit(l.slug) })
       var fractional = totals.lines.some(function (l) { return Math.abs(shownQty(l) - Math.round(shownQty(l))) > 1e-6 })
       var profile = regionalProfile(st.district)
       var usedDistrictAvg = srcHas('district')
@@ -386,9 +387,9 @@
       totals.lines.forEach(function (l) {
         var q = shownQty(l), u = packUnit(l.slug)
         h += '<li class="nc-line' + (l.slug ? '' : ' nc-line--other') + '"><div class="nc-pack">' + (packs[l.i] || '') + '</div><div class="nc-name">'
-        if (l.slug) h += '<a class="k-pull" href="' + esc(links[l.i] || ('../brands/' + l.slug + '.html')) + '">' + esc(shownName(l.product)) + '</a>'
+        if (l.slug) h += '<a class="k-pull" href="' + esc(links[l.i] || ('../brands/' + l.slug + '.html' + (({ 'Foliar grade': 'foliar', 'Fertigation grade': 'fertigation', '6:32 grade': '6-32', 'Granules': 'granules', 'Soluble powder': 'powder', 'Powder': 'powder' })[l.grade] ? '#' + ({ 'Foliar grade': 'foliar', 'Fertigation grade': 'fertigation', '6:32 grade': '6-32', 'Granules': 'granules', 'Soluble powder': 'powder', 'Powder': 'powder' })[l.grade] : ''))) + '">' + esc(shownName(l.product)) + '</a>'
         else h += '<span class="k-pull">' + esc(l.product) + '<span class="k-tag">not made by VAN</span></span>'
-        h += '<div class="k-cap">' + l.packKg + ' ' + u + ' ' + (u === 'L' || l.packKg === 1 ? 'pack' : 'bag') + '</div></div><div class="nc-qty"><div class="k-fig nc-big">' + fmtQty(q) + '</div><div class="k-cap">' + (Math.round(q * l.packKg * 10) / 10) + ' ' + u + ' total</div>'
+        h += '<div class="k-cap">' + (l.grade ? esc(l.grade) + (l.split ? ' (' + esc(l.split) + ')' : '') + ' · ' : '') + l.packKg + ' ' + u + ' ' + (u === 'L' || l.packKg === 1 ? 'pack' : 'bag') + '</div></div><div class="nc-qty"><div class="k-fig nc-big">' + fmtQty(q) + '</div><div class="k-cap">' + (Math.round(q * l.packKg * 10) / 10) + ' ' + u + ' total</div>'
         if (l.soilBumpQtyPerAcre > 0) h += '<div class="k-cap nc-up">+' + fmtQty(l.soilBumpQty) + ' ' + soilWord + '</div>'
         if (l.soilBumpQtyPerAcre < 0) h += '<div class="k-cap nc-down">−' + fmtQty(-l.soilBumpQty) + ' ' + soilWord + ', where the reading is healthy</div>'
         if (l.swapQtyPerAcre > 0.001) h += '<div class="k-cap nc-down">+' + fmtQty(l.swapQty) + '. Nitrogen moved here</div>'
@@ -438,17 +439,17 @@
           var q = shownQty(l)
           if (q <= 0.001) return
           if (!l.slug) { unpriced.push({ product: l.product, why: 'A commodity input VAN does not sell. Buy it at the market rate.' }); return }
-          if (l.price == null) { unpriced.push({ product: l.product, why: l.noPrice }); return }
+          if (l.price == null) { unpriced.push({ product: l.product, grade: l.grade, why: l.noPrice }); return }
           var line = q * l.price
           total += line
-          priced.push({ product: l.product, qty: q, line: line })
+          priced.push({ product: l.product, grade: l.grade, qty: q, line: line })
         })
         h += '<div class="k-card nc-costbox"><div class="k-row k-row--between"><div><span class="k-eyebrow">' + esc(D.priceSource.label) + '</span><div class="k-fig nc-total">Rs ' + Math.round(total).toLocaleString() + '</div><div class="k-cap">for ' + plural(a) + ' · VAN brands in this plan</div></div><button type="button" class="btn btn--small btn--ghost" data-k="hide">Hide</button></div><div class="nc-priced">'
-        priced.forEach(function (c) { h += '<div class="k-row k-row--between k-small"><span>' + esc(shownName(c.product)) + ' <span class="k-cap">× ' + fmtQty(c.qty) + '</span></span><span class="k-fig">' + Math.round(c.line).toLocaleString() + '</span></div>' })
+        priced.forEach(function (c) { h += '<div class="k-row k-row--between k-small"><span>' + esc(named(c)) + ' <span class="k-cap">× ' + fmtQty(c.qty) + '</span></span><span class="k-fig">' + Math.round(c.line).toLocaleString() + '</span></div>' })
         h += '</div><p class="k-cap" data-price-note>This cost is for the amount used on the field. Where the plan says half a bag, 1 bag covers 2 acres.</p>'
         if (unpriced.length) {
           h += '<div class="nc-unpriced"><div class="k-cap k-b k-upper">Not in that total</div>'
-          unpriced.forEach(function (u) { h += '<div class="k-cap">' + esc(shownName(u.product)) + '. ' + esc(u.why) + '</div>' })
+          unpriced.forEach(function (u) { h += '<div class="k-cap">' + esc(named(u)) + '. ' + esc(u.why) + '</div>' })
           h += '</div>'
         }
         h += '<p class="k-cap">Prices are valid from ' + esc(D.priceSource.window) + '. ' + esc(D.priceSource.note) + '</p></div>'

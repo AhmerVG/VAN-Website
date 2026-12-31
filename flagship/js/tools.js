@@ -127,6 +127,21 @@
     return { lines: lines, bands: bands, nutrientKg: nutrientKg, nutrients: nutrients, adjusted: Object.keys(bumps).length > 0 || swaps.length > 0 };
   }
 
+  /* The grade or form of a product in 1 plan, read from the plan's rows. With 2 forms, the amount of each per acre. */
+  var FORMS = ['Foliar grade', 'Fertigation grade', '6:32 grade', 'Granules', 'Soluble powder', 'Powder'];
+  function formText(P, product) {
+    var sum = {}, names = [];
+    P.rows.forEach(function (r) {
+      var f = String(r.analysis).split(' · ')[0];
+      if (r.product !== product || FORMS.indexOf(f) < 0) return;
+      if (names.indexOf(f) < 0) { names.push(f); sum[f] = 0; }
+      sum[f] += r.units * (r.size || 0);
+    });
+    if (!names.length) return (P.forms || {})[product] || '';
+    if (names.length < 2) return names[0];
+    return 'per acre: ' + names.map(function (f) { return Math.round(sum[f] * 100) / 100 + ' kg ' + f.toLowerCase(); }).join(', ');
+  }
+
   /* The published plan added up per product (season.ts, buildList). */
   function shoppingList(slug, acres) {
     var map = {}, order = [];
@@ -627,7 +642,7 @@
 
     function waText(P, res, tl) {
       var a = state.acres, lines = ['Hello VAN. My ' + P.inline + ' plan for ' + fmtInt(a) + ' acre' + (a > 1 ? 's' : '') + ':'];
-      res.lines.forEach(function (l) { lines.push('• ' + l.name + ': your field needs ' + group(l.total) + ' ' + l.unit + '. Buy ' + group(fmtCreator(toBuy(l.shown))) + ' ' + l.word + (toBuy(l.shown) > 1 ? 's' : '') + ' of ' + l.packKg + ' ' + l.unit + ' each.'); });
+      res.lines.forEach(function (l) { lines.push('• ' + l.name + (formText(P, l.product) ? ' (' + formText(P, l.product) + ')' : '') + ': your field needs ' + group(l.total) + ' ' + l.unit + '. Buy ' + group(fmtCreator(toBuy(l.shown))) + ' ' + l.word + (toBuy(l.shown) > 1 ? 's' : '') + ' of ' + l.packKg + ' ' + l.unit + ' each.'); });
       var d = districtByAny(state.district);
       if (d) lines.push('My district: ' + d.name + '.');
       var keys = E.inputs.filter(function (p) { return state.readings[p] !== undefined; });
@@ -672,7 +687,7 @@
           if (l.bumpPerAcre < 0) notes.push('<span class="chg chg--down">This product has ' + kg(l.bumpQty) + ' less because of your soil readings.</span>');
           if (l.swapPerAcre > 0.001) notes.push('<span class="chg chg--up">This product has ' + kg(l.swapQty) + ' more because it now carries the nitrogen moved from urea.</span>');
           if (l.swapPerAcre < -0.001) notes.push('<span class="chg chg--down">This product has ' + kg(l.swapQty) + ' less because its nitrogen moved to Vital Urea.</span>');
-          return '<div class="lrow' + (notes.length ? ' is-changed' : '') + '" role="row"><span role="cell" class="lrow__p">' + (l.slug ? '<img class="lrow__img" src="img/packs/' + l.slug + '.webp?v=' + (l.slug === 'v-germinator-pro' ? 3 : 2) + '" alt="" loading="lazy" width="40" height="56">' : '<span class="lrow__img lrow__img--none" aria-hidden="true"></span>') + '<b>' + esc(l.name) + '</b>' + (l.slug ? '' : '<span class="tag tag--grey">not made by VAN</span>') + '<span class="lrow__pack">' + l.packKg + ' ' + l.unit + ' ' + l.word + '</span>' + notes.join('') + '</span>' +
+          return '<div class="lrow' + (notes.length ? ' is-changed' : '') + '" role="row"><span role="cell" class="lrow__p">' + (l.slug ? '<img class="lrow__img" src="img/packs/' + l.slug + '.webp?v=' + (l.slug === 'v-germinator-pro' ? 3 : 2) + '" alt="" loading="lazy" width="40" height="56">' : '<span class="lrow__img lrow__img--none" aria-hidden="true"></span>') + '<b>' + esc(l.name) + '</b>' + (l.slug ? '' : '<span class="tag tag--grey">not made by VAN</span>') + '<span class="lrow__pack">' + (formText(P, l.product) ? esc(formText(P, l.product)) + ' · ' : '') + l.packKg + ' ' + l.unit + ' ' + l.word + '</span>' + notes.join('') + '</span>' +
             '<span role="cell" class="fig lrow__t">' + group(l.total) + ' ' + l.unit + '</span><span role="cell" class="fig lrow__q">' + group(fmtCreator(toBuy(l.shown))) + '</span></div>';
         }).join('') + '</div>' +
         '<p class="lnote">The total weight or volume is the amount your field needs. The number of bags or packs to buy is that amount rounded up to the next half bag or half pack.</p></section>';

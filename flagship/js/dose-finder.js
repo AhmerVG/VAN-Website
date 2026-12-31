@@ -112,9 +112,9 @@
         if (r.basis === 'per200L') spray = true; else if (r.water100) w100 = true; else { var m = /spray[^0-9]*?(\d+(?:\.\d+)?)\s*(ml|L) per 100 L of water/i.exec(r.method); if (m && r.measure === 'L' && Math.abs((m[2] === 'ml' ? m[1] / 1000 : +m[1]) - r.units * r.size) < 1e-9) w100 = true; } // note only where the rate in 100 L equals the dose per acre (round 2 fault 2)
         if (r.unitsHi) hasRange = true;
         lines.push(r);
-        var k = r.size + '|' + r.measure + '|' + r.unit; totals[k] = totals[k] || { r: r, lo: 0, hi: 0 };
+        var k = r.size + '|' + r.measure + '|' + r.unit + (r.grade ? '|' + r.grade : ''); totals[k] = totals[k] || { r: r, lo: 0, hi: 0 };
         totals[k].lo += r.units * a; totals[k].hi += (r.unitsHi || r.units) * a;
-        msg.push(r.stage + ': ' + qtyPlain(r, a));
+        msg.push(r.stage + ': ' + qtyPlain(r, a) + (r.grade ? ', ' + r.grade : ''));
       });
       var title = (prod.title || prod.name) + ' on ' + cropName + ', ' + num(a) + (a === 1 ? ' acre' : ' acres');
       var h = '<div class="df-card"><h3 class="df-title">' + esc(title) + '</h3>';
@@ -123,19 +123,19 @@
       if (age) h += '<p class="df-note">Date palm doses depend on the age of the palms. Use the line for your palms’ age.</p>';
       if (!age && lines.length > 1) {
         h += '<p class="df-total">Total for ' + num(a) + (a === 1 ? ' acre' : ' acres') + ': ' + Object.keys(totals).map(function (k) {
-          var t = totals[k]; return t.hi !== t.lo ? '<b>' + count(t.lo, a) + ' to ' + count(t.hi, a) + '</b> ' + esc(word(t.r, t.hi, a)) : '<b>' + count(t.lo, a) + '</b> ' + esc(word(t.r, t.lo, a));
+          var t = totals[k]; var g = t.r.grade ? ' (' + esc(t.r.grade) + ')' : ''; return t.hi !== t.lo ? '<b>' + count(t.lo, a) + ' to ' + count(t.hi, a) + '</b> ' + esc(word(t.r, t.hi, a)) + g : '<b>' + count(t.lo, a) + '</b> ' + esc(word(t.r, t.lo, a)) + g;
         }).join(' and ') + '</p>';
       }
       h += '<ol class="df-lines">' + lines.map(function (r) {
         return '<li class="df-line"><span class="df-when">' + esc(r.stage) + '</span>' +
           '<span class="df-dose"><span class="df-lab">Dose per acre</span> ' + esc(doseText(r)) + '</span>' +
           '<span class="df-meth"><span class="df-lab">How to apply</span> ' + esc(r.method) + '</span>' +
-          '<span class="df-qty"><span class="df-lab">For your acres</span> ' + qtyText(r, a) + '</span></li>';
+          '<span class="df-qty"><span class="df-lab">For your acres</span> ' + qtyText(r, a) + (r.grade ? ' · ' + esc(r.grade) : '') + '</span></li>';
       }).join('') + '</ol>';
       if (spray) h += '<p class="df-note">The spray dose is for 1 acre. Mix it in 1 tank of 200 litres of water. If you use more water, keep the same dose.</p>'; // Tahir, 5 Dec 2026: more water mixes the same dose
       if (w100) h += '<p class="df-note">The spray dose is for 1 acre. Mix it in at least 100 litres of water. If you use more water, keep the same dose.</p>';
       if (plant.length) h += '<div class="df-plant"><p class="df-note">These doses are for each plant, so the finder does not count bags for them. Send VAN your number of trees per acre and your row spacing. VAN will work out the quantity for your orchard.</p><ul>' +
-        plant.map(function (r) { return '<li><b>' + esc(doseText(r)) + '</b> · ' + esc(r.stage) + ' · ' + esc(r.method) + '</li>'; }).join('') + '</ul>' +
+        plant.map(function (r) { return '<li><b>' + esc(doseText(r)) + '</b> · ' + esc(r.stage) + ' · ' + esc(r.method) + (r.grade ? ' · ' + esc(r.grade) : '') + '</li>'; }).join('') + '</ul>' +
         '<a class="df-btn df-btn--wa" target="_blank" rel="noopener" href="' + wa('Hello VAN. Please work out the ' + prod.name + ' dose for my ' + cropName + ' orchard. Number of trees per acre and row spacing:') + '">Send your tree count to VAN</a></div>';
       // a result in which no pack has a price shows no "Show price" button, and says so without a press (rows CF-10, HP-9, FP10, SOP9; build note 4)
       var noPrice = lines.length && lines.every(function (r) { return r.noPrice; });
