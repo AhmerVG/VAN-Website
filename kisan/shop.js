@@ -228,28 +228,33 @@
   /* the مشورہ کارڈ: the answer as a picture with his shop's name, made in his own phone. WhatsApp gets the picture where the phone allows it, the words where it does not. */
   var veil = $('c-veil'), cardBlob = null, cardText = '', save = $('c-csave');
   var quote = function (t) { return '"' + t + '"' };
-  function wrap(ctx, text, maxW) { var out = [], line = ''; text.split(' ').forEach(function (w) { var t = line ? line + ' ' + w : w; if (line && ctx.measureText(t).width > maxW) { out.push(line); line = w } else line = t }); if (line) out.push(line); return out }
-  function drawCard(q, s) {
-    var W = 1080, H = 1350, c = D.createElement('canvas'), x = c.getContext('2d'), F = "Nast,'Noto Nastaliq Urdu',serif", R0 = W - 90, mw = W - 180, y;
-    c.width = W; c.height = H; x.direction = 'rtl'; x.textBaseline = 'middle';
-    x.fillStyle = '#fffaf0'; x.fillRect(0, 0, W, H); x.fillStyle = '#0d5994'; x.fillRect(0, 0, W, 300); x.fillStyle = '#f2c230'; x.fillRect(0, 300, W, 16);
-    var name = shopName(), z = 130; x.textAlign = 'center'; do { x.font = '700 ' + z + 'px ' + F; z -= 6 } while (x.measureText(name).width > W - 120 && z > 50);
-    x.fillStyle = '#062f52'; x.fillText(name, W / 2 + 5, 158); x.fillStyle = '#ffe27a'; x.fillText(name, W / 2, 152);
-    x.textAlign = 'right'; y = 316 + 70 * s;
-    var block = function (label, text, size, color, bold) {
-      x.font = '400 ' + Math.round(34 * s) + 'px ' + F; x.fillStyle = '#4a6070'; x.fillText(label, R0, y); y += 124 * s;
-      x.font = (bold ? '700 ' : '400 ') + Math.round(size * s) + 'px ' + F; x.fillStyle = color;
-      wrap(x, text, mw).forEach(function (l) { x.fillText(l, R0, y); y += size * s * 2 }); y += 26 * s;
-    };
-    x.font = '700 ' + Math.round(40 * s) + 'px ' + F; x.fillStyle = '#0d5994'; x.fillText(say.prodl + ': ' + q.n, R0, y); y += 88 * s;
-    block(say.cq, quote(q.q), 50, '#13293a'); block(say.ca, q.a, 54, '#0d5994', true);
-    x.font = '400 ' + Math.round(44 * s) + 'px ' + F; x.fillStyle = '#13293a'; y -= 40 * s; wrap(x, q.w, mw).forEach(function (l) { x.fillText(l, R0, y); y += 44 * s * 2 });
-    x.fillStyle = '#f2c230'; x.fillRect(90, H - 122, mw, 6); x.font = '400 34px ' + F; x.fillStyle = '#4a6070'; x.textAlign = 'center'; x.fillText(say.cfoot, W / 2, H - 66);
-    return { c: c, over: y > H - 150 };
+  /* the width of each word is measured once and scaled; the picture is then drawn once. Measuring and drawing at many sizes took 6 seconds the first time. */
+  var CF = "Nast,'Noto Nastaliq Urdu',serif", mctx = null, widths = {};
+  function wid(word, bold) { var k = (bold ? 'b' : 'n') + word; if (!(k in widths)) { mctx = mctx || D.createElement('canvas').getContext('2d'); var f = (bold ? '700 ' : '400 ') + '50px ' + CF; if (mctx.font !== f) mctx.font = f; widths[k] = mctx.measureText(word).width / 50 } return widths[k] }
+  function wrap(text, size, bold, maxW) { var out = [], line = '', lw = 0, sp = wid(' ', bold) * size; text.split(' ').forEach(function (w) { var x = wid(w, bold) * size; if (line && lw + sp + x > maxW) { out.push(line); line = w; lw = x } else { line = line ? line + ' ' + w : w; lw += (lw ? sp : 0) + x } }); if (line) out.push(line); return out }
+  function layout(q, s, mw) {
+    var y = 316 + 70 * s, L = [], put = function (t, size, color, bold) { L.push([t, y, Math.round(size), color, bold]) };
+    var block = function (label, text, size, color, bold) { put(label, 34 * s, '#4a6070'); y += 124 * s; wrap(text, size * s, bold, mw).forEach(function (l) { put(l, size * s, color, bold); y += size * s * 2 }); y += 26 * s };
+    put(say.prodl + ': ' + q.n, 40 * s, '#0d5994', true); y += 88 * s; block(say.cq, quote(q.q), 50, '#13293a'); block(say.ca, q.a, 54, '#0d5994', true);
+    y -= 40 * s; wrap(q.w, 44 * s, false, mw).forEach(function (l) { put(l, 44 * s, '#13293a'); y += 88 * s });
+    return { lines: L, over: y > 1350 - 150 };
   }
+  function drawCard(q) {
+    var W = 1080, H = 1350, mw = W - 180, s = 1.36, l; do { s -= .06; l = layout(q, s, mw) } while (l.over && s > .55);
+    var c = D.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H; x.direction = 'rtl'; x.textBaseline = 'middle';
+    x.fillStyle = '#fffaf0'; x.fillRect(0, 0, W, H); x.fillStyle = '#0d5994'; x.fillRect(0, 0, W, 300); x.fillStyle = '#f2c230'; x.fillRect(0, 300, W, 16);
+    var name = shopName(), z = Math.max(44, Math.min(130, Math.floor((W - 120) / wid(name, true)))); x.textAlign = 'center'; x.font = '700 ' + z + 'px ' + CF;
+    x.fillStyle = '#062f52'; x.fillText(name, W / 2 + 5, 158, W - 120); x.fillStyle = '#ffe27a'; x.fillText(name, W / 2, 152, W - 120); x.textAlign = 'right';
+    l.lines.forEach(function (a) { x.font = (a[4] ? '700 ' : '400 ') + a[2] + 'px ' + CF; x.fillStyle = a[3]; x.fillText(a[0], W - 90, a[1], mw) });
+    x.fillStyle = '#f2c230'; x.fillRect(90, H - 122, mw, 6); x.font = '400 34px ' + CF; x.fillStyle = '#4a6070'; x.textAlign = 'center'; x.fillText(say.cfoot, W / 2, H - 66);
+    return c;
+  }
+  /* the green button waits until the picture is ready, so the picture is what goes. If it cannot be made, the button opens and the words go. */
+  var cwa = $('c-cwa'), cwaT = cwa.lastElementChild.textContent, job = 0;
+  function cardReady(on) { cwa.disabled = !on; cwa.lastElementChild.textContent = on ? cwaT : say.making || cwaT }
   function makeCard(q) {
-    cardBlob = null; save.hidden = true;
-    var go1 = function () { var s = 1.36, r; do { s -= .06; r = drawCard(q, s) } while (r.over && s > .55); try { r.c.toBlob(function (b) { cardBlob = b; if (b) { if (save.dataset.u) URL.revokeObjectURL(save.dataset.u); save.dataset.u = save.href = URL.createObjectURL(b); save.hidden = false } }, 'image/png') } catch (e) {} };
+    var me = ++job; cardBlob = null; save.hidden = true; cardReady(false); setTimeout(function () { if (me === job) cardReady(true) }, 12000);
+    var go1 = function () { setTimeout(function () { if (me !== job) return; try { drawCard(q).toBlob(function (b) { if (me !== job) return; cardBlob = b; if (b) { if (save.dataset.u) URL.revokeObjectURL(save.dataset.u); save.dataset.u = save.href = URL.createObjectURL(b); save.hidden = false } cardReady(true) }, 'image/png') } catch (e) { cardReady(true) } }, 60) };
     if (D.fonts && D.fonts.load) D.fonts.load('700 60px Nast', q.q + shopName()).then(go1, go1); else go1();
   }
   function shutCard(back) { if (veil.hidden) return; veil.hidden = true; $('c-mk').focus({ preventScroll: true }); if (!back) history.back() }
