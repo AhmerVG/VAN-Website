@@ -16,7 +16,7 @@
   var count = reader.querySelector('.count'), say = reader.querySelector('.say');
   var fullBtn = reader.querySelector('.full'), shutBtn = reader.querySelector('.shut');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var cur = 0;
+  var cur = Math.min(Math.max(+window.BAATPOS || 0, 0), pages.length - 1);
   var anim = null;      /* the page turn now running */
   var cache = {};
   var retry = reader.querySelector('.retry');
