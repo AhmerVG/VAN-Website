@@ -283,6 +283,9 @@
     var h = ''
     if (st) {
       var due = rowsDue(slug, st.stage)
+      // Tahir, 31 Dec 2026: the last urea goes in no later than the second irrigation (80 to 90 days in Punjab), so the tool stops listing it after day 90
+      var ureaOver = slug === 'wheat' && das > 90 && due.some(function (r) { return r.product === 'Urea' })
+      if (ureaOver) due = due.filter(function (r) { return r.product !== 'Urea' })
       var nextIso = st.nextAt !== null ? addDays(sown.iso, st.nextAt) : null
       h += '<div class="sw-now-grid"><div>'
       h += '<div class="sw-row"><span class="k-tag k-tag--green">Stage ' + st.index + ' of ' + st.total + '</span><span class="sw-cap">day ' + das + ' ' + SW.after + '</span></div>'
@@ -301,6 +304,8 @@
             '<span class="sw-due__t"><b' + (r.commodity ? ' class="sw-commodity"' : '') + '>' + esc(r.product) + '</b><span class="sw-cap sw-block">' + esc(r.label) + ' · ' + esc(r.method) + '</span></span></li>'
         }).join('') + '</ul>'
         h += '<p class="sw-cap sw-mt-s">These are the rows of VAN’s published ' + esc(cropName) + ' plan for this stage.</p>'
+        if (ureaOver) h += '<p class="sw-small sw-mt-s">Urea is not listed any more. The last urea is given no later than the second irrigation, which in Punjab comes by about day 90.</p>'
+        else if (slug === 'wheat' && st.stage === 'Grand Growth' && due.some(function (r) { return r.product === 'Urea' })) h += '<p class="sw-small sw-mt-s">Give the last urea no later than the second irrigation. In Punjab that is about 80 to 90 days after sowing. In lower Sindh it comes earlier, before the ear is out.</p>'
       }
       h += '<div class="sw-row sw-mt"><a class="btn btn--small btn--amber" href="#list">Turn this into bags for my acres →</a><a class="btn btn--small btn--ghost" href="#programme">See the whole season →</a></div>'
       h += '</div></div>'
