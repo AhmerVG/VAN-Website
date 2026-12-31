@@ -2,14 +2,14 @@
 (function(){'use strict';
 var D=document,R=D.documentElement,B=D.body,KEY='van-baat',door=B.dataset.door,kind=B.dataset.kind,id=B.dataset.id;
 var MEM=null;
-function load(){if(MEM)return MEM;var m={prov:'',crop:'',read:[],open:0,seen:'',book:'',pos:'',shop:'',me:'',dist:'',sent:0};
+function load(){if(MEM)return MEM;var m={prov:'',crop:'',read:[],open:0,seen:'',book:'',pos:'',shop:'',me:'',dist:'',sent:0,lifted:0,went:[],quiet:0};
   try{var o=JSON.parse(localStorage.getItem(KEY));if(o)for(var k in m)if(typeof o[k]===typeof m[k]&&Array.isArray(o[k])===Array.isArray(m[k]))m[k]=o[k]}catch(e){}
   if(!/^(punjab|sindh|kpk|balochistan)$/.test(m.prov))m.prov='';return m}
 var m=load();
 /* a shop or farmer page opened inside the product window takes the full screen again */
 try{if(parent!==window&&parent.document.body.dataset.kind==='book'){parent.location.href=location.href;return}}catch(e){}
 /* reads again before writing, so 2 open pages never wipe each other's memory */
-function keep(k,v){m=load();if(k==='read'){if(m.read.indexOf(v)<0)m.read.push(v)}else m[k]=v;try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){MEM=m}}
+function keep(k,v){m=load();if(k==='read'||k==='went'){if(m[k].indexOf(v)<0)m[k].push(v)}else m[k]=v;try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){MEM=m}}
 function all(s,r){return [].slice.call((r||D).querySelectorAll(s))}
 function one(s){return D.querySelector(s)}
 
@@ -34,7 +34,7 @@ function shutSheet(pop){if(!sheet)return;sheet.remove();sheet=null;R.classList.r
 /* the history step is added only when the list is on the screen, so Back always closes exactly 1 list */
 function openSheet(k,b){if(sheet&&sheet.dataset.k===k)return shutSheet();if(wait)return;
   opener=b;wait=1;lists(function(){if(!wait)return;wait=0;if(sheet)sheet.remove();else history.pushState({sheet:1},'');var V=window.VANB;m=load();sheet=D.createElement('div');sheet.className='sheet';sheet.dataset.k=k;sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label',V.t[k]);
-    sheet.innerHTML='<div class="veil"></div><div class="pane"><div class="ph"><h2>'+V.t[k]+'</h2><button type="button" class="x" aria-label="Close">&times;</button></div><div class="pb">'+draw(k)+'</div></div>';B.appendChild(sheet);R.classList.add('sheeted');
+    sheet.innerHTML='<div class="veil"></div><div class="pane"><div class="ph"><h2>'+V.t[k]+'</h2><button type="button" class="x" aria-label="بند کریں">&times;</button></div><div class="pb">'+draw(k)+'</div></div>';B.appendChild(sheet);R.classList.add('sheeted');
     all('.thumb [data-sheet]').forEach(function(x){x.setAttribute('aria-expanded',String(x.dataset.sheet===k))});
     sheet.querySelector('.x').focus({preventScroll:true});
     sheet.addEventListener('click',function(e){var c=e.target;if(c.className==='veil'||c.className==='x')shutSheet();
@@ -44,51 +44,27 @@ function openSheet(k,b){if(sheet&&sheet.dataset.k===k)return shutSheet();if(wait
       all('[data-i]',sheet).forEach(function(e){var i=+e.dataset.i,s=ok?ok[i]:(k==='khad'||i<8);e.hidden=!s;if(s)n++});if(all8)all8.hidden=!!q;
       all('section',sheet).forEach(function(s){s.hidden=!s.querySelector('[data-i]:not([hidden])')});sheet.querySelector('.nof').hidden=n>0})},function(){location.href=b.href})}
 D.addEventListener('click',function(e){var b=e.target.closest('[data-sheet]');if(b&&!b.closest('.sheet')){e.preventDefault();openSheet(b.dataset.sheet,b)}
-  var h=e.target.closest('[data-homebar]');if(h&&kind==='home'){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}});
+  var h=e.target.closest('[data-homebar],[data-out]');if(h&&kind==='home'){e.preventDefault();if(R.classList.contains('in'))location.hash='shop';else scrollTo({top:0,behavior:'smooth'})}});
 D.addEventListener('keydown',function(e){if(!sheet)return;if(e.key==='Escape')shutSheet();if(e.key==='Tab'){var f=all('a[href],button,input,summary',sheet).filter(function(x){return x.offsetParent}),i=f.indexOf(D.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 addEventListener('popstate',function(){wait=0;if(sheet)shutSheet(true)});
 
-/* ---- the shop's own name: on the sign, and under what he sends ---- */
-function sign(){all('[data-name] span').forEach(function(s){if(!s.dataset.empty)s.dataset.empty=s.textContent;s.textContent=m.shop||s.dataset.empty;s.parentNode.classList.toggle('named',!!m.shop);s.parentNode.classList.toggle('long',m.shop.length>15)})}
-D.addEventListener('click',function(e){var b=e.target.closest('[data-name]');if(!b||b.querySelector('input'))return;var s=b.querySelector('span'),f=D.createElement('form'),i=D.createElement('input'),ok=D.createElement('button');f.className='plate nameform';i.value=m.shop;i.maxLength=26;i.placeholder=s.dataset.empty;i.setAttribute('aria-label',s.dataset.empty);ok.textContent='✓';ok.setAttribute('aria-label','OK');f.appendChild(i);f.appendChild(ok);b.hidden=true;b.parentNode.insertBefore(f,b);i.focus();
+/* ---- the shop's own name: painted on the sign, carried on the strip of every dealer page, in the headings and under what he sends ---- */
+var latin=function(s){return /[A-Za-z]/.test(s)&&!/[\u0600-\u06ff]/.test(s)},iso=function(s){return'\u2068'+s+'\u2069'};
+function fit(){var b=one('.sname'),s=b&&b.querySelector('.nm');if(!s||!b.clientWidth)return;var max=parseFloat(getComputedStyle(b).getPropertyValue('--max'))||64,z=max;s.style.fontSize=z+'px';while(z>18&&s.scrollWidth>b.clientWidth-28){z-=2;s.style.fontSize=z+'px'}}
+function paintName(x,ghost){var s=one('.sname .nm');if(!s)return;var b=one('.sname');if(!s.dataset.empty)s.dataset.empty=s.textContent;s.textContent=x||ghost||s.dataset.empty;b.classList.toggle('named',!!x);b.classList.toggle('ghost',!x&&!!ghost);s.classList.toggle('lat',latin(s.textContent));fit()}
+function sign(){if(door!=='d')return;m=load();paintName(m.shop);
+  all('[data-nm]').forEach(function(s){if(!s.dataset.empty)s.dataset.empty=s.textContent;s.textContent=m.shop||s.dataset.empty;s.classList.toggle('lat',latin(s.textContent));s.classList.toggle('long',s.textContent.length>20);s.parentNode.classList.toggle('named',!!m.shop)});
+  all('[data-t]').forEach(function(s){if(s.dataset.empty===undefined)s.dataset.empty=s.textContent;s.textContent=m.shop?s.dataset.t.replace('{shop}',function(){return iso(m.shop)}):s.dataset.empty});if(window.VANS&&VANS.onsign)VANS.onsign()}
+D.addEventListener('click',function(e){var b=e.target.closest('[data-name]');if(!b)return;var s=b.querySelector('span'),f=D.createElement('form'),i=D.createElement('input'),ok=D.createElement('button');f.className='nameform';i.value=m.shop;i.maxLength=40;i.placeholder=s.dataset.empty||'';i.setAttribute('aria-label',i.placeholder);ok.textContent='✓';ok.setAttribute('aria-label','OK');f.appendChild(i);f.appendChild(ok);b.hidden=true;b.parentNode.insertBefore(f,b);i.focus();
   var end=function(){if(!f.isConnected)return;keep('shop',i.value.replace(/\s+/g,' ').trim());f.remove();b.hidden=false;sign();all('form [name=shop]').forEach(function(j){j.value=m.shop;j.dispatchEvent(new Event('input',{bubbles:true}))})};
   f.addEventListener('submit',function(x){x.preventDefault();end()});i.addEventListener('blur',function(){setTimeout(end,150)})});
-if(door==='d'){sign();D.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me/"]');if(!a)return;if(!a.dataset.h)a.dataset.h=a.href;a.href=a.dataset.h+(m.shop?encodeURIComponent('\n'+m.shop):'')},true)}
+if(door==='d'){sign();addEventListener('resize',fit);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);D.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me/"]');if(!a)return;if(!a.dataset.h)a.dataset.h=a.href;a.href=a.dataset.h+(m.shop?encodeURIComponent('\n'+m.shop):'')},true)}
 
 /* clears everything this phone holds for the 2 corners */
-D.addEventListener('click',function(e){if(!e.target.closest('[data-wipe]'))return;try{localStorage.removeItem(KEY);sessionStorage.removeItem('van-baat-d');sessionStorage.removeItem('van-baat-f')}catch(x){}location.reload()});
+D.addEventListener('click',function(e){if(!e.target.closest('[data-wipe]'))return;try{localStorage.removeItem(KEY);sessionStorage.removeItem('van-baat-d');sessionStorage.removeItem('van-lift');sessionStorage.removeItem('van-back');sessionStorage.removeItem('van-all');sessionStorage.removeItem('van-baat-f')}catch(x){}location.reload()});
 
-/* ---- the 5 places ---- */
-if(kind==='inside'){
-  var say=JSON.parse(one('#say').textContent),P5=all('.place'),VAN='923005003041',pick=function(k){var b=one('[data-opts="'+k+'"] [aria-pressed=true]');return b?b.textContent:''},val=function(k){var t=one('[data-text="'+k+'"]');return t?t.value.trim():''},cs=0;
-  var fill=function(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]||'____'})},wa=function(n,t){window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t),'_blank','noopener')};
-  var who=function(){return m.me+' · '+m.shop+' · '+m.dist};
-  /* the back room is not open yet: it is a window over the place he is in. Back or × closes it. */
-  var room=function(on){if(pop.classList.contains('on')===on)return;pop.classList.toggle('on',on);R.classList.toggle('sheeted',on);if(on)pop.querySelector('.x').focus({preventScroll:true});else{var r=one('[data-rail=back]');if(r)r.focus({preventScroll:true})}};
-  var go=function(e){var h=location.hash.slice(1);room(h==='back');if(h==='back'){came=e?1:0;h=last}var k=P5.some(function(p){return p.id===h})?h:'counter',same=k===last&&e&&(location.hash==='#back'||/#back$/.test(e.oldURL||''));last=k;P5.forEach(function(p){p.hidden=p.id!==k});
-    all('[data-rail]').forEach(function(a){if(a.dataset.rail===k)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});all('[data-view]').forEach(function(i){i.classList.toggle('on',i.dataset.view===k)});
-    if(h&&!same)scrollTo({top:0,behavior:'instant'});paint5()};
-  var form=one('[data-join]'),pop=one('#back'),popform=one('form[data-back]'),last='counter',came=0,forms=[form,popform].concat(all('form[data-gate]')),asks=function(){return fill(say.askmsg,{shop:m.shop?fill(say.fromshop,{shop:m.shop}):say.noshop,q:pick('askq')})},got=function(form){return{me:form.me.value.trim(),shop:form.shop.value.trim(),dist:form.dist.value.trim()}};
-  var paint5=function(){var ok=!!(m.sent&&m.me&&m.shop&&m.dist);all('[data-gate]').forEach(function(g){g.hidden=ok;g.nextElementSibling.hidden=!ok;g.nextElementSibling.disabled=false});
-    one('[data-preview=wall]').textContent=asks();one('[data-preview=join]').textContent=fill(say.joinmsg,got(form))};
-  var showCase=function(){var c=window.VANB.case,x=c[(Math.floor(Date.now()/6048e5)+cs)%c.length];one('.cn').textContent=x[1];one('.cq').textContent=x[2];var a=one('.ca');a.hidden=true;a.querySelector('p').textContent=x[3];a.querySelector('a').href='khad/'+x[0]+'.html';one('[data-show]').hidden=false;one('[data-case]').hidden=false;one('[data-send=friend]').hidden=false};
-  form.addEventListener('input',paint5);forms.forEach(function(f){f.addEventListener('input',function(){var g=got(f);if(g.me&&g.shop&&g.dist)f.querySelector('.need').hidden=true})});
-  /* the same 3 fields stand at the door and at places 3, 4 and 5. Only the door opens WhatsApp; the others just save. */
-  forms.forEach(function(f){['me','shop','dist'].forEach(function(k){f[k].value=m[k]});f.querySelector('button[disabled]').disabled=false;
-    f.addEventListener('submit',function(e){e.preventDefault();var g=got(f),no=f.querySelector('.need');if(!g.me||!g.shop||!g.dist){no.hidden=false;return}no.hidden=true;if(f===popform&&!pick('who')){f.querySelector('.pickone').hidden=false;return}
-      ['me','shop','dist'].forEach(function(k){keep(k,g[k]);forms.forEach(function(x){x[k].value=g[k]})});keep('sent',1);m=load();sign();if(f===form)wa(VAN,fill(say.joinmsg,g));if(f===popform){var th=f.querySelector('.thanks');th.hidden=false;th.scrollIntoView({block:'end'});wa(VAN,fill(say.backmsg,{me:g.me,shop:g.shop,dist:g.dist,who:pick('who')}))}if(f!==popform)one('#join .thanks').hidden=false;paint5()})});
-  D.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
-    if(b.parentNode.dataset.opts){all('button',b.parentNode).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});all('.pickone').forEach(function(x){x.hidden=true});paint5()}
-    else if('show' in d){b.hidden=true;one('.ca').hidden=false}
-    else if('other' in d){cs++;showCase()}
-    else if(d.send){m=load();if(d.send==='wall')wa('',asks());
-      else if(d.send==='friend')wa('',one('.cn').textContent+': '+one('.cq').textContent+'\nhttps://www.van.com.pk/dukan/andar.html#table');
-      else if(d.send==='table')wa(VAN,(one('.cq').textContent?one('.cn').textContent+': '+one('.cq').textContent+'\n':'')+(val('table')||say.byvoice)+'\n'+who());
-      else if(d.send==='box'&&!pick('about'))one('#box .pickone').hidden=false;
-      else if(d.send==='box')wa(VAN,pick('about')+': '+(val('box')||say.byvoice)+'\n'+who());}});
-  var shutPop=function(){if(came)history.back();else{history.replaceState(null,'','#'+last);go()}};
-  D.addEventListener('click',function(e){if(e.target.closest('[data-shutpop]'))shutPop()});D.addEventListener('keydown',function(e){if(!pop.classList.contains('on'))return;if(e.key==='Escape')shutPop();if(e.key==='Tab'){var f=all('button,input',pop).filter(function(x){return x.offsetParent&&!x.disabled}),i=f.indexOf(D.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
-  R.classList.add('js5');addEventListener('hashchange',go);addEventListener('load',function(){setTimeout(function(){scrollTo({top:0,behavior:'instant'})},0)});lists(showCase);go();return}
+/* ---- the dealer's shop (shop.js) uses the same memory and the same name ---- */
+if(door==='d'&&kind==='home')window.VANS={keep:keep,load:load,all:all,one:one,sign:sign,onsign:null};
 
 /* inside pages: remember what was opened, and a talk as read when its last slide is reached */
 if(kind==='talk'){keep('open',+id);
@@ -168,5 +144,5 @@ one('#find').addEventListener('input',function(e){S.q=e.target.value;sift()});
 /* coming back to this page keeps the tab and the words he had typed */
 try{var nv=performance.getEntriesByType('navigation')[0];if(nv&&nv.type!=='navigate'){var os=JSON.parse(sessionStorage.getItem('van-baat-'+door));if(os)for(var ok1 in S)if(typeof os[ok1]==='string')S[ok1]=os[ok1];one('#find').value=S.q}}catch(e){}
 paint();sift();
-addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+addEventListener('pageshow',function(e){if(!e.persisted)return;if(window.VANS&&VANS.refresh){VANS.refresh();paint()}else location.reload()});
 })();
