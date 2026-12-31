@@ -2,14 +2,14 @@
 (function(){'use strict';
 var D=document,R=D.documentElement,B=D.body,KEY='van-baat',door=B.dataset.door,kind=B.dataset.kind,id=B.dataset.id;
 var MEM=null;
-function load(){if(MEM)return MEM;var m={prov:'',crop:'',read:[],open:0,seen:'',book:'',pos:'',shop:'',me:'',dist:'',sent:0,lifted:0,went:[],quiet:0};
+function load(){if(MEM)return MEM;var m={prov:'',crop:'',read:[],open:0,seen:'',book:'',pos:'',shop:'',me:'',dist:'',sent:0,lifted:0,went:[],quiet:0,kname:'',khet:[]};
   try{var o=JSON.parse(localStorage.getItem(KEY));if(o)for(var k in m)if(typeof o[k]===typeof m[k]&&Array.isArray(o[k])===Array.isArray(m[k]))m[k]=o[k]}catch(e){}
   if(!/^(punjab|sindh|kpk|balochistan)$/.test(m.prov))m.prov='';return m}
 var m=load();
 /* a shop or farmer page opened inside the product window takes the full screen again */
 try{if(parent!==window&&parent.document.body.dataset.kind==='book'){parent.location.href=location.href;return}}catch(e){}
 /* reads again before writing, so 2 open pages never wipe each other's memory */
-function keep(k,v){m=load();if(k==='read'||k==='went'){if(m[k].indexOf(v)<0)m[k].push(v)}else m[k]=v;try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){MEM=m}}
+function keep(k,v){m=load();if(k==='read'||k==='went'||k==='khet'){if(m[k].indexOf(v)<0)m[k].push(v)}else m[k]=v;try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){MEM=m}}
 function all(s,r){return [].slice.call((r||D).querySelectorAll(s))}
 function one(s){return D.querySelector(s)}
 
@@ -34,7 +34,7 @@ function shutSheet(pop){if(!sheet)return;sheet.remove();sheet=null;R.classList.r
 /* the history step is added only when the list is on the screen, so Back always closes exactly 1 list */
 function openSheet(k,b){if(sheet&&sheet.dataset.k===k)return shutSheet();if(wait)return;
   opener=b;wait=1;lists(function(){if(!wait)return;wait=0;if(sheet)sheet.remove();else history.pushState({sheet:1},'');var V=window.VANB;m=load();sheet=D.createElement('div');sheet.className='sheet';sheet.dataset.k=k;sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label',V.t[k]);
-    sheet.innerHTML='<div class="veil"></div><div class="pane"><div class="ph"><h2>'+V.t[k]+'</h2><button type="button" class="x" aria-label="بند کریں">&times;</button></div><div class="pb">'+draw(k)+'</div></div>';B.appendChild(sheet);R.classList.add('sheeted');
+    sheet.innerHTML='<div class="veil"></div><div class="pane"><div class="ph"><h2>'+(door==='f'&&V.t[k+'_f']||V.t[k])+'</h2><button type="button" class="x" aria-label="بند کریں">&times;</button></div><div class="pb">'+draw(k)+'</div></div>';B.appendChild(sheet);R.classList.add('sheeted');
     all('.thumb [data-sheet]').forEach(function(x){x.setAttribute('aria-expanded',String(x.dataset.sheet===k))});
     sheet.querySelector('.x').focus({preventScroll:true});
     sheet.addEventListener('click',function(e){var c=e.target;if(c.className==='veil'||c.className==='x')shutSheet();
@@ -65,6 +65,11 @@ D.addEventListener('click',function(e){if(!e.target.closest('[data-wipe]'))retur
 
 /* ---- the dealer's shop (shop.js) uses the same memory and the same name ---- */
 if(door==='d'&&kind==='home')window.VANS={keep:keep,load:load,all:all,one:one,sign:sign,onsign:null};
+
+/* the farmer's field (khet.js) uses the same memory */
+if(door==='f'&&(kind==='home'||kind==='crop')){
+  var fpaint=function(){m=load();if(m.prov)R.dataset.prov=m.prov;else delete R.dataset.prov;var p=m.prov||'punjab';all('[data-prov-set]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.provSet===p))});var f=one('img[data-family]');if(f){var s=JSON.parse(f.dataset.family)[p];if(f.getAttribute('src')!==s)f.src=s}};
+  window.VANS={keep:keep,load:load,all:all,one:one,paint:fpaint,ticks:function(){m=load();all('.lesson[data-n]').forEach(function(a){a.classList.toggle('done',m.read.indexOf(+a.dataset.n)>=0)})}};return}
 
 /* inside pages: remember what was opened, and a talk as read when its last slide is reached */
 if(kind==='talk'){keep('open',+id);

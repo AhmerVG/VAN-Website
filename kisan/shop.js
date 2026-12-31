@@ -198,7 +198,7 @@
   menub.addEventListener('click', function (e) { e.stopPropagation(); menu(pop.hidden) });
   D.addEventListener('click', function (e) { if (!pop.hidden && !e.target.closest('#c-pop button[data-snd]')) menu(false) });
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu(false); if (!$('c-veil').hidden) shutCard() } });
-  var sndb = one('[data-snd]', pop), sndPaint = function () { sndb.lastElementChild.textContent = soundOn ? say.on : say.off; sndb.setAttribute('aria-pressed', String(soundOn)) };
+  var sndb = one('[data-snd]', pop), sndPaint = function () { sndb.lastElementChild.textContent = soundOn ? say.on : say.off };
   sndb.addEventListener('click', function () { soundOn = !soundOn; keep('quiet', soundOn ? 0 : 1); sndPaint(); if (soundOn) { audio(); tick() } else rumble(0) }); sndPaint();
   one('[data-again]', pop).addEventListener('click', function () { audio(); replay() });
   one('[data-rename]', pop).addEventListener('click', rename);
@@ -243,8 +243,8 @@
     var W = 1080, H = 1350, mw = W - 180, s = 1.36, l; do { s -= .06; l = layout(q, s, mw) } while (l.over && s > .55);
     var c = D.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H; x.direction = 'rtl'; x.textBaseline = 'middle';
     x.fillStyle = '#fffaf0'; x.fillRect(0, 0, W, H); x.fillStyle = '#0d5994'; x.fillRect(0, 0, W, 300); x.fillStyle = '#f2c230'; x.fillRect(0, 300, W, 16);
-    var name = shopName(), z = Math.max(44, Math.min(130, Math.floor((W - 120) / wid(name, true)))); x.textAlign = 'center'; x.font = '700 ' + z + 'px ' + CF;
-    x.fillStyle = '#062f52'; x.fillText(name, W / 2 + 5, 158, W - 120); x.fillStyle = '#ffe27a'; x.fillText(name, W / 2, 152, W - 120); x.textAlign = 'right';
+    var name = shopName(), z = Math.max(44, Math.min(112, Math.floor((W - 120) / wid(name, true)))); x.textAlign = 'center'; x.font = '700 ' + z + 'px ' + CF;
+    x.fillStyle = '#062f52'; x.fillText(name, W / 2 + 5, 172, W - 120); x.fillStyle = '#ffe27a'; x.fillText(name, W / 2, 166, W - 120); x.textAlign = 'right';
     l.lines.forEach(function (a) { x.font = (a[4] ? '700 ' : '400 ') + a[2] + 'px ' + CF; x.fillStyle = a[3]; x.fillText(a[0], W - 90, a[1], mw) });
     x.fillStyle = '#f2c230'; x.fillRect(90, H - 122, mw, 6); x.font = '400 34px ' + CF; x.fillStyle = '#4a6070'; x.textAlign = 'center'; x.fillText(say.cfoot, W / 2, H - 66);
     return c;
