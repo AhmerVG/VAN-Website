@@ -167,13 +167,18 @@
     } catch (e) { return null }
   }
   function setSown(c, v) {
+    window.VANSowing.ureaAll = false // a new answer starts again with the urea rule on
     try {
       if (v === null) localStorage.removeItem(key(c))
       else localStorage.setItem(key(c), v.kind === 'date' ? v.iso : v.kind)
     } catch (e) { /* private mode or blocked storage: the answer still works for this visit */ }
     try { window.dispatchEvent(new CustomEvent('van:sown', { detail: { crop: c, value: v } })) } catch (e) { }
   }
-  window.VANSowing = { get: readSown, set: setSown, key: key }
+  /* 1 Jan 2027: ureaAll is the visitor's choice to see the whole season's urea in both lists (shopping list and Nutrition creator), for this visit only */
+  window.VANSowing = { get: readSown, set: setSown, key: key, ureaAll: false, setUreaAll: function (on) {
+    window.VANSowing.ureaAll = !!on
+    try { window.dispatchEvent(new CustomEvent('van:urea')) } catch (e) { }
+  } }
 
   /* which crop page is this */
   var slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '')
@@ -203,7 +208,7 @@
     sec.innerHTML =
       '<header class="k-sec__head"><span class="k-eyebrow">' + (hadN ? '<span class="k-n"></span>' : '') + 'Your ' + esc(SW.date) + '</span><h2 class="k-h2">' + esc(W.q) + '</h2></header>' +
       '<div class="sw-panel" id="sown">' +
-        '<p class="sw-cap sw-intro">You can skip this question. If you enter your ' + esc(SW.date) + ', the page counts the days since that date and calculates the crop’s water use from the same date. The date does not change the rates, quantities or methods in the plan.' + (W.startNote || '') + '</p>' +
+        '<p class="sw-cap sw-intro">You can skip this question. If you enter your ' + esc(SW.date) + ', the page counts the days since that date and calculates the crop’s water use from the same date. The date does not change the rates, quantities or methods in the plan.' + (slug === 'wheat' ? ' Once the time for the last urea has passed, the shopping list and the Nutrition creator leave ordinary urea out.' : '') + (W.startNote || '') + '</p>' +
         '<div class="sw-controls">' +
           '<label class="sw-date"><span class="sw-cap">' + esc(W.date) + '</span>' +
           '<input type="date" class="sw-input" max="' + todayIso() + '" aria-label="' + esc(W.aria + ' ' + cropName) + '"></label>' +
@@ -272,6 +277,16 @@
   function panel(inner) {
     return '<div class="sw-panel sw-now" id="now"><span class="k-eyebrow sw-green">Where your crop is now</span><div class="sw-mt-s">' + inner + '</div></div>'
   }
+  /* 1 Jan 2027: the one rule for "the last urea has passed", read by this panel, the shopping list (list.js) and the Nutrition creator (creator.js).
+     Gives the day after sowing when wheat is past day 90 and not yet at maturity, otherwise null. After maturity the plan is next season's, so urea counts again. */
+  function ureaDone() {
+    if (slug !== 'wheat' || !sown || sown.kind !== 'date') return null
+    var das = daysAfterSowing(sown.iso)
+    if (das === null || das <= 90) return null
+    var st = stageNow(slug, das, sown.iso)
+    return st && !st.past ? das : null
+  }
+  window.VANSowing.ureaDone = ureaDone
   function cropNowHtml() {
     if (!sown || sown.kind !== 'date') return ''
     var das = daysAfterSowing(sown.iso)
@@ -284,7 +299,7 @@
     if (st) {
       var due = rowsDue(slug, st.stage)
       // Tahir, 31 Dec 2026: the last urea goes in no later than the second irrigation (80 to 90 days in Punjab), so the tool stops listing it after day 90
-      var ureaOver = slug === 'wheat' && das > 90 && due.some(function (r) { return r.product === 'Urea' })
+      var ureaOver = ureaDone() !== null && due.some(function (r) { return r.product === 'Urea' })
       if (ureaOver) due = due.filter(function (r) { return r.product !== 'Urea' })
       var nextIso = st.nextAt !== null ? addDays(sown.iso, st.nextAt) : null
       h += '<div class="sw-now-grid"><div>'

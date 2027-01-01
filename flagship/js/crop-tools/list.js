@@ -213,7 +213,7 @@
   /* ---------------------------------------------------------------- the shopping list */
   function ListTool(card, slug, C) {
     var isAge = C.mode === 'age'
-    var stages = C.stages, plan = C.rows, cropName = C.cropName, published = C.published, soil = C.soil
+    var stages = C.stages, allRows = C.rows, plan = allRows, ureaDay = null, ureaAll = false, cropName = C.cropName, published = C.published, soil = C.soil
     var defaultTicked = isAge ? [stages[stages.length - 1]] : stages.slice()
     var ticked = {}; defaultTicked.forEach(function (s) { ticked[s] = true })
     var showCost = false, swapped = {}, soilInputs = {}, bandSource = {}, district = '', typed = {}
@@ -232,7 +232,16 @@
     function setAcres(v) { window.VANAcres.set(slug, v) }
     function tickedSet() { var o = {}; stages.forEach(function (s) { if (ticked[s]) o[s] = true }); return o }
 
+    /* 1 Jan 2027: once the last urea of wheat has passed (sowing.js holds the rule), the list stops counting urea */
+    function readUrea() {
+      var V = window.VANSowing
+      ureaDay = slug === 'wheat' && V && V.ureaDone && V.setUreaAll ? V.ureaDone() : null
+      ureaAll = ureaDay !== null && V.ureaAll
+      plan = ureaDay === null || ureaAll ? allRows : allRows.filter(function (r) { return r.product !== 'Urea' })
+    }
+    function ureaPassed(tk) { return ureaDay !== null && allRows.some(function (r) { return r.product === 'Urea' && tk[r.stage] }) }
     function compute() {
+      readUrea()
       var acres = acresNow(), tk = tickedSet()
       var rawLines = buildList(tk, acres, plan)
       var perAcreBySlug = {}
@@ -289,11 +298,12 @@
       var soilNote = soilAdjusted
         ? ['(these quantities are adjusted for my soil reading: ' + Object.keys(soilInputs).map(function (k) { return k + ' ' + soilInputs[k] }).join(', ') + ')']
         : published ? ['(The published plan, not adjusted for my soil.)'] : []
+      var ureaNote = ureaPassed(tk) && !ureaAll ? ['(Ordinary urea is left out: my crop is on day ' + ureaDay + ' after sowing.)'] : []
       var teh = linkTehsilName(knownDistrict)
       var ask = districtName
         ? 'Please send price, availability and my nearest dealer. My district: ' + districtName + (teh ? ', tehsil ' + teh : '') + '.'
         : 'Please send price, availability and my nearest dealer. My district is:'
-      var text = [l1].concat(ls, cs, soilNote, [ask]).join('\n')
+      var text = [l1].concat(ls, cs, ureaNote, soilNote, [ask]).join('\n')
       var tickedChanged = st.length !== defaultTicked.length || defaultTicked.some(function (s) { return !tk[s] })
       return { acres: acres, tk: tk, lines: lines, shown: shown, van: van, commodity: commodity, swaps: swaps, advisories: advisories, soilAdjusted: soilAdjusted,
         cost: { total: total, priced: priced, unpriced: unpriced }, text: text, districtName: districtName, knownDistrict: knownDistrict,
@@ -404,6 +414,10 @@
         h += '</div></div></li>'
       })
       h += '</ul>'
+      if (ureaPassed(R.tk)) h += '<div class="k-card k-card--soft cp-panel" data-urea-note><p class="k-small">' + (ureaAll
+        ? 'This list is for the whole season and includes ordinary urea. Your crop is on day ' + ureaDay + ' after sowing, so the time for the last urea has passed.'
+        : 'Ordinary urea is left out of this list, because your crop is on day ' + ureaDay + ' after sowing. The last urea is given no later than the second irrigation. In Punjab that comes by about day 90, and in lower Sindh it comes earlier.') +
+        '</p><button class="btn btn--small btn--ghost" data-act="urea" data-focus="urea">' + (ureaAll ? 'Leave urea out' : 'Show the whole season’s list') + '</button></div>'
       if (R.soilAdjusted) {
         h += '<div class="k-card k-card--soft cp-panel"><div class="k-cap k-b k-upper">What your soil readings changed</div><p class="k-small">The quantities above now take account of your soil readings as well as the crop plan. Where a reading is below Healthy, more of the product that supplies that nutrient is added. Where a reading is Healthy, nothing is added, and for phosphorus, potash and zinc the rate is cut by 1/4.</p>'
         if (R.swaps.length > 0) h += '<p class="k-small"><b>Nitrogen has been moved to a different product, not increased.</b> ' + esc(R.swaps[0].note) + ' The total nitrogen applied to your field is unchanged. It is now supplied in a form that stays where it is placed.</p>'
@@ -466,6 +480,12 @@
       if (act === 'minus') { setAcres(Math.max(1, acresNow() - 1)); render() }
       else if (act === 'plus') { setAcres(Math.min(50, acresNow() + 1)); render() }
       else if (act === 'swap') { swapped[t.getAttribute('data-key')] = t.getAttribute('data-v') === '1'; render() }
+      else if (act === 'urea') {
+        var y0 = t.getBoundingClientRect().top
+        window.VANSowing.setUreaAll(!ureaAll)
+        var nb = el.querySelector('[data-act="urea"]') // the lists change height: keep the button where the finger is
+        if (nb) window.scrollBy({ top: nb.getBoundingClientRect().top - y0, behavior: 'instant' })
+      }
       else if (act === 'cost') { showCost = true; render(); var hb = el.querySelector('[data-act="hide"]'); if (hb) hb.focus({ preventScroll: true }) }
       else if (act === 'hide') { showCost = false; render(); var cb = el.querySelector('[data-act="cost"]'); if (cb) cb.focus({ preventScroll: true }) }
       else if (act === 'clear') { typed = {}; soilInputs = {}; bandSource = {}; district = ''; render() }
@@ -494,6 +514,8 @@
       }
     })
     setTimeout(render, 0)   /* the creator (loaded after this script) may take a district from the link */
+    window.addEventListener('van:sown', function (e) { if (slug === 'wheat' && e.detail && e.detail.crop === slug) render() })
+    window.addEventListener('van:urea', function () { if (slug === 'wheat') render() })
     window.addEventListener('van-acres', function (e) { if (e.detail && e.detail.crop === slug) render() })
     document.addEventListener('change', function (e) { var t = e.target; if (t && t.tagName === 'SELECT' && !el.contains(t) && t.getAttribute('aria-label') === 'Your district') setTimeout(render, 0) })   /* the creator redraws its box, so the target may already be detached */
     document.addEventListener('van:shared', function (e) { if (e.detail && e.detail.key === 'calc:' + slug) render() })

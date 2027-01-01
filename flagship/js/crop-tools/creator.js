@@ -169,11 +169,14 @@
     })
     return swaps
   }
-  function calcPlan(crop, acres, soil) {
+  function calcPlan(crop, acres, soil, noUrea) {
     var qtyBySlug = {}
     crop.rows.forEach(function (r) { if (r.slug) qtyBySlug[r.slug] = r.qtyPerAcre })
     var bumps = computeSoilBumps(soil, qtyBySlug, crop)
     var swaps = computeSoilSwaps(soil, crop.rows)
+    /* 1 Jan 2027: once the last urea of wheat has passed there is no urea left to replace with Vital Urea */
+    var swapStopped = !!noUrea && swaps.some(function (w) { return w.fromProduct === 'Urea' })
+    if (noUrea) swaps = swaps.filter(function (w) { return w.fromProduct !== 'Urea' })
     var advisories = crop.advisories.filter(function (a) { var b = soil[a.parameter]; return b ? a.bands.indexOf(b) >= 0 : false })
     var soilAdjusted = Object.keys(bumps).length > 0 || swaps.length > 0
     var lines = crop.rows.map(function (r, i) {
@@ -187,7 +190,9 @@
       var totalKg = (l.qty + l.soilBumpQty + l.swapQty) * l.packKg
       for (var n in l.analysisPct) nutrientKg[n] = (nutrientKg[n] || 0) + (totalKg * l.analysisPct[n]) / 100
     })
-    return { lines: lines, nutrientKg: nutrientKg, soilAdjusted: soilAdjusted, swaps: swaps, advisories: advisories }
+    /* the nutrient totals stay the whole season's: only the list leaves urea out */
+    if (noUrea) lines = lines.filter(function (l) { return l.product !== 'Urea' })
+    return { lines: lines, swapStopped: swapStopped, nutrientKg: nutrientKg, soilAdjusted: soilAdjusted, swaps: swaps, advisories: advisories }
   }
 
   /* ---------- the tool ---------- */
@@ -281,7 +286,7 @@
     tool.className = 'k-card cp-panel nc'
     tool.setAttribute('data-creator', '')
 
-    function messageText(totals, a) {
+    function messageText(totals, a, ureaDay) {
       var l1 = 'Hello VAN. My ' + cropName + ' plan for ' + plural(a) + ':'
       var ls = totals.lines.map(function (l) { return '• ' + named(l) + ', ' + fmtQty(shownQty(l)) + ' × ' + l.packKg + ' ' + packUnit(l.slug) })
       var fractional = totals.lines.some(function (l) { return Math.abs(shownQty(l) - Math.round(shownQty(l))) > 1e-6 })
@@ -298,7 +303,7 @@
             ? ['My district: ' + where + '.', 'Soil: no test of my own. The soil rows are the district survey median.']
             : ['My district: ' + where + '.']
         : null
-      return [l1].concat(ls, fractional ? ['(Round up to whole packs.)'] : [], soilNote || [], ['Please confirm pricing and availability.'], soilNote ? [] : ['Please confirm my nearest dealer. My district is:']).join('\n')
+      return [l1].concat(ls, ureaDay != null ? ['(Ordinary urea is left out: my crop is on day ' + ureaDay + ' after sowing.)'] : [], fractional ? ['(Round up to whole packs.)'] : [], soilNote || [], ['Please confirm pricing and availability.'], soilNote ? [] : ['Please confirm my nearest dealer. My district is:']).join('\n')
     }
 
     function fmtValue(p, v) {
@@ -372,14 +377,17 @@
 
     function render() {
       var a = acres()
-      var totals = calcPlan(crop, a, st.soil)
+      /* 1 Jan 2027: same rule as the shopping list; sowing.js holds it and the visitor's choice */
+      var V = window.VANSowing, ureaDay = slug === 'wheat' && V && V.ureaDone && V.setUreaAll ? V.ureaDone() : null
+      var ureaAll = ureaDay !== null && V.ureaAll, noUrea = ureaDay !== null && !ureaAll
+      var totals = calcPlan(crop, a, st.soil, noUrea)
       var macros = D.macroOrder.filter(function (n) { return totals.nutrientKg[n] > 0.01 })
       var otherEnd = function (n) { return totals.nutrientKg[n] + (crop.delta[n] || 0) * a }
       var cardRows = !!st.card && srcHas('card')
       var ownRows = srcHas('farmer')
       var soilWord = cardRows ? (ownRows ? 'for this soil card and your readings' : 'for this soil card') : 'for your soil'
       setHead(cardRows)
-      var text = messageText(totals, a)
+      var text = messageText(totals, a, noUrea ? ureaDay : null)
       var h = ''
       h += '<div class="k-row k-row--between nc-top"><div><span class="k-eyebrow">Nutrition creator · trial version</span><h3>The Nutrition creator list for your acres and your soil</h3><p class="k-muted k-small">Each quantity below is VAN’s published rate per acre for that product, multiplied by the number of acres you set. To adjust the quantities to your soil, enter your soil test readings below or choose your district.</p></div>'
       h += '<div class="k-row nc-acres"><span class="k-b">Acres</span><button type="button" class="nc-step cp-step" data-k="minus" aria-label="Fewer acres"' + (a <= 1 ? ' disabled' : '') + '>−</button><input type="number" min="1" max="50" class="nc-acresin k-fig cp-input cp-c" data-k="acres" aria-label="Acres" value="' + a + '"><button type="button" class="nc-step cp-step" data-k="plus" aria-label="More acres"' + (a >= 50 ? ' disabled' : '') + '>+</button></div></div>'
@@ -396,6 +404,10 @@
         if (l.swapQtyPerAcre < -0.001) h += '<div class="k-cap">' + fmtQty(l.swapQty) + '. Nitrogen moved out</div>'
         h += '</div></li>'
       })
+      if (ureaDay !== null) h += '<li class="k-card k-card--soft" data-urea-note><p class="k-small">' + (ureaAll
+        ? 'This list is for the whole season and includes ordinary urea. Your crop is on day ' + ureaDay + ' after sowing, so the time for the last urea has passed.'
+        : 'Ordinary urea is left out of this list, because your crop is on day ' + ureaDay + ' after sowing. The last urea is given no later than the second irrigation. In Punjab that comes by about day 90, and in lower Sindh it comes earlier.' + (totals.swapStopped ? ' Your pH reading would replace part of the urea with Vital Urea. That change is not made here, because the time for urea has passed.' : '')) +
+        '</p><button type="button" class="btn btn--small btn--ghost" data-k="urea">' + (ureaAll ? 'Leave urea out' : 'Show the whole season’s list') + '</button></li>'
       h += '</ul><div class="nc-side"><div class="k-card k-card--soft"><div class="k-cap k-b k-upper">Nutrients applied · ' + plural(a) + '</div><div class="nc-nuts">'
       macros.forEach(function (n) {
         h += '<div class="k-row k-row--between"><span class="k-small">' + esc(D.nutrientLabels[n] || n) + ' <span class="k-cap">(' + esc(D.nutrientUnit[n] || n) + ')</span></span><span class="k-fig">' + fmtPair(totals.nutrientKg[n], otherEnd(n)) + '</span></div>'
@@ -412,6 +424,7 @@
         var less = crop.bands.every(function (b) { return K3.filter(function (k) { return Math.round(totals.nutrientKg[k] || 0) < Math.round(b[k] * a) }).length >= 2 })
         h += '<p class="k-cap">Figures are kg in total for the number of acres set above. The general recommended dose figures are the dose for this crop used in VAN’s team calculator, 2026.' + (less ? ' VAN’s plan uses less of most nutrients than the general recommended dose for this crop. VAN’s reason is that less of the nutrient in its brands is lost after application, so a smaller dose is needed for the same result.' : '') + '</p></div>'
       }
+      if (noUrea) h += '<p class="k-cap" data-urea-total>These totals are for the whole season, so the nitrogen figure includes the plan’s ordinary urea.' + (totals.swapStopped ? ' They do not include the change from urea to Vital Urea.' : '') + '</p>'
       var cap = crop.ranged ? '' : (crop.source !== 'team' ? 'VAN’s published ' + esc(cropName) + ' plan and the Nutrition creator give the same nutrient totals, so no range is shown.' : '')
       h += cap ? '<p class="k-cap">' + cap + '</p>' : ''
       h += '<div class="nc-not"><div class="k-cap nc-gold">What the Nutrition creator uses</div><div class="k-small k-muted">The Nutrition creator starts from VAN’s published rate per acre. Your soil readings can change the quantities. The yield you expect does not change them.</div></div></div>'
@@ -488,6 +501,13 @@
       } else if (k === 'clear') { st.typed = {}; clearSoil() }
       else if (k === 'cost') st.showCost = true
       else if (k === 'hide') st.showCost = false
+      else if (k === 'urea') {
+        var y0 = b.getBoundingClientRect().top
+        window.VANSowing.setUreaAll(!window.VANSowing.ureaAll)
+        var nb = tool.querySelector('[data-k="urea"]') // both lists change height: keep the button where the finger is
+        if (nb) window.scrollBy({ top: nb.getBoundingClientRect().top - y0, behavior: 'instant' })
+        return
+      }
       render()
     })
     tool.addEventListener('input', function (e) {
@@ -507,6 +527,8 @@
       var el = e.target
       if (el.getAttribute('data-k') === 'district') { pickDistrict(el.value); render() }
     })
+    window.addEventListener('van:sown', function (e) { if (slug === 'wheat' && e.detail && e.detail.crop === slug) render() })
+    window.addEventListener('van:urea', function () { if (slug === 'wheat') render() })
     window.addEventListener('van-acres', function (e) { if (e.detail && e.detail.crop === slug) render() })
 
     card0.parentNode.replaceChild(tool, card0)
