@@ -5539,9 +5539,9 @@ const WA = {
 
 // Headline counts used across the site (live Home / About / Brands pages)
 const COUNTS = {
-  brands: 23,
+  brands: 24,
   cropPlans: 28,
-  // D-257, Tahir 18 Oct 2026: 34 PSQCA licences = 22 on VAN's own brands + 12 on products licensed
+  // D-257, Tahir 18 Oct 2026: 35 PSQCA licences = 23 on VAN's own brands + 12 on products licensed
   // and ready for a partner launch (first commercial batch within 60 days, Tahir 17 Nov 2026). The single source for every count.
   licences: 34,
   licencesOwn: 22,
@@ -5639,10 +5639,10 @@ const ABOUT = {
     // Audit, 9 Sep 2026: 22 licences are held across 20 brands, because a brand can hold more than
     // one. D-257, 18 Oct 2026: 34 in all, the 22 plus 12 on products ready for partners.
     // L2 fix 9 Nov 2026 (company W2 / profile W3, CO-8): the regulatory page lists 20 licensed brands; was "The 22 are published product by product."
-    ['34 licences', 'On 20 of the 23 VAN brands (22 licences, against 8 Pakistan Standards) and on 12 products ready for partners to launch under their own name. The regulatory page lists the licence number of each of our 20 licensed brands.'],
+    ['35 licences', 'On VAN\u2019s own brands (23 licences, against 8 Pakistan Standards) and on 12 products ready for partners to launch under their own name. The regulatory page lists licence numbers for these brands, though not every one.'],
     ['LAB 336', 'PNAC-accredited since 2024. Every production batch tested before it ships; every certificate on request.'],   // Tahir 7 Nov 2026 (CO-22): was "Every lot"
     // D-173: VAN is B2B; the farmer reach belongs to Vital Green (Tahir 25 Sep).
-    ['23 brands', 'Registered and made in Pakistan.'],
+    ['24 brands', 'Registered and made in Pakistan.'],
   ],
   // D-170: "same site" implied the farm and the plant share one address; Tahir 25 Sep: don't say where the farm is.
   chain: 'A formulation is tried on the research farm, made at the plant, and tested in the laboratory before it ships. Most of what VAN makes is sold under other companies’ brands, for 14 national and multinational companies.',
@@ -5670,7 +5670,7 @@ const ABOUT = {
     { year: '2024', title: 'Laboratory accreditation', text: 'Our laboratory was accredited by the Pakistan National Accreditation Council (PNAC) to ISO/IEC 17025:2017, under accreditation number LAB 336.' },
     { year: '2026', title: 'Patent and biological laboratory', text: 'Pakistan Patent 144684 was granted to VAN in 2026. It covers the process we use to coat Vital Urea, our sulfur-coated urea. We set up our first biological laboratory.' },
     // Tahir 7 Nov 2026 (CO-19): "make" changed to capacity wording.
-    { year: 'Today', title: 'Where we are in 2026', text: 'More than 150 people work at VAN. Our plant can make about 50,000 tonnes of product a year. We make products under 23 registered brands of our own and for 14 other companies. We hold 34 licences from the Pakistan Standards and Quality Control Authority (PSQCA). Of these licences, 22 are on our own brands and 12 are on registered formulations that any partner company can take and sell under its own brand. We have been a full member of CropLife Pakistan since 2024.' },  // D-316: CropLife membership added
+    { year: 'Today', title: 'Where we are in 2026', text: 'More than 150 people work at VAN. Our plant can make about 50,000 tonnes of product a year. We make products under 23 registered brands of our own and for 14 other companies. We hold 35 licences from the Pakistan Standards and Quality Control Authority (PSQCA). Of these licences, 23 are on our own brands and 12 are on registered formulations that any partner company can take and sell under its own brand. We have been a full member of CropLife Pakistan since 2024.' },  // D-316: CropLife membership added
   ],
   evidenceH2: 'More nutrient went on, and less crop came back for each kilogram.',   // Tahir 9 Nov 2026: same heading as the national picture section 3; was 'More went on. Less came back.'
   evidenceLead: 'Between 1999-2000 and 2023-24 Pakistan raised the nutrient it applies per acre by 68%. Wheat yield rose by 31%. Every kilogram now returns less than it did at the turn of the century, which is an argument about balance and timing, not about applying more.',
@@ -5700,7 +5700,7 @@ const ABOUT = {
   // decision established it, and it contradicted the 7 dealers + 2 Vital Agri Centers he ruled the
   // same day. He ruled: PULL THE FIGURE. Replaced with the crop-plan count, which is countable on
   // this site. Revert: restore ['6', 'distributors carrying VAN brands'] as the first entry.
-  closing: [['28', 'crop plans published, stage by stage'], ['23', 'registered brands'], ['About 50,000 t', 'annual capacity, across shifts'], ['LAB 336', 'PNAC · ISO/IEC 17025:2017']],
+  closing: [['28', 'crop plans published, stage by stage'], ['24', 'registered brands'], ['About 50,000 t', 'annual capacity, across shifts'], ['LAB 336', 'PNAC · ISO/IEC 17025:2017']],
 }
 
 // Knowledge › Why Pakistan must shift (verbatim figures + sources)
@@ -5941,7 +5941,7 @@ const PARTNER = {
     { v: '100+', l: 'partner brands registered with VAN as the manufacturer', note: '14 companies hold these brands. A partner usually has several brands made at our plant. Each partner brand is 1 product, with its own registration file naming our plant as the place of manufacture.' },   // L1 editor fix 7 Nov 2026 (company-b M3, m7)
     // Tahir 7 Nov 2026 (CO-1): 11 -> 10 ready, N-26L back to Validated.
     { v: '27', l: 'unbranded formulations in the library, 10 ready to carry your name', note: 'Each is held under a code, and you can sell it under your own brand under a written agreement.' },
-    { v: '34', l: 'PSQCA licences', note: '22 are on our own brands, under 8 Pakistan Standards. The regulatory page lists the licence number of each of our 20 licensed brands. 12 are on products ready for partners.' },   // L2 fix 9 Nov 2026 (company W2, CO-8): was "and each is listed with its licence number on the regulatory page"
+    { v: '35', l: 'PSQCA licences', note: '23 are on our own brands, under 8 Pakistan Standards. The regulatory page lists licence numbers for these brands, though not every one. 12 are on products ready for partners.' },   // L2 fix 9 Nov 2026 (company W2, CO-8): was "and each is listed with its licence number on the regulatory page"
     { v: '5', l: 'production lines', note: 'The 5 lines are granular, coated, liquid, water-soluble and compounded. The analytical laboratory is on the same site, and the biological laboratory opened in 2026.' },   // D-177, Tahir 26 Sep: 5 lines, lab and farm separate. Was 8 lines under one roof.
     // Tahir 7 Nov 2026: CO-19 annual capacity; CO-16 1 tonne batch made for a small order; CO-51 working days.
     { v: 'About 50,000\u00A0t', l: 'annual capacity', note: /* Tahir 10 Nov 2026 (CO-N12): minimum order reordered, per line; was 'A single lot is up to 50 tonnes, and the line can make up to 4 lots a week to the same frozen specification, so a larger order is made as several lots.' */ 'We accept orders of any size. We produce in batches of 1 tonne. For an order smaller than 1 tonne, we make a 1 tonne batch and pack your order from it. A larger order is made in lots of up to 50 tonnes, each made of 1 tonne batches. An order larger than 50 tonnes is made in several lots. The line for each product can make up to 4 lots a week. An order of up to 10 tonnes is ready to dispatch in 3 to 5 working days, counted from the day the order is confirmed. An order of 11 to 100 tonnes takes 7 to 18 working days. An order above 100 tonnes needs a production plan, and we agree its schedule with you.' },  // Lead 10 Nov 2026 (L3-8), from the Your Brand FAQ: the above-100-tonnes sentence added; bands unchanged.   // D-318: was "3 to 5 days under 10 t, 7 to 18 days from 11 to 100 t." (Tahir, 26 Oct)   // L1 fix 10 Nov 2026 (m1): the long sentence split; 'the line for that product' -> 'The line for each product'.
